@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PGCBL Teams — Glens Falls Dragons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #0A0A0A;
+    --ink-soft:   #141414;
+    --ink-line:   #1F1F1F;
+    --ember:      #E04A1F;
+    --ember-deep: #B33310;
+    --bone:       #F5F2EC;
+    --bone-muted: #B8B3A9;
+    --scale:      #2F7D3A;
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  html, body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 768px)  { .container { padding: 0 2rem; } }
+  @media (min-width: 1280px) { .container { padding: 0 3rem; } }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--bone);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--ember); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--bone-muted);
+    text-decoration: none;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--bone); }
+  .nav-cta {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--ember);
+    color: var(--bone);
+    padding: 0 20px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--ember-deep); }
+
+  /* ─── PAGE HEADER ─── */
+  .page-header {
+    border-bottom: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+    padding: 4rem 0 3.5rem;
+  }
+  .page-eyebrow {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ember);
+    margin-bottom: 0.75rem;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .page-sub {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--bone-muted);
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  /* ─── DIVISION SECTION ─── */
+  .division {
+    padding: 4rem 0 2rem;
+  }
+  .division + .division {
+    border-top: 1px solid var(--ink-line);
+    padding-top: 3.5rem;
+  }
+  .division-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .division-name {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.04em;
+    color: var(--bone);
+  }
+  .division-count {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--bone-muted);
+  }
+  .division-line {
+    flex: 1;
+    height: 1px;
+    background: var(--ink-line);
+    align-self: center;
+  }
+
+  /* ─── TEAM GRID ─── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--ink-line);
+    border: 1px solid var(--ink-line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  @media (min-width: 600px)  { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px)  { .team-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1200px) { .team-grid { grid-template-columns: repeat(6, 1fr); } }
+
+  .team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1.25rem 1.75rem;
+    background: var(--ink-soft);
+    text-decoration: none;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .team-card:hover { background: #1a1a1a; }
+  .team-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--ember);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+  .team-card:hover::after { transform: scaleX(1); }
+
+  /* Highlight the Dragons' own card */
+  .team-card.home-team {
+    background: #161616;
+    outline: 1px solid rgba(224, 74, 31, 0.3);
+    outline-offset: -1px;
+  }
+  .team-card.home-team::after { background: var(--ember); }
+
+  .team-logo-wrap {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .team-logo-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+    transition: transform 0.25s ease;
+  }
+  .team-card:hover .team-logo-wrap img { transform: scale(1.08); }
+
+  /* Fallback when no logo image */
+  .team-logo-placeholder {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--ink-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--bone-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--bone);
+    text-align: center;
+    line-height: 1.15;
+  }
+  .team-city {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--bone-muted);
+    font-family: var(--font-body);
+    margin-top: 2px;
+    text-align: center;
+  }
+  .team-visit {
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ember);
+    opacity: 0;
+    transition: opacity 0.2s;
+    margin-top: 2px;
+  }
+  .team-card:hover .team-visit { opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  .footer-gap { padding-bottom: 5rem; }
+  .footer {
+    border-top: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--bone-muted);
+  }
+  .footer a {
+    color: var(--bone-muted);
+    text-decoration: none;
+  }
+  .footer a:hover { color: var(--bone); }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="container nav-inner">
+    <a href="dragons-homepage-preview.html" class="nav-logo">Glens Falls <span>Dragons</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Roster</a></li>
+      <li><a href="dragons-teams.html" class="active">Teams</a></li>
+      <li><a href="#">Promo Nights</a></li>
+      <li><a href="#">East Field</a></li>
+      <li><a href="dragons-homepage-preview.html#sponsors">Sponsors</a></li>
+      <li><a href="#">Shop</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Tickets</a>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<header class="page-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:1.25rem;">
+      <a href="https://pgcbl.com" target="_blank" rel="noopener">
+        <img src="public/pgcbl-logo.png" alt="PGCBL" style="height:38px;width:auto;object-fit:contain;" />
+      </a>
+      <span style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--ember);">2026 Season</span>
+    </div>
+    <h1 class="page-title">League<br>Teams</h1>
+    <p class="page-sub">All 16 teams across both divisions. Click any team to visit their official website.</p>
+  </div>
+</header>
+
+<!-- Main -->
+<main>
+  <div class="container">
+
+    <!-- EAST DIVISION -->
+    <section class="division">
+      <div class="division-header">
+        <div class="division-name">East Division</div>
+        <div class="division-count">7 Teams</div>
+        <div class="division-line"></div>
+      </div>
+      <div class="team-grid">
+
+        <a class="team-card" href="https://www.amsterdammohawks.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/amsterdam-mohawks.png" alt="Amsterdam Mohawks" /></div>
+          <div><span class="team-name">Mohawks</span><span class="team-city">Amsterdam, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.boonvillelumberjacks.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/boonville-lumberjacks.png" alt="Boonville Lumberjacks" /></div>
+          <div><span class="team-name">Lumberjacks</span><span class="team-city">Boonville, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card home-team" href="https://www.glensfallsdragons.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/glens-falls-dragons.png" alt="Glens Falls Dragons" /></div>
+          <div><span class="team-name">Dragons</span><span class="team-city">Glens Falls, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.mvdiamondawgs.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/mohawk-valley-diamondawgs.png" alt="Mohawk Valley DiamondDawgs" /></div>
+          <div><span class="team-name">DiamondDawgs</span><span class="team-city">Mohawk Valley, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.oneontaoutlaws.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/oneonta-outlaws.png" alt="Oneonta Outlaws" /></div>
+          <div><span class="team-name">Outlaws</span><span class="team-city">Oneonta, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.saugertiesstallions.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/saugerties-stallions.png" alt="Saugerties Stallions" /></div>
+          <div><span class="team-name">Stallions</span><span class="team-city">Saugerties, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.uticabluesox.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/utica-blue-sox.png" alt="Utica Blue Sox" /></div>
+          <div><span class="team-name">Blue Sox</span><span class="team-city">Utica, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- WEST DIVISION -->
+    <section class="division">
+      <div class="division-header">
+        <div class="division-name">West Division</div>
+        <div class="division-count">9 Teams</div>
+        <div class="division-line"></div>
+      </div>
+      <div class="team-grid">
+
+        <a class="team-card" href="https://www.auburnbaseballclub.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/auburn-doubledays.png" alt="Auburn Doubledays" /></div>
+          <div><span class="team-name">Doubledays</span><span class="team-city">Auburn, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.bataviamuckdogs.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/batavia-muckdogs.png" alt="Batavia Muckdogs" /></div>
+          <div><span class="team-name">Muckdogs</span><span class="team-city">Batavia, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.elmirapioneerbaseball.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/elmira-pioneers.png" alt="Elmira Pioneers" /></div>
+          <div><span class="team-name">Pioneers</span><span class="team-city">Elmira, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.genevarwbaseball.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/geneva-red-wings.png" alt="Geneva Red Wings" /></div>
+          <div><span class="team-name">Red Wings</span><span class="team-city">Geneva, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.jamestowntarpskunks.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/jamestown-tarp-skunks.png" alt="Jamestown Tarp Skunks" /></div>
+          <div><span class="team-name">Tarp Skunks</span><span class="team-city">Jamestown, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.newarkpilots.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/newark-pilots.png" alt="Newark Pilots" /></div>
+          <div><span class="team-name">Pilots</span><span class="team-city">Newark, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.niagarafallsamericans.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/niagara-falls-americans.png" alt="Niagara Falls Americans" /></div>
+          <div><span class="team-name">Americans</span><span class="team-city">Niagara Falls, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.niagaraironbacks.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/niagara-ironbacks.png" alt="Niagara Ironbacks" /></div>
+          <div><span class="team-name">Ironbacks</span><span class="team-city">Niagara, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+        <a class="team-card" href="https://www.oleanoilers.com" target="_blank" rel="noopener">
+          <div class="team-logo-wrap"><img src="public/league/olean-oilers.png" alt="Olean Oilers" /></div>
+          <div><span class="team-name">Oilers</span><span class="team-city">Olean, NY</span></div>
+          <span class="team-visit">Visit Site ↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <div class="footer-gap"></div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Glens Falls Dragons · East Field · Glens Falls, NY · <a href="https://www.pgcbl.com" target="_blank" rel="noopener">PGCBL</a></p>
+</footer>
+
+</body>
+</html>

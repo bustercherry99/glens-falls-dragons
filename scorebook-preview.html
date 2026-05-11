@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dragons Scorebook — Preview</title>
+<style>
+  :root {
+    --ink: #0A0A0A;
+    --ink-soft: #141414;
+    --ink-line: #1F1F1F;
+    --ember: #E04A1F;
+    --ember-deep: #B33310;
+    --bone: #F5F2EC;
+    --bone-muted: #B8B3A9;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--bone);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .display {
+    font-family: Impact, "Arial Narrow", sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .tracking-huge { letter-spacing: 0.08em; }
+  .ember { color: var(--ember); }
+  .muted { color: var(--bone-muted); }
+
+  header.page-head { border-bottom: 1px solid var(--ink-line); padding-bottom: 24px; }
+  header.page-head .kicker {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ember); margin: 0;
+  }
+  header.page-head h1 {
+    font-family: Impact, "Arial Narrow", sans-serif;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    font-size: clamp(40px, 8vw, 88px); margin: 8px 0 0;
+  }
+  header.page-head p.lede { color: var(--bone-muted); max-width: 640px; margin-top: 12px; }
+
+  .game-bar {
+    display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+    border: 1px solid var(--ink-line); background: var(--ink-soft);
+    padding: 16px; margin-top: 24px;
+  }
+  .matchup-title {
+    font-family: Impact, "Arial Narrow", sans-serif;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    font-size: 24px; margin: 4px 0 0;
+  }
+  .btn {
+    background: var(--ink); color: var(--bone);
+    border: 1px solid var(--ink-line);
+    padding: 8px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { border-color: var(--ember); }
+  .btn-primary { background: var(--ember); color: var(--ink); border-color: var(--ember); }
+  .btn-primary:hover { background: var(--ember-deep); border-color: var(--ember-deep); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .toggle {
+    display: inline-flex; gap: 4px; padding: 4px;
+    border: 1px solid var(--ink-line); background: var(--ink-soft);
+    margin-top: 20px;
+  }
+  .toggle button {
+    background: transparent; color: var(--bone-muted); border: 0;
+    padding: 8px 16px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    cursor: pointer; font-family: inherit;
+  }
+  .toggle button.active { background: var(--ember); color: var(--ink); }
+
+  .grid-wrap { margin-top: 12px; border: 1px solid var(--ink-line); background: var(--ink-soft); overflow-x: auto; }
+  table.grid { border-collapse: collapse; width: 100%; min-width: 1080px; }
+  table.grid th, table.grid td { border-bottom: 1px solid var(--ink-line); border-right: 1px solid var(--ink-line); }
+  table.grid th {
+    background: var(--ink); color: var(--bone-muted);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 8px; text-align: center;
+  }
+  table.grid th.batter-col { text-align: left; width: 180px; }
+  table.grid td.batter-col {
+    background: var(--ink-soft); padding: 8px;
+    position: sticky; left: 0;
+  }
+  table.grid td.cell { padding: 2px; text-align: center; vertical-align: middle; }
+  table.grid td.runs-col { text-align: center; padding: 8px; font-family: ui-monospace, monospace; color: var(--ember); }
+  .batter-input {
+    background: transparent; color: var(--bone); border: 0; width: 100%;
+    font-family: inherit; font-size: 14px; padding: 4px;
+  }
+  .batter-input::placeholder { color: rgba(184, 179, 169, 0.4); }
+  .batter-num { color: var(--bone-muted); font-size: 11px; margin-right: 6px; }
+  .diamond-btn { background: transparent; border: 0; cursor: pointer; padding: 0; }
+  .cell-wrap {
+    display: inline-block; width: 88px; height: 88px;
+    background: transparent; padding: 0; margin: 0;
+  }
+  .cell-svg { display: block; user-select: none; }
+  .cell-svg [data-zone] { transition: fill 0.1s; }
+  .cell-svg [data-zone]:hover { fill: rgba(224,74,31,0.08); }
+  .cell-svg [data-zone="center"]:hover { fill: rgba(224,74,31,0.2); }
+  .hint-row {
+    margin-top: 12px; padding: 12px 14px; background: var(--ink-soft);
+    border: 1px solid var(--ink-line); border-left: 3px solid var(--ember);
+    color: var(--bone-muted); font-size: 13px; line-height: 1.5;
+  }
+  .hint-row strong { color: var(--bone); }
+  .hint-row .key { color: var(--ember); font-family: ui-monospace, monospace; }
+  .totals-row { background: rgba(10,10,10,0.6); }
+  .totals-row td { font-family: ui-monospace, monospace; padding: 8px; text-align: center; }
+  .totals-row td.label { text-align: right; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bone-muted); }
+  .totals-row td.grand { color: var(--ember); font-size: 18px; }
+
+  /* Reward banner */
+  .reward {
+    margin-top: 24px; padding: 24px;
+    border: 1px dashed var(--ink-line); background: var(--ink-soft);
+  }
+  .reward.complete {
+    border: 1px solid var(--ember); border-style: solid;
+    background: linear-gradient(135deg, rgba(224,74,31,0.18), rgba(224,74,31,0.04));
+  }
+  .reward .kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ember); }
+  .reward.complete h2 {
+    font-family: Impact, "Arial Narrow", sans-serif;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    font-size: 36px; margin: 8px 0 0;
+  }
+  .reward .code {
+    display: inline-block; margin-top: 12px;
+    border: 1px solid var(--ember); background: var(--ink);
+    padding: 12px 20px; font-family: ui-monospace, monospace;
+    font-size: 24px; letter-spacing: 0.2em; color: var(--ember);
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 12px; z-index: 50;
+  }
+  @media (min-width: 768px) { .modal-bg { align-items: center; } }
+  .modal {
+    background: var(--ink-soft); border: 1px solid var(--ink-line);
+    width: 100%; max-width: 480px; padding: 20px;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal.wide { max-width: 720px; }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--ink-line); padding-bottom: 12px;
+  }
+  .modal-head h3 {
+    font-family: Impact, "Arial Narrow", sans-serif;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    font-size: 22px; margin: 0;
+  }
+  .picker-section { margin-top: 16px; }
+  .picker-section .title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ember); margin-bottom: 8px;
+  }
+  .picker-grid { display: grid; gap: 8px; }
+  .picker-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .picker-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .pick-btn {
+    background: var(--ink); border: 1px solid var(--ink-line);
+    padding: 14px 0; font-family: ui-monospace, monospace;
+    color: var(--bone); cursor: pointer; font-size: 16px;
+  }
+  .pick-btn:hover { border-color: var(--ember); background: rgba(224,74,31,0.08); }
+  .pick-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 16px; color: var(--bone-muted); font-size: 14px;
+  }
+  .pick-row input[type="checkbox"] { accent-color: var(--ember); width: 16px; height: 16px; }
+  .modal-foot {
+    margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--ink-line);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* Setup form */
+  .setup-fields { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  @media (min-width: 768px) { .setup-fields { grid-template-columns: repeat(3, 1fr); } }
+  .setup-fields label .lab {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bone-muted);
+  }
+  .setup-fields input[type="date"], .setup-fields input[type="text"] {
+    width: 100%; background: var(--ink); border: 1px solid var(--ink-line);
+    color: var(--bone); padding: 8px; margin-top: 4px; font-family: inherit;
+  }
+  .lineup-pair { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+  @media (min-width: 768px) { .lineup-pair { grid-template-columns: 1fr 1fr; } }
+  .lineup-block .head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ember); margin-bottom: 8px; }
+  .lineup-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .lineup-row .num { width: 24px; text-align: right; color: var(--bone-muted); font-size: 12px; }
+  .lineup-row input {
+    flex: 1; background: var(--ink); border: 1px solid var(--ink-line);
+    color: var(--bone); padding: 8px; font-family: inherit; font-size: 13px;
+  }
+  .modal-foot.right { justify-content: flex-end; gap: 8px; }
+
+  .preview-banner {
+    background: var(--ember); color: var(--ink);
+    padding: 8px 16px; font-size: 12px; letter-spacing: 0.04em;
+    text-align: center; font-weight: 600;
+  }
+
+  /* Tonight banner (schedule + radio) */
+  .tonight {
+    margin-top: 20px; border: 1px solid var(--ink-line); background: var(--ink-soft);
+    padding: 16px;
+    display: grid; grid-template-columns: 1fr; gap: 16px;
+  }
+  @media (min-width: 768px) { .tonight { grid-template-columns: 2fr 1fr; align-items: center; } }
+  .tonight .schedule-info .kicker {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ember); margin: 0;
+  }
+  .tonight .schedule-info .matchup {
+    font-family: Impact, "Arial Narrow", sans-serif;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    font-size: 28px; margin: 6px 0 4px;
+  }
+  .tonight .schedule-info .meta {
+    color: var(--bone-muted); font-size: 13px; margin: 0;
+  }
+  .tonight .schedule-info .meta a {
+    color: var(--ember); text-decoration: underline; cursor: pointer; margin-left: 8px;
+  }
+
+  /* Radio */
+  .radio {
+    border-left: 1px solid var(--ink-line); padding-left: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  @media (max-width: 767px) { .radio { border-left: 0; border-top: 1px solid var(--ink-line); padding-left: 0; padding-top: 12px; } }
+  .live-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #444; flex-shrink: 0;
+  }
+  .live-dot.on { background: #FF3B30; box-shadow: 0 0 8px rgba(255,59,48,0.8); animation: pulse 1.5s infinite; }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: 0.5; }
+  }
+  .radio-info { flex: 1; }
+  .radio-info .label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bone-muted); margin: 0;
+  }
+  .radio-info .status { font-size: 14px; margin: 2px 0 0; }
+  .radio button {
+    background: var(--ember); color: var(--ink); border: 0;
+    width: 44px; height: 44px; border-radius: 50%;
+    font-size: 18px; cursor: pointer; font-family: inherit;
+  }
+  .radio button:disabled { background: #2a2a2a; color: var(--bone-muted); cursor: not-allowed; }
+  .radio button:hover:not(:disabled) { background: var(--ember-deep); }
+
+  /* Scan flow */
+  .scan-row {
+    display: flex; gap: 8px; align-items: center; margin-bottom: 12px;
+    padding: 12px; border: 1px dashed var(--ink-line); background: var(--ink);
+  }
+  .scan-row .scan-text { flex: 1; font-size: 13px; color: var(--bone-muted); }
+  .scan-preview {
+    margin-top: 12px; padding: 12px; border: 1px solid var(--ember);
+    background: rgba(224,74,31,0.05);
+  }
+  .scan-preview img {
+    max-width: 100%; max-height: 200px; display: block;
+    margin: 0 auto 12px; border: 1px solid var(--ink-line);
+  }
+  .scan-preview .processing {
+    color: var(--ember); font-size: 13px; text-align: center; padding: 20px;
+  }
+  .social-toggles {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-top: 12px; padding: 12px; background: var(--ink);
+    border: 1px solid var(--ink-line);
+  }
+  .social-toggles label { font-size: 13px; color: var(--bone-muted); display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .social-toggles input { accent-color: var(--ember); }
+</style>
+</head>
+<body>
+  <div class="preview-banner">
+    PREVIEW MODE — open this file in your browser to test. The real version lives at /scorebook on the Dragons site.
+  </div>
+
+  <div class="container">
+    <header class="page-head">
+      <p class="kicker">Fan Tools</p>
+      <h1>Virtual Scorebook</h1>
+      <p class="lede">
+        Keep score the old way, on a brand-new tablet. Tap each at-bat, watch the diamond fill in,
+        save your game when the last out drops. Finish a full scorebook and unlock tonight&rsquo;s sponsor reward.
+      </p>
+    </header>
+
+    <!-- Tonight's game banner (auto-loaded from schedule) + Radio player -->
+    <div class="tonight">
+      <div class="schedule-info">
+        <p class="kicker" id="schedKicker">Tonight at East Field</p>
+        <p class="matchup" id="schedMatchup">Loading schedule…</p>
+        <p class="meta">
+          <span id="schedMeta"></span>
+          <a id="wrongGameLink">Wrong game? Pick a different one</a>
+        </p>
+      </div>
+      <div class="radio">
+        <div class="live-dot" id="liveDot"></div>
+        <div class="radio-info">
+          <p class="label">Dragons Radio</p>
+          <p class="status" id="radioStatus">Off air</p>
+        </div>
+        <button id="radioBtn" disabled aria-label="Play live broadcast">▶</button>
+        <audio id="radioAudio" preload="none"></audio>
+      </div>
+    </div>
+
+    <div class="game-bar">
+      <div>
+        <p class="muted" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; margin:0;" id="dateLabel">Pick a date</p>
+        <p class="matchup-title">
+          <span class="muted" id="awayLabel">Visitors</span>
+          <span class="ember"> @ </span>
+          <span id="homeLabel">Glens Falls Dragons</span>
+        </p>
+        <p class="muted" style="font-size:11px; margin:4px 0 0;">
+          <span id="awayTotal">0</span> &mdash; <span id="homeTotal">0</span> &middot; Auto-saving as you tap.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="setupBtn">Lineups</button>
+        <button class="btn" id="saveBtn">Save (.json)</button>
+        <button class="btn" id="printBtn">Print / PDF</button>
+        <button class="btn" id="resetBtn">New Game</button>
+      </div>
+    </div>
+
+    <div class="toggle">
+      <button id="awayTab" class="active">Away</button>
+      <button id="homeTab">Home</button>
+    </div>
+
+    <div class="hint-row">
+      <strong>How to score:</strong>
+      Tap <span class="key">1st</span>, <span class="key">2nd</span>, or <span class="key">3rd</span> base on the diamond for a hit &mdash; the path fills in and the notation auto-writes.
+      Tap <span class="key">home plate</span> on an empty cell for a home run, or tap it after a base hit to bring the runner around.
+      Tap the <span class="key">center</span> of any diamond for a strikeout, walk, error, or sacrifice.
+    </div>
+
+    <div class="grid-wrap">
+      <table class="grid">
+        <thead>
+          <tr>
+            <th class="batter-col" id="teamHeader">Visitors</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+            <th class="ember">R</th>
+          </tr>
+        </thead>
+        <tbody id="gridBody"></tbody>
+      </table>
+    </div>
+
+    <div class="reward" id="reward">
+      <p class="kicker">Tonight&rsquo;s Reward</p>
+      <p style="margin-top:8px;">
+        Fill out all 9 innings for both teams to unlock a
+        <span class="ember">Free Hot Dog</span>, courtesy of <span class="ember">Hannaford</span>.
+      </p>
+    </div>
+  </div>
+
+<script>
+  // ---------- State ----------
+  const STORAGE_KEY = "dragons.scorebook.v1";
+  const REWARD = {
+    sponsor: "Hannaford",
+    prize: "Free Hot Dog at Concessions",
+    redeemAt: "Guest Services, East Field",
+    codePrefix: "DRGN"
+  };
+
+  // ---------- 2026 Schedule (stub) ----------
+  // In production this pulls from Sanity `game` collection on page load.
+  // For the preview, hard-coded so you can see autoload working.
+  const SCHEDULE_2026 = [
+    { date: "2026-04-27", away: "Albany Dutchmen",        home: "Glens Falls Dragons", first_pitch: "6:30pm", venue: "East Field",      type: "Exhibition" },
+    { date: "2026-05-29", away: "Glens Falls Dragons",    home: "Saugerties Stallions", first_pitch: "7:00pm", venue: "Cantine Field",   type: "Regular" },
+    { date: "2026-05-31", away: "Amsterdam Mohawks",      home: "Glens Falls Dragons", first_pitch: "6:30pm", venue: "East Field",      type: "Regular" },
+    { date: "2026-06-02", away: "Mohawk Valley DiamondDawgs", home: "Glens Falls Dragons", first_pitch: "6:30pm", venue: "East Field",      type: "Regular" },
+    { date: "2026-06-05", away: "Glens Falls Dragons",    home: "Albany Dutchmen",     first_pitch: "7:00pm", venue: "Siena College",   type: "Regular" },
+    { date: "2026-06-08", away: "Oneonta Outlaws",        home: "Glens Falls Dragons", first_pitch: "6:30pm", venue: "East Field",      type: "Regular" },
+    { date: "2026-06-12", away: "Utica Blue Sox",         home: "Glens Falls Dragons", first_pitch: "6:30pm", venue: "East Field",      type: "Fireworks Friday" }
+  ];
+
+  // Radio stream — placeholder. Real URL goes in Sanity siteSettings.
+  const RADIO_STREAM_URL = ""; // e.g., "https://stream.dragonsradio.com/live"
+  const GAME_DAY_WINDOW_MIN = 30; // minutes before first pitch when stream goes live
+
+  function todayISO() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function findTonightsGame() {
+    const today = todayISO();
+    // Try today first, then next upcoming.
+    let g = SCHEDULE_2026.find(x => x.date === today);
+    if (!g) g = SCHEDULE_2026.find(x => x.date >= today);
+    return g || SCHEDULE_2026[0];
+  }
+
+  function emptyGrid() {
+    return Array.from({length:9}, () => Array.from({length:9}, () => ({kind:"empty"})));
+  }
+  let state = {
+    date: "",
+    awayTeam: "Visitors",
+    homeTeam: "Glens Falls Dragons",
+    awayLineup: Array(9).fill(""),
+    homeLineup: Array(9).fill(""),
+    away: emptyGrid(),
+    home: emptyGrid()
+  };
+  let activeHalf = "away";
+
+  // Load
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = JSON.parse(raw);
+  } catch(e) {}
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  // ---------- Outcome options ----------
+  const HITS = [
+    {kind:"hit", label:"1B", bases:1, runs:0},
+    {kind:"hit", label:"2B", bases:2, runs:0},
+    {kind:"hit", label:"3B", bases:3, runs:0},
+    {kind:"hit", label:"HR", bases:4, runs:1}
+  ];
+  const OUTS = [
+    {kind:"out", label:"K", runs:0},
+    {kind:"out", label:"Ҍ", runs:0}, // backwards K — called strikeout
+    {kind:"out", label:"GO", runs:0},
+    {kind:"out", label:"FO", runs:0},
+    {kind:"out", label:"LO", runs:0},
+    {kind:"out", label:"PO", runs:0},
+    {kind:"out", label:"DP", runs:0}
+  ];
+  const REACH = [
+    {kind:"walk", label:"BB", runs:0},
+    {kind:"walk", label:"HBP", runs:0},
+    {kind:"error", label:"E", runs:0},
+    {kind:"fc", label:"FC", runs:0},
+    {kind:"sac", label:"SAC", runs:0},
+    {kind:"sac", label:"SF", runs:0}
+  ];
+
+  function basesReached(ab) {
+    if (ab.kind === "empty" || ab.kind === "out") return 0;
+    if (ab.kind === "hit") return ab.runs > 0 ? 4 : ab.bases;
+    if (ab.kind === "walk" || ab.kind === "error" || ab.kind === "fc")
+      return ab.runs > 0 ? 4 : 1;
+    if (ab.kind === "sac") return ab.runs > 0 ? 4 : 0;
+    return 0;
+  }
+
+  // ---------- SVG diamond (tappable bases) ----------
+  // The diamond IS the input. Tap a base = runner reached that base.
+  // Tap home plate when already on base = scored (diamond shades red).
+  // Tap center = open quick picker for non-hit outcomes (K, BB, E, etc.).
+  function diamondSvg(ab) {
+    const reached = basesReached(ab);
+    const scored = ab.kind !== "empty" && ab.runs > 0;
+    const stroke = "#3a3a3a";
+    const adv = "#E04A1F";
+    const fill = scored ? "rgba(224,74,31,0.22)" : "transparent";
+    const txtColor = ab.kind === "empty" ? "#3a3a3a" : "#F5F2EC";
+    const label = ab.kind === "empty" ? "" : ab.label;
+
+    // Diamond corners on an 80x80 viewbox
+    // Home (bottom): 40,68  | 1B (right): 68,40  | 2B (top): 40,12  | 3B (left): 12,40
+    function line(b) {
+      const segs = [
+        ["40","68","68","40"], // home → 1B
+        ["68","40","40","12"], // 1B → 2B
+        ["40","12","12","40"], // 2B → 3B
+        ["12","40","40","68"]  // 3B → home
+      ];
+      if (reached < b) return "";
+      const [x1,y1,x2,y2] = segs[b-1];
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${adv}" stroke-width="3" stroke-linecap="round" pointer-events="none" />`;
+    }
+
+    function baseDot(x, y, lit) {
+      const f = lit ? adv : "#1F1F1F";
+      const s = lit ? adv : "#3a3a3a";
+      return `<circle cx="${x}" cy="${y}" r="3.5" fill="${f}" stroke="${s}" stroke-width="1" pointer-events="none" />`;
+    }
+
+    return `
+      <svg viewBox="0 0 80 80" width="86" height="86" class="cell-svg">
+        <!-- Tap zones, large triangles covering the whole cell, one per base -->
+        <polygon points="0,0 80,0 40,40"  fill="transparent" data-zone="2" />
+        <polygon points="80,0 80,80 40,40" fill="transparent" data-zone="1" />
+        <polygon points="0,80 80,80 40,40" fill="transparent" data-zone="0" />
+        <polygon points="0,0 0,80 40,40"   fill="transparent" data-zone="3" />
+
+        <!-- Diamond shape -->
+        <polygon points="40,12 68,40 40,68 12,40" fill="${fill}" stroke="${stroke}" stroke-width="1.5" pointer-events="none" />
+
+        <!-- Base path lines (drawn as runner advances) -->
+        ${line(1)}${line(2)}${line(3)}${line(4)}
+
+        <!-- Base dots (filled if reached) -->
+        ${baseDot(68, 40, reached >= 1)}
+        ${baseDot(40, 12, reached >= 2)}
+        ${baseDot(12, 40, reached >= 3)}
+        ${baseDot(40, 68, reached >= 4)}
+
+        <!-- Center label (auto-fills based on tap) -->
+        <text x="40" y="44" text-anchor="middle" font-size="14" font-family="ui-monospace, monospace" font-weight="bold" fill="${txtColor}" pointer-events="none">${label}</text>
+
+        <!-- Center tap zone — opens quick picker for K/BB/E/etc. -->
+        <circle cx="40" cy="40" r="11" fill="transparent" data-zone="center" />
+      </svg>
+    `;
+  }
+
+  // ---------- Tap handler (the heart of old-school scoring) ----------
+  // zone "0" = home plate, "1" = 1st, "2" = 2nd, "3" = 3rd, "center" = picker
+  function handleZoneTap(zone, batter, inning) {
+    const grid = state[activeHalf];
+    const cell = grid[batter][inning];
+
+    if (zone === "center") {
+      // Center of diamond → open picker for K, BB, E, HBP, FC, SAC, etc.
+      openPicker(batter, inning);
+      return;
+    }
+
+    const z = parseInt(zone);
+
+    if (z === 0) {
+      // Tapped HOME plate
+      if (cell.kind === "empty") {
+        // Empty diamond → home run (one tap, full circuit)
+        grid[batter][inning] = { kind: "hit", label: "HR", bases: 4, runs: 1 };
+      } else if (cell.kind === "hit" && cell.runs > 0) {
+        // Already a HR → clear
+        grid[batter][inning] = { kind: "empty" };
+      } else if (cell.kind !== "empty" && cell.kind !== "out" && cell.runs === 0) {
+        // On base (single/double/triple/walk/error/etc.) → mark as scored
+        cell.runs = 1;
+      } else {
+        // Out or other → clear
+        grid[batter][inning] = { kind: "empty" };
+      }
+    } else {
+      // Tapped 1st, 2nd, or 3rd base
+      const labels = ["", "1B", "2B", "3B"];
+      if (cell.kind === "hit" && cell.bases === z && cell.runs === 0) {
+        // Same base tapped twice → clear
+        grid[batter][inning] = { kind: "empty" };
+      } else {
+        // Set hit type based on which base was tapped
+        grid[batter][inning] = { kind: "hit", label: labels[z], bases: z, runs: 0 };
+      }
+    }
+
+    save();
+    render();
+  }
+
+  // ---------- Render ----------
+  function batterRuns(row) {
+    return row.reduce((s, ab) => s + (ab.kind === "empty" ? 0 : ab.runs), 0);
+  }
+  function inningRuns(grid, i) {
+    return grid.reduce((s, row) => s + (row[i].kind === "empty" ? 0 : row[i].runs), 0);
+  }
+  function totalRuns(grid) {
+    return grid.reduce((s, row) => s + batterRuns(row), 0);
+  }
+
+  function render() {
+    document.getElementById("dateLabel").textContent = state.date || "Pick a date";
+    document.getElementById("awayLabel").textContent = state.awayTeam;
+    document.getElementById("homeLabel").textContent = state.homeTeam;
+    document.getElementById("awayTotal").textContent = totalRuns(state.away);
+    document.getElementById("homeTotal").textContent = totalRuns(state.home);
+
+    document.getElementById("awayTab").classList.toggle("active", activeHalf === "away");
+    document.getElementById("homeTab").classList.toggle("active", activeHalf === "home");
+    document.getElementById("awayTab").textContent = state.awayTeam + " (Away)";
+    document.getElementById("homeTab").textContent = state.homeTeam + " (Home)";
+
+    const grid = state[activeHalf];
+    const lineup = activeHalf === "away" ? state.awayLineup : state.homeLineup;
+    const teamName = activeHalf === "away" ? state.awayTeam : state.homeTeam;
+
+    document.getElementById("teamHeader").textContent = teamName;
+
+    const body = document.getElementById("gridBody");
+    let html = "";
+    for (let b = 0; b < 9; b++) {
+      html += `<tr>
+        <td class="batter-col">
+          <span class="batter-num">${b+1}</span>
+          <input class="batter-input" data-batter="${b}" value="${escapeHtml(lineup[b] || "")}" placeholder="Batter name" />
+        </td>`;
+      for (let i = 0; i < 9; i++) {
+        html += `<td class="cell">
+          <div class="cell-wrap" data-batter="${b}" data-inning="${i}" aria-label="At-bat batter ${b+1} inning ${i+1}">
+            ${diamondSvg(grid[b][i])}
+          </div>
+        </td>`;
+      }
+      html += `<td class="runs-col">${batterRuns(grid[b])}</td>
+      </tr>`;
+    }
+    html += `<tr class="totals-row">
+      <td class="label">Inning runs</td>`;
+    for (let i = 0; i < 9; i++) {
+      html += `<td>${inningRuns(grid, i)}</td>`;
+    }
+    html += `<td class="grand">${totalRuns(grid)}</td></tr>`;
+    body.innerHTML = html;
+
+    // wire up base-zone taps inside each cell's SVG
+    body.querySelectorAll(".cell-wrap").forEach(wrap => {
+      const batter = parseInt(wrap.dataset.batter);
+      const inning = parseInt(wrap.dataset.inning);
+      wrap.querySelectorAll("[data-zone]").forEach(zone => {
+        zone.addEventListener("click", (e) => {
+          e.stopPropagation();
+          handleZoneTap(zone.dataset.zone, batter, inning);
+        });
+      });
+    });
+    // wire up name inputs
+    body.querySelectorAll(".batter-input").forEach(inp => {
+      inp.addEventListener("input", (e) => {
+        const idx = parseInt(inp.dataset.batter);
+        if (activeHalf === "away") state.awayLineup[idx] = e.target.value;
+        else state.homeLineup[idx] = e.target.value;
+        save();
+      });
+    });
+
+    renderReward();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[c]);
+  }
+
+  // ---------- Reward ----------
+  function gameComplete() {
+    function inningHas3Outs(grid, i) {
+      let outs = 0;
+      for (let b = 0; b < 9; b++) if (grid[b][i].kind === "out") outs++;
+      return outs >= 3;
+    }
+    for (let i = 0; i < 9; i++) {
+      if (!inningHas3Outs(state.away, i)) return false;
+      if (!inningHas3Outs(state.home, i)) return false;
+    }
+    return true;
+  }
+
+  function rewardCode() {
+    const seed = `${state.date}-${state.awayTeam}-${state.homeTeam}`;
+    let hash = 0;
+    for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+    return `${REWARD.codePrefix}-${hash.toString(36).toUpperCase().slice(0, 6)}`;
+  }
+
+  function renderReward() {
+    const el = document.getElementById("reward");
+    if (gameComplete()) {
+      el.classList.add("complete");
+      el.innerHTML = `
+        <p class="kicker">Game Complete</p>
+        <h2>You scored the whole game.</h2>
+        <p style="margin-top:12px;">Show this code at <strong>${REWARD.redeemAt}</strong> to claim your <strong class="ember">${REWARD.prize}</strong> from <strong>${REWARD.sponsor}</strong>.</p>
+        <p class="code">${rewardCode()}</p>
+        <p class="muted" style="font-size:11px; margin-top:12px;">One redemption per fan, per game. Code expires at the final out.</p>
+      `;
+    } else {
+      el.classList.remove("complete");
+      el.innerHTML = `
+        <p class="kicker">Tonight&rsquo;s Reward</p>
+        <p style="margin-top:8px;">
+          Fill out all 9 innings for both teams to unlock a
+          <span class="ember">${REWARD.prize}</span>, courtesy of <span class="ember">${REWARD.sponsor}</span>.
+        </p>
+      `;
+    }
+  }
+
+  // ---------- Picker modal (for non-hit outcomes) ----------
+  // Only opens when user taps the CENTER of the diamond.
+  // Hits and scoring are handled directly via base taps (handleZoneTap).
+  function openPicker(batter, inning) {
+    const wrap = document.createElement("div");
+    wrap.className = "modal-bg";
+    wrap.innerHTML = `
+      <div class="modal">
+        <div class="modal-head">
+          <h3>Strikeout / Walk / Other</h3>
+          <button class="btn" data-close>Close</button>
+        </div>
+        <p class="muted" style="font-size:13px; margin-top:8px;">
+          For hits, tap the bases on the diamond. Use this for everything else &mdash; then tap home plate later if the runner scores.
+        </p>
+        <div class="picker-section">
+          <p class="title">Outs</p>
+          <div class="picker-grid cols-4" id="outGrid"></div>
+        </div>
+        <div class="picker-section">
+          <p class="title">Reached / Other</p>
+          <div class="picker-grid cols-3" id="reachGrid"></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" data-clear>Clear cell</button>
+          <p class="muted" style="font-size:11px;">Tap any outcome to save.</p>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    function fillGrid(id, options) {
+      const g = wrap.querySelector(id);
+      options.forEach(o => {
+        const b = document.createElement("button");
+        b.className = "pick-btn";
+        b.textContent = o.label;
+        b.addEventListener("click", () => {
+          state[activeHalf][batter][inning] = Object.assign({}, o);
+          save();
+          render();
+          close();
+        });
+        g.appendChild(b);
+      });
+    }
+    fillGrid("#outGrid", OUTS);
+    fillGrid("#reachGrid", REACH);
+
+    function close() { wrap.remove(); }
+    wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
+    wrap.querySelector("[data-close]").addEventListener("click", close);
+    wrap.querySelector("[data-clear]").addEventListener("click", () => {
+      state[activeHalf][batter][inning] = {kind:"empty"};
+      save(); render(); close();
+    });
+  }
+
+  // ---------- Setup modal ----------
+  function openSetup() {
+    const wrap = document.createElement("div");
+    wrap.className = "modal-bg";
+    let draft = JSON.parse(JSON.stringify(state));
+    wrap.innerHTML = `
+      <div class="modal wide">
+        <div class="modal-head">
+          <h3>Game Setup</h3>
+          <button class="btn" data-close>Close</button>
+        </div>
+        <div class="setup-fields">
+          <label><span class="lab">Date</span><input type="date" id="setDate" value="${escapeHtml(draft.date)}" /></label>
+          <label><span class="lab">Away Team</span><input type="text" id="setAway" value="${escapeHtml(draft.awayTeam)}" /></label>
+          <label><span class="lab">Home Team</span><input type="text" id="setHome" value="${escapeHtml(draft.homeTeam)}" /></label>
+        </div>
+        <div class="scan-row">
+          <div class="scan-text">
+            <strong style="color:var(--bone);">Manager / coach:</strong> snap a photo of the gameday lineup card.
+            We&rsquo;ll OCR it, drop it into the scorebook, and queue a social post.
+          </div>
+          <input type="file" id="scanInput" accept="image/*" capture="environment" style="display:none;" />
+          <button class="btn btn-primary" data-scan>Scan Lineup Card</button>
+        </div>
+        <div id="scanPreview"></div>
+
+        <div class="social-toggles">
+          <span class="muted" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em;">Auto-post lineup to:</span>
+          <label><input type="checkbox" id="socX" checked /> X / Twitter</label>
+          <label><input type="checkbox" id="socIG" checked /> Instagram</label>
+          <label><input type="checkbox" id="socFB" checked /> Facebook</label>
+          <label><input type="checkbox" id="socWeb" checked /> Website lineup page</label>
+        </div>
+
+        <div class="lineup-pair">
+          <div class="lineup-block">
+            <p class="head" id="awayHead">${escapeHtml(draft.awayTeam)} lineup</p>
+            <div id="awayLineupRows"></div>
+          </div>
+          <div class="lineup-block">
+            <p class="head" id="homeHead">${escapeHtml(draft.homeTeam)} lineup</p>
+            <div id="homeLineupRows"></div>
+          </div>
+        </div>
+        <div class="modal-foot right">
+          <button class="btn" data-close>Cancel</button>
+          <button class="btn btn-primary" data-save>Save Setup</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    function rowsHtml(prefix, lineup) {
+      return lineup.map((n, i) =>
+        `<div class="lineup-row"><span class="num">${i+1}</span><input data-${prefix}="${i}" value="${escapeHtml(n)}" placeholder="Batter ${i+1}" /></div>`
+      ).join("");
+    }
+    wrap.querySelector("#awayLineupRows").innerHTML = rowsHtml("away", draft.awayLineup);
+    wrap.querySelector("#homeLineupRows").innerHTML = rowsHtml("home", draft.homeLineup);
+
+    wrap.querySelectorAll("[data-away]").forEach(inp => {
+      inp.addEventListener("input", (e) => { draft.awayLineup[parseInt(inp.dataset.away)] = e.target.value; });
+    });
+    wrap.querySelectorAll("[data-home]").forEach(inp => {
+      inp.addEventListener("input", (e) => { draft.homeLineup[parseInt(inp.dataset.home)] = e.target.value; });
+    });
+    wrap.querySelector("#setDate").addEventListener("input", e => draft.date = e.target.value);
+    wrap.querySelector("#setAway").addEventListener("input", e => {
+      draft.awayTeam = e.target.value;
+      wrap.querySelector("#awayHead").textContent = e.target.value + " lineup";
+    });
+    wrap.querySelector("#setHome").addEventListener("input", e => {
+      draft.homeTeam = e.target.value;
+      wrap.querySelector("#homeHead").textContent = e.target.value + " lineup";
+    });
+
+    // ---- Scan lineup card flow ----
+    const scanInput = wrap.querySelector("#scanInput");
+    const scanPreview = wrap.querySelector("#scanPreview");
+
+    wrap.querySelector("[data-scan]").addEventListener("click", () => {
+      // Ask which team this card is for
+      const which = confirm(
+        "Is this the HOME lineup card?\n\nOK = Home (Glens Falls Dragons)\nCancel = Away team"
+      ) ? "home" : "away";
+      scanInput.dataset.target = which;
+      scanInput.click();
+    });
+
+    scanInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const which = scanInput.dataset.target || "home";
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        scanPreview.innerHTML = `
+          <div class="scan-preview">
+            <img src="${ev.target.result}" alt="Lineup card" />
+            <div class="processing" id="ocrStatus">Reading the card…</div>
+          </div>
+        `;
+        // Simulate OCR (in production: POST to /api/ocr-lineup which calls Claude/OpenAI vision)
+        setTimeout(() => {
+          // Mock extraction — real version returns the 9 batters + positions
+          const mockNames = which === "home"
+            ? ["Marcus Chen, SS", "Tyler Brooks, CF", "DeShawn Wells, 1B", "Anthony Russo, RF",
+               "Jake Sullivan, C", "Brendan O'Hara, 3B", "Carlos Mendez, LF", "Zack Petrov, 2B", "Riley McCarthy, P"]
+            : ["J. Hartwell, 2B", "M. Diaz, CF", "K. Brennan, 3B", "T. Okafor, 1B",
+               "S. Romano, DH", "C. Whitford, RF", "A. Park, LF", "B. Kowalski, C", "D. Vasquez, P"];
+
+          const teamLabel = which === "home" ? state.homeTeam : state.awayTeam;
+          const socStatus = [];
+          if (wrap.querySelector("#socX").checked)   socStatus.push("X");
+          if (wrap.querySelector("#socIG").checked)  socStatus.push("Instagram");
+          if (wrap.querySelector("#socFB").checked)  socStatus.push("Facebook");
+          if (wrap.querySelector("#socWeb").checked) socStatus.push("Website");
+
+          scanPreview.innerHTML = `
+            <div class="scan-preview">
+              <img src="${ev.target.result}" alt="Lineup card" />
+              <p class="ember" style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 8px;">
+                Extracted — ${escapeHtml(teamLabel)}
+              </p>
+              <div id="extractedRows" style="display:flex; flex-direction:column; gap:4px; margin-bottom:12px;"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <p class="muted" style="font-size:12px; margin:0;">
+                  Will post to: <strong style="color:var(--ember);">${socStatus.join(", ") || "nowhere"}</strong>
+                </p>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn" data-rescan>Re-scan</button>
+                  <button class="btn btn-primary" data-apply>Apply &amp; Queue Posts</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const rows = scanPreview.querySelector("#extractedRows");
+          mockNames.forEach((name, i) => {
+            const r = document.createElement("div");
+            r.className = "lineup-row";
+            r.innerHTML = `<span class="num">${i+1}</span><input data-idx="${i}" value="${escapeHtml(name)}" />`;
+            rows.appendChild(r);
+          });
+
+          scanPreview.querySelector("[data-rescan]").addEventListener("click", () => {
+            scanPreview.innerHTML = "";
+            scanInput.value = "";
+          });
+          scanPreview.querySelector("[data-apply]").addEventListener("click", () => {
+            const inputs = scanPreview.querySelectorAll("[data-idx]");
+            const lineup = Array.from(inputs).map(i => i.value);
+            if (which === "home") {
+              draft.homeLineup = lineup;
+              wrap.querySelector("#homeLineupRows").innerHTML = "";
+              lineup.forEach((n, i) => {
+                const div = document.createElement("div");
+                div.className = "lineup-row";
+                div.innerHTML = `<span class="num">${i+1}</span><input data-home="${i}" value="${escapeHtml(n)}" />`;
+                wrap.querySelector("#homeLineupRows").appendChild(div);
+              });
+            } else {
+              draft.awayLineup = lineup;
+              wrap.querySelector("#awayLineupRows").innerHTML = "";
+              lineup.forEach((n, i) => {
+                const div = document.createElement("div");
+                div.className = "lineup-row";
+                div.innerHTML = `<span class="num">${i+1}</span><input data-away="${i}" value="${escapeHtml(n)}" />`;
+                wrap.querySelector("#awayLineupRows").appendChild(div);
+              });
+            }
+            // Re-bind input handlers for the new fields
+            wrap.querySelectorAll("[data-away]").forEach(inp => {
+              inp.addEventListener("input", e => { draft.awayLineup[parseInt(inp.dataset.away)] = e.target.value; });
+            });
+            wrap.querySelectorAll("[data-home]").forEach(inp => {
+              inp.addEventListener("input", e => { draft.homeLineup[parseInt(inp.dataset.home)] = e.target.value; });
+            });
+            alert(`Lineup applied for ${teamLabel}.\n\nIn production: queued for posting to ${socStatus.join(", ") || "no channels"}.`);
+            scanPreview.innerHTML = "";
+            scanInput.value = "";
+          });
+        }, 1400);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function close() { wrap.remove(); }
+    wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
+    wrap.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", close));
+    wrap.querySelector("[data-save]").addEventListener("click", () => {
+      Object.assign(state, draft);
+      save(); render(); close();
+    });
+  }
+
+  // ---------- Schedule banner / autoload ----------
+  function applyGame(g) {
+    state.date = g.date;
+    state.awayTeam = g.away;
+    state.homeTeam = g.home;
+    save();
+    renderSchedule();
+    render();
+  }
+
+  function renderSchedule() {
+    const g = findTonightsGame();
+    const today = todayISO();
+    const isToday = g.date === today;
+    document.getElementById("schedKicker").textContent =
+      isToday ? `Tonight at ${g.venue}` : `Next up at ${g.venue}`;
+    document.getElementById("schedMatchup").textContent =
+      `${g.away} @ ${g.home}`;
+    const niceDate = new Date(g.date + "T12:00:00").toLocaleDateString("en-US", {
+      weekday: "long", month: "long", day: "numeric"
+    });
+    document.getElementById("schedMeta").textContent =
+      `${niceDate} · First pitch ${g.first_pitch} · ${g.type}`;
+    updateRadio(g, isToday);
+  }
+
+  // ---------- Radio ----------
+  function updateRadio(g, isToday) {
+    const dot = document.getElementById("liveDot");
+    const status = document.getElementById("radioStatus");
+    const btn = document.getElementById("radioBtn");
+    const audio = document.getElementById("radioAudio");
+
+    // Live window: 30 min before first pitch through ~3 hours after
+    const live = isToday && isInLiveWindow(g.first_pitch);
+    if (live && RADIO_STREAM_URL) {
+      dot.classList.add("on");
+      status.textContent = "On air — tap to listen";
+      btn.disabled = false;
+      audio.src = RADIO_STREAM_URL;
+    } else if (live) {
+      dot.classList.add("on");
+      status.textContent = "On air (stream URL pending)";
+      btn.disabled = true;
+    } else {
+      dot.classList.remove("on");
+      status.textContent = isToday
+        ? `First pitch ${g.first_pitch}`
+        : "Off air until game time";
+      btn.disabled = true;
+    }
+  }
+
+  function isInLiveWindow(firstPitch) {
+    // firstPitch is like "6:30pm" — parse roughly
+    const m = /(\d+):(\d+)(am|pm)/i.exec(firstPitch);
+    if (!m) return false;
+    let h = parseInt(m[1]), min = parseInt(m[2]);
+    if (m[3].toLowerCase() === "pm" && h < 12) h += 12;
+    const now = new Date();
+    const start = new Date(); start.setHours(h, min - GAME_DAY_WINDOW_MIN, 0, 0);
+    const end = new Date(); end.setHours(h + 3, min, 0, 0);
+    return now >= start && now <= end;
+  }
+
+  document.getElementById("radioBtn").addEventListener("click", () => {
+    const audio = document.getElementById("radioAudio");
+    const btn = document.getElementById("radioBtn");
+    if (audio.paused) { audio.play(); btn.textContent = "■"; }
+    else { audio.pause(); btn.textContent = "▶"; }
+  });
+
+  // ---------- Game picker (wrong game?) ----------
+  document.getElementById("wrongGameLink").addEventListener("click", () => {
+    const wrap = document.createElement("div");
+    wrap.className = "modal-bg";
+    wrap.innerHTML = `
+      <div class="modal">
+        <div class="modal-head">
+          <h3>Pick a Game</h3>
+          <button class="btn" data-close>Close</button>
+        </div>
+        <p class="muted" style="font-size:13px; margin-top:12px;">
+          Doubleheader, weather change, exhibition? Pick the right matchup or enter custom teams.
+        </p>
+        <div id="gameList" style="margin-top:12px; display:flex; flex-direction:column; gap:6px;"></div>
+        <div class="modal-foot">
+          <button class="btn" data-custom>Enter Custom Game</button>
+          <span class="muted" style="font-size:11px;">Tap a game to load it.</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    const list = wrap.querySelector("#gameList");
+    SCHEDULE_2026.forEach(g => {
+      const niceDate = new Date(g.date + "T12:00:00").toLocaleDateString("en-US", {
+        weekday: "short", month: "short", day: "numeric"
+      });
+      const row = document.createElement("button");
+      row.className = "btn";
+      row.style.cssText = "text-align:left; padding:12px; font-size:13px;";
+      row.innerHTML = `<strong>${niceDate}</strong> &nbsp; ${g.away} @ ${g.home} &nbsp; <span class="muted">${g.first_pitch} · ${g.venue}</span>`;
+      row.addEventListener("click", () => { applyGame(g); wrap.remove(); });
+      list.appendChild(row);
+    });
+    function close() { wrap.remove(); }
+    wrap.addEventListener("click", e => { if (e.target === wrap) close(); });
+    wrap.querySelector("[data-close]").addEventListener("click", close);
+    wrap.querySelector("[data-custom]").addEventListener("click", () => { close(); openSetup(); });
+  });
+
+  // ---------- Buttons ----------
+  document.getElementById("awayTab").addEventListener("click", () => { activeHalf = "away"; render(); });
+  document.getElementById("homeTab").addEventListener("click", () => { activeHalf = "home"; render(); });
+  document.getElementById("setupBtn").addEventListener("click", openSetup);
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `dragons-scorebook-${state.date || new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("Start a new scorebook? This clears the current game.")) return;
+    state = {
+      date: "", awayTeam: "Visitors", homeTeam: "Glens Falls Dragons",
+      awayLineup: Array(9).fill(""), homeLineup: Array(9).fill(""),
+      away: emptyGrid(), home: emptyGrid()
+    };
+    save(); render();
+  });
+
+  // Auto-apply tonight's game if scorebook is empty
+  if (!state.date) {
+    const g = findTonightsGame();
+    state.date = g.date;
+    state.awayTeam = g.away;
+    state.homeTeam = g.home;
+    save();
+  }
+
+  renderSchedule();
+  render();
+
+  // Refresh radio status every minute (in case the user keeps the page open through first pitch)
+  setInterval(renderSchedule, 60 * 1000);
+</script>
+</body>
+</html>

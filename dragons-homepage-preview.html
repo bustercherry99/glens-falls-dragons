@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glens Falls Dragons — Homepage Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #0A0A0A;
+    --ink-soft:   #141414;
+    --ink-line:   #1F1F1F;
+    --ember:      #E04A1F;
+    --ember-deep: #B33310;
+    --ember-warm: #F17A2A;
+    --bone:       #F5F2EC;
+    --bone-muted: #B8B3A9;
+    --scale:      #2F7D3A;
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  html, body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── GRAIN TEXTURE ─── */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.65'/></svg>");
+  }
+
+  /* ─── CONTAINER ─── */
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 768px)  { .container { padding: 0 2rem; } }
+  @media (min-width: 1280px) { .container { padding: 0 3rem; } }
+
+  /* ─── SPONSORS STRIP (scrolling) ─── */
+  .sponsors-strip {
+    background: #111111;
+    border-bottom: 1px solid var(--ink-line);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 12px 0;
+    position: relative;
+  }
+  .sponsors-strip::before,
+  .sponsors-strip::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .sponsors-strip::before { left: 0;  background: linear-gradient(to right, #111111, transparent); }
+  .sponsors-strip::after  { right: 0; background: linear-gradient(to left,  #111111, transparent); }
+  .sponsors-strip-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 52px;
+    animation: marquee 40s linear infinite;
+  }
+  .sponsors-strip-inner:hover { animation-play-state: paused; }
+  .sponsors-strip a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+  }
+  .sponsors-strip a:hover { opacity: 0.85; }
+  .sponsors-strip img {
+    height: 36px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    filter: none;
+    opacity: 1;
+  }
+  .sponsors-strip .sp-name {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--bone-muted);
+  }
+  .sponsors-strip .sp-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    flex-shrink: 0;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,10,10,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--bone);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--ember); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--bone-muted);
+    text-decoration: none;
+  }
+  .nav-links a:hover { color: var(--bone); }
+  .nav-cta {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--ember);
+    color: var(--bone);
+    padding: 0 20px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--ember-deep); }
+
+  /* ─── NAV DROPDOWN ─── */
+  .nav-links li { position: relative; }
+  .nav-links .has-dropdown > a::after {
+    content: "▾";
+    font-size: 0.55rem;
+    margin-left: 6px;
+    color: var(--bone-muted);
+  }
+  .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: -16px;
+    min-width: 240px;
+    background: #0f0f0f;
+    border: 1px solid var(--ink-line);
+    border-radius: 3px;
+    padding: 8px 0;
+    list-style: none;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+    z-index: 60;
+  }
+  .nav-links .has-dropdown:hover .nav-dropdown,
+  .nav-links .has-dropdown:focus-within .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .nav-dropdown li { padding: 0; }
+  .nav-dropdown a {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    color: var(--bone);
+    padding: 10px 18px;
+    text-transform: uppercase;
+    border-left: 2px solid transparent;
+  }
+  .nav-dropdown a:hover {
+    color: var(--ember-warm);
+    border-left-color: var(--ember);
+    background: rgba(224,74,31,0.06);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--ink);
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Ember radial glow */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 80% 70% at 28% 55%, rgba(224,74,31,0.20) 0%, rgba(10,10,10,0) 68%);
+    pointer-events: none;
+  }
+
+  /* Hot-spot behind logo */
+  .hero-glow {
+    position: absolute;
+    left: 18%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(179,51,16,0.28) 0%, rgba(10,10,10,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    padding-top: 7rem;
+    padding-bottom: 6rem;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ember);
+    margin-bottom: 2rem;
+  }
+  .pgcbl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 8px 16px 8px 10px;
+    text-decoration: none;
+  }
+  .pgcbl-badge img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+  }
+  .pgcbl-badge span {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-muted);
+  }
+
+  .hero-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-lockup {
+      flex-direction: row;
+      align-items: center;
+      gap: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-lockup { gap: 5rem; }
+  }
+
+  /* Logo */
+  .hero-logo-wrap {
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 52px rgba(224, 74, 31, 0.42));
+  }
+  .hero-logo-wrap img {
+    height: 180px;
+    width: auto;
+    object-fit: contain;
+  }
+  @media (min-width: 768px)  { .hero-logo-wrap img { height: 240px; } }
+  @media (min-width: 1024px) { .hero-logo-wrap img { height: 300px; } }
+
+  /* Wordmark */
+  .hero-wordmark {
+    font-family: var(--font-display);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .hero-wordmark-city {
+    display: block;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+  }
+  .hero-wordmark-name {
+    display: block;
+    font-size: clamp(4rem, 9vw, 7rem);
+  }
+
+  /* Tagline */
+  .hero-tagline {
+    margin-top: 2rem;
+    max-width: 480px;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--bone-muted);
+  }
+
+  /* CTAs */
+  .hero-ctas {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .btn-primary {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--ember);
+    color: var(--bone);
+    height: 48px;
+    padding: 0 2rem;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--ember-deep); }
+  .btn-ghost {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(245,242,236,0.25);
+    color: var(--bone);
+    height: 48px;
+    padding: 0 2rem;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(245,242,236,0.5);
+    background: rgba(245,242,236,0.05);
+  }
+
+  /* ─── NEXT GAME ─── */
+  .next-game {
+    border-top: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+  }
+  .next-game-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2.5rem 0;
+  }
+  @media (min-width: 768px) {
+    .next-game-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3.5rem 0;
+    }
+  }
+  .ng-eyebrow {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ember);
+    margin-bottom: 0.5rem;
+  }
+  .ng-date {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .ng-matchup {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--bone-muted);
+  }
+  .ng-matchup span { color: var(--ember); }
+  .countdown {
+    display: flex;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  .cd-val {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .cd-lbl {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--bone-muted);
+    margin-top: 4px;
+  }
+
+  /* ─── GAME TILES ─── */
+  .tiles-section { padding: 5rem 0 7rem; }
+  .section-eyebrow {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ember);
+    margin-bottom: 0.75rem;
+  }
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    color: var(--bone);
+    max-width: 600px;
+  }
+  .section-heading .muted { color: var(--bone-muted); }
+  .tiles-grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 600px) { .tiles-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .tiles-grid { grid-template-columns: repeat(4, 1fr); } }
+  .tile {
+    aspect-ratio: 4/5;
+    border-radius: 2px;
+    border: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+    display: block;
+  }
+  .tile-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(179,51,16,0.35) 0%, var(--ink) 55%);
+    transition: transform 0.5s ease;
+  }
+  .tile:hover .tile-bg { transform: scale(1.05); }
+  .tile-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--ink) 0%, rgba(10,10,10,0.35) 50%, transparent 100%);
+  }
+  .tile-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+  }
+  .tile-label {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--bone);
+  }
+  .tile-sub {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--bone-muted);
+  }
+
+  /* ─── UPCOMING GAMES ─── */
+  .upcoming {
+    border-top: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+    padding: 4rem 0 5rem;
+  }
+  .upcoming-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .upcoming-link {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--bone-muted);
+    text-decoration: none;
+  }
+  .upcoming-link:hover { color: var(--bone); }
+  .game-list { list-style: none; border-top: 1px solid var(--ink-line); border-bottom: 1px solid var(--ink-line); }
+  .game-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--ink-line);
+    align-items: center;
+  }
+  .game-row:last-child { border-bottom: none; }
+  @media (min-width: 768px) {
+    .game-row { grid-template-columns: 180px 1fr 220px 140px; }
+  }
+  .game-date {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .game-opp { font-size: 0.9rem; color: var(--bone); }
+  .game-venue { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bone-muted); margin-top: 2px; }
+  .game-promo { font-size: 0.8rem; color: var(--ember); }
+  .game-ticket {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    background: var(--ember);
+    color: var(--bone);
+    height: 38px;
+    padding: 0 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .game-ticket:hover { background: var(--ember-deep); }
+  .game-away { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bone-muted); }
+
+  /* ─── SPONSORS SECTION ─── */
+  .sponsors-section {
+    border-top: 1px solid var(--ink-line);
+    padding: 5rem 0 6rem;
+    background: var(--ink);
+  }
+  .wall-eyebrow {
+    color: var(--ember);
+    font-family: 'DM Mono', monospace, var(--font-body);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    margin-bottom: 12px;
+  }
+  .wall-eyebrow::before {
+    content: "■";
+    margin-right: 10px;
+    font-size: 8px;
+    vertical-align: 2px;
+  }
+  .wall-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .wall-title em { font-style: normal; color: var(--scale); }
+  .wall-sub {
+    color: var(--bone-muted);
+    font-size: 1rem;
+    max-width: 560px;
+    margin-top: 1rem;
+    line-height: 1.65;
+  }
+  .tier-row { margin-top: 3.5rem; }
+  .tier-bar {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .tier-bar .t-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--bone);
+    letter-spacing: 0.08em;
+  }
+  .tier-bar .t-price {
+    font-size: 0.65rem;
+    color: var(--bone-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .tier-bar .t-line {
+    flex: 1;
+    height: 1px;
+    background: var(--ink-line);
+    align-self: center;
+  }
+  .grid-grand    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-diamond  { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-supporter{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  @media (max-width: 768px) {
+    .grid-grand    { grid-template-columns: 1fr 1fr; }
+    .grid-diamond  { grid-template-columns: 1fr 1fr; }
+    .grid-supporter{ grid-template-columns: repeat(3, 1fr); }
+  }
+  .sp-tile {
+    background: #ffffff;
+    border-radius: 6px;
+    aspect-ratio: 16/10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .sp-tile::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--ember);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+  }
+  .sp-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px -16px rgba(224,74,31,0.45);
+  }
+  .sp-tile:hover::after { transform: scaleX(1); }
+  .sp-tile img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .sp-tile.compact img { max-height: 72%; max-width: 72%; }
+  .sp-tile.small { aspect-ratio: 1/1; padding: 16px; }
+  .sp-tile.empty {
+    background: transparent;
+    border: 1.5px dashed rgba(245,242,236,0.15);
+    color: var(--bone-muted);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    text-align: center;
+  }
+  .sp-tile.empty:hover {
+    border-color: var(--ember);
+    color: var(--ember);
+    transform: none;
+    box-shadow: none;
+  }
+  .sp-tile.empty::after { display: none; }
+  .sponsor-cta-block {
+    margin-top: 3.5rem;
+    padding: 2.5rem 3rem;
+    background: var(--ink-soft);
+    border-left: 4px solid var(--ember);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .sponsor-cta-block h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+  }
+  .sponsor-cta-block p { color: var(--bone-muted); max-width: 440px; font-size: 0.9rem; }
+
+  /* ─── FULL SCHEDULE SECTION ─── */
+  .schedule-section {
+    background: var(--ink);
+    border-top: 1px solid var(--ink-line);
+    padding: 80px 0 96px;
+  }
+  .schedule-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .sched-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sched-toggle {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    padding: 7px 20px;
+    border-radius: 3px;
+    border: 1px solid var(--ink-line);
+    background: transparent;
+    color: var(--bone-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .sched-toggle.active {
+    background: var(--ember);
+    border-color: var(--ember);
+    color: #fff;
+  }
+  .sched-toggle:hover:not(.active) {
+    border-color: var(--bone-muted);
+    color: var(--bone);
+  }
+  .sched-print-btn {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    padding: 7px 20px;
+    border-radius: 3px;
+    border: 1px solid var(--ink-line);
+    background: transparent;
+    color: var(--bone-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-left: 8px;
+  }
+  .sched-print-btn:hover { border-color: var(--bone); color: var(--bone); }
+
+  /* List view */
+  .sched-month-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    letter-spacing: 0.06em;
+    color: var(--ember);
+    border-bottom: 1px solid var(--ink-line);
+    padding-bottom: 8px;
+    margin-bottom: 2px;
+    margin-top: 40px;
+  }
+  .sched-month-title:first-child { margin-top: 0; }
+  .sched-table { width: 100%; border-collapse: collapse; }
+  .sched-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-muted);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .sched-table tr.sched-row { border-bottom: 1px solid var(--ink-line); transition: background 0.12s; }
+  .sched-table tr.sched-row:hover { background: rgba(255,255,255,0.025); }
+  .sched-table tr.sched-row.home { border-left: 3px solid var(--ember); }
+  .sched-table tr.sched-row.away { border-left: 3px solid transparent; }
+  .sched-table td { padding: 12px 14px; vertical-align: middle; color: var(--bone); }
+  .sched-date-day { font-weight: 600; font-size: 14px; }
+  .sched-date-dow { font-size: 11px; color: var(--bone-muted); margin-top: 1px; }
+  .sched-opp { font-weight: 500; font-size: 14px; }
+  .sched-prep { font-size: 11px; color: var(--bone-muted); margin-right: 3px; }
+  .sched-time { text-align: right; color: var(--bone-muted); font-size: 12px; white-space: nowrap; }
+  .sched-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; }
+  .sched-badge.home { background: var(--ember); color: #fff; }
+  .sched-badge.away { background: transparent; border: 1px solid var(--bone-muted); color: var(--bone-muted); }
+  @media (max-width: 600px) {
+    .sched-table th:last-child, .sched-table td:last-child { display: none; }
+  }
+
+  /* Calendar view */
+  #hp-cal-view { display: none; }
+  .hp-cal-month { margin-bottom: 48px; }
+  .hp-cal-month-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    letter-spacing: 0.06em;
+    color: var(--ember);
+    border-bottom: 1px solid var(--ink-line);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .hp-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .hp-cal-dow { text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone-muted); padding: 6px 0; }
+  .hp-cal-day { border-radius: 12px; min-height: 80px; padding: 9px 7px 7px; display: flex; flex-direction: column; background: var(--ink-soft); border: 1px solid var(--ink-line); }
+  .hp-cal-day.empty { background: transparent; border-color: transparent; }
+  .hp-cal-day.has-home { background: var(--ember); border-color: var(--ember); border-radius: 14px; box-shadow: 0 4px 16px rgba(224,74,31,0.35); }
+  .hp-cal-day.has-away { background: #1c1c1c; border-color: #2e2e2e; border-radius: 14px; }
+  .hp-cal-num { font-size: 12px; font-weight: 700; line-height: 1; color: var(--bone); }
+  .hp-cal-day.has-home .hp-cal-num { color: rgba(255,255,255,0.75); }
+  .hp-cal-day.has-away .hp-cal-num { color: rgba(255,255,255,0.45); }
+  .hp-cal-day.empty .hp-cal-num { color: transparent; }
+  .hp-cal-chip { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--font-display); font-size: clamp(10px, 1.3vw, 15px); letter-spacing: 0.04em; line-height: 1.2; color: #fff; margin-top: 3px; }
+  .hp-cal-chip.away { color: rgba(255,255,255,0.7); }
+  @media (max-width: 700px) {
+    .hp-cal-day { min-height: 58px; padding: 6px 4px 4px; }
+    .hp-cal-chip { font-size: 9px; }
+  }
+  @media (max-width: 460px) {
+    .hp-cal-day { min-height: 44px; padding: 5px 3px; border-radius: 6px !important; }
+    .hp-cal-chip { font-size: 7px; }
+    .hp-cal-num { font-size: 9px; }
+  }
+
+  /* ─── FOOTER STUB ─── */
+  .footer {
+    border-top: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--bone-muted);
+  }
+
+  /* ─── PREVIEW BADGE ─── */
+  .preview-badge {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: rgba(224,74,31,0.9);
+    color: #fff;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 2px;
+    font-family: var(--font-body);
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<!-- Sponsors scrolling strip -->
+<div class="sponsors-strip">
+  <div class="sponsors-strip-inner">
+    <!-- Grand Slam -->
+    <a href="https://www.hannaford.com" target="_blank" rel="noopener"><img src="public/sponsors/hannaford-stores.png" alt="Hannaford" /><span class="sp-name">Hannaford</span></a>
+    <span class="sp-dot"></span>
+    <a href="https://www.hhhn.org" target="_blank" rel="noopener"><img src="public/sponsors/hudson-headwaters.png" alt="Hudson Headwaters" /><span class="sp-name">Hudson Headwaters</span></a>
+    <span class="sp-dot"></span>
+    <a href="https://www.lianissangf.com" target="_blank" rel="noopener"><img src="public/sponsors/lia-nissan-glens-falls.png" alt="Lia Nissan" /><span class="sp-name">Lia Nissan of Glens Falls</span></a>
+    <span class="sp-dot"></span>
+    <!-- Diamond -->
+    <a href="https://cooperscavefcu.com" target="_blank" rel="noopener"><img src="public/sponsors/ccfcu.png" alt="Cooper's Cave FCU" /><span class="sp-name">Cooper's Cave FCU</span></a>
+    <span class="sp-dot"></span>
+    <a href="https://www.cwiweb.org" target="_blank" rel="noopener"><img src="public/sponsors/cwi.png" alt="CWI" /><span class="sp-name">CWI</span></a>
+    <span class="sp-dot"></span>
+    <a href="https://www.crisbro.com" target="_blank" rel="noopener"><img src="public/sponsors/crisafulli-bros.png" alt="Crisafulli Bros" /><span class="sp-name">Crisafulli Bros</span></a>
+    <span class="sp-dot"></span>
+    <a href="https://millermfg.com" target="_blank" rel="noopener"><img src="public/sponsors/miller-mechanical.png" alt="Miller Mechanical" /><span class="sp-name">Miller Mechanical</span></a>
+    <span class="sp-dot"></span>
+    <!-- Supporter -->
+    <a href="https://blackvelvetpaving.com" target="_blank" rel="noopener"><img src="public/sponsors/black-velvet-paving.png" alt="Black Velvet Paving" /><span class="sp-name">Black Velvet Paving</span></a>
+    <span class="sp-dot"></span>
+    <a href="https://gogroundhogs.com" target="_blank" rel="noopener"><img src="public/sponsors/groundhogs-lawn-care.png" alt="Groundhogs Lawn Care" /><span class="sp-name">Groundhogs Lawn Care</span></a>
+    <span class="sp-dot"></span>
+    <a href="https://www.obrienagency.com" target="_blank" rel="noopener"><img src="public/sponsors/obrien-insurance.png" alt="O'Brien Insurance" /><span class="sp-name">O'Brien Insurance</span></a>
+    <!-- duplicate set for seamless loop -->
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://www.hannaford.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/hannaford-stores.png" alt="" /><span class="sp-name">Hannaford</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://www.hhhn.org" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/hudson-headwaters.png" alt="" /><span class="sp-name">Hudson Headwaters</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://www.lianissangf.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/lia-nissan-glens-falls.png" alt="" /><span class="sp-name">Lia Nissan of Glens Falls</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://cooperscavefcu.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/ccfcu.png" alt="" /><span class="sp-name">Cooper's Cave FCU</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://www.cwiweb.org" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/cwi.png" alt="" /><span class="sp-name">CWI</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://www.crisbro.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/crisafulli-bros.png" alt="" /><span class="sp-name">Crisafulli Bros</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://millermfg.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/miller-mechanical.png" alt="" /><span class="sp-name">Miller Mechanical</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://blackvelvetpaving.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/black-velvet-paving.png" alt="" /><span class="sp-name">Black Velvet Paving</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://gogroundhogs.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/groundhogs-lawn-care.png" alt="" /><span class="sp-name">Groundhogs Lawn Care</span></a>
+    <span class="sp-dot" aria-hidden="true"></span>
+    <a href="https://www.obrienagency.com" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="public/sponsors/obrien-insurance.png" alt="" /><span class="sp-name">O'Brien Insurance</span></a>
+  </div>
+</div>
+
+
+<!-- Nav -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">Glens Falls <span>Dragons</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Roster</a></li>
+      <li><a href="dragons-teams.html">Teams</a></li>
+      <li><a href="#">East Field</a></li>
+      <li class="has-dropdown">
+        <a href="dragons-info.html">Dragons Info</a>
+        <ul class="nav-dropdown">
+          <li><a href="host-a-player.html">Host a Player</a></li>
+          <li><a href="internship-opportunities.html">Internship Opportunities</a></li>
+          <li><a href="coopers-corner.html">Cooper's Corner</a></li>
+        </ul>
+      </li>
+      <li><a href="#sponsors">Sponsors</a></li>
+      <li><a href="#">Shop</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Tickets</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero grain">
+  <div class="hero-glow"></div>
+  <div class="container hero-container">
+    <p class="hero-eyebrow">
+      <a href="https://pgcbl.com" target="_blank" rel="noopener" class="pgcbl-badge">
+        <img src="public/pgcbl-logo.png" alt="PGCBL" />
+        <span>Perfect Game Collegiate Baseball League</span>
+      </a>
+      East Field · Glens Falls, NY
+    </p>
+
+    <div class="hero-lockup">
+      <!-- Logo — the star of the show -->
+      <div class="hero-logo-wrap">
+        <img src="public/dragons-logo.png" alt="Glens Falls Dragons" />
+      </div>
+
+      <!-- Wordmark -->
+      <div>
+        <h1 class="hero-wordmark">
+          <span class="hero-wordmark-city">Glens Falls</span>
+          <span class="hero-wordmark-name">Dragons.</span>
+        </h1>
+
+        <p class="hero-tagline">
+          Theme nights. Dollar dogs. Kids running the bases.
+          PGCBL baseball the way a Friday night should feel.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#" class="btn-primary">Get Tickets</a>
+          <a href="#" class="btn-ghost">See Schedule</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Next Game -->
+<div class="next-game">
+  <div class="container">
+    <div class="next-game-inner">
+      <div>
+        <p class="ng-eyebrow">Next Home Game</p>
+        <div class="ng-date">Fri · Jun 5 · 7:05 PM</div>
+        <p class="ng-matchup">Dragons vs. Amsterdam Mohawks · <span>Opening Night</span></p>
+      </div>
+      <div class="countdown">
+        <div><div class="cd-val">27</div><div class="cd-lbl">Days</div></div>
+        <div><div class="cd-val">08</div><div class="cd-lbl">Hrs</div></div>
+        <div><div class="cd-val">22</div><div class="cd-lbl">Min</div></div>
+      </div>
+      <a href="#" class="btn-primary">Buy Tickets</a>
+    </div>
+  </div>
+</div>
+
+<!-- What's a Dragons Game -->
+<section class="tiles-section">
+  <div class="container">
+    <p class="section-eyebrow">What's a Dragons Game?</p>
+    <h2 class="section-heading">
+      Not just baseball.<br />
+      <span class="muted">A night you'll actually remember.</span>
+    </h2>
+    <div class="tiles-grid">
+      <a href="#" class="tile"><div class="tile-bg"></div><div class="tile-overlay"></div><div class="tile-content"><div class="tile-label">Live Music</div><div class="tile-sub">Select nights</div></div></a>
+      <a href="#" class="tile"><div class="tile-bg"></div><div class="tile-overlay"></div><div class="tile-content"><div class="tile-label">Kids Run</div><div class="tile-sub">Postgame tradition</div></div></a>
+      <a href="#" class="tile"><div class="tile-bg"></div><div class="tile-overlay"></div><div class="tile-content"><div class="tile-label">Dollar Dogs</div><div class="tile-sub">Tuesdays</div></div></a>
+      <a href="#" class="tile"><div class="tile-bg"></div><div class="tile-overlay"></div><div class="tile-content"><div class="tile-label">Theme Nights</div><div class="tile-sub">All summer</div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- Upcoming Games -->
+<section class="upcoming">
+  <div class="container">
+    <div class="upcoming-header">
+      <div>
+        <p class="section-eyebrow">Up Next</p>
+        <h2 class="section-heading" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">The Next Five Games</h2>
+      </div>
+      <a href="dragons-schedule-2026.html" class="upcoming-link">Full Schedule →</a>
+    </div>
+    <ul class="game-list">
+      <li class="game-row">
+        <div class="game-date">Sat · May 30 · TBD</div>
+        <div><div class="game-opp">vs. Saugerties Stallions</div><div class="game-venue">East Field</div></div>
+        <div class="game-promo">Home Opener</div>
+        <div><a href="#" class="game-ticket">Tickets</a></div>
+      </li>
+      <li class="game-row">
+        <div class="game-date">Sun · May 31 · TBD</div>
+        <div><div class="game-opp">vs. Utica Blue Sox</div><div class="game-venue">East Field</div></div>
+        <div></div>
+        <div><a href="#" class="game-ticket">Tickets</a></div>
+      </li>
+      <li class="game-row">
+        <div class="game-date">Mon · Jun 1 · TBD</div>
+        <div><div class="game-opp">at Oneonta Outlaws</div><div class="game-venue">Away</div></div>
+        <div></div>
+        <div class="game-away">Away Game</div>
+      </li>
+      <li class="game-row">
+        <div class="game-date">Wed · Jun 3 · TBD</div>
+        <div><div class="game-opp">at Oneonta Outlaws</div><div class="game-venue">Away</div></div>
+        <div></div>
+        <div class="game-away">Away Game</div>
+      </li>
+      <li class="game-row">
+        <div class="game-date">Fri · Jun 5 · TBD</div>
+        <div><div class="game-opp">vs. Amsterdam Mohawks</div><div class="game-venue">East Field</div></div>
+        <div></div>
+        <div><a href="#" class="game-ticket">Tickets</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Full Schedule -->
+<section class="schedule-section" id="schedule">
+  <div class="container">
+
+    <div class="schedule-section-header">
+      <div>
+        <p class="section-eyebrow">Full Season</p>
+        <h2 class="section-heading" style="font-size: clamp(1.8rem,4vw,2.8rem);">2026 Schedule</h2>
+      </div>
+      <div class="sched-toggle-row">
+        <button class="sched-toggle active" onclick="hpSetView('list')">☰ List</button>
+        <button class="sched-toggle" onclick="hpSetView('cal')">▦ Calendar</button>
+        <button class="sched-print-btn" onclick="window.print()">🖨 Print</button>
+      </div>
+    </div>
+
+    <!-- ── LIST VIEW ── -->
+    <div id="hp-list-view">
+
+      <h3 class="sched-month-title">May</h3>
+      <table class="sched-table">
+        <thead><tr><th>Date</th><th></th><th>Opponent</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr class="sched-row home"><td><div class="sched-date-day">May 30</div><div class="sched-date-dow">Saturday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">May 31</div><div class="sched-date-dow">Sunday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Utica Blue Sox</td><td class="sched-time">TBD</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sched-month-title">June</h3>
+      <table class="sched-table">
+        <thead><tr><th>Date</th><th></th><th>Opponent</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 1</div><div class="sched-date-dow">Monday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Oneonta Outlaws</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 3</div><div class="sched-date-dow">Wednesday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Oneonta Outlaws</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">June 5</div><div class="sched-date-dow">Friday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Amsterdam Mohawks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 6</div><div class="sched-date-dow">Saturday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Mohawk Valley DiamondDawgs</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 8</div><div class="sched-date-dow">Monday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">June 9</div><div class="sched-date-dow">Tuesday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Amsterdam Mohawks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">June 10</div><div class="sched-date-dow">Wednesday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Oneonta Outlaws</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 11</div><div class="sched-date-dow">Thursday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Mohawk Valley DiamondDawgs</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 12</div><div class="sched-date-dow">Friday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Oneonta Outlaws</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 14</div><div class="sched-date-dow">Sunday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Boonville Lumberjacks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 15</div><div class="sched-date-dow">Monday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Utica Blue Sox</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">June 16</div><div class="sched-date-dow">Tuesday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Boonville Lumberjacks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 18</div><div class="sched-date-dow">Thursday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Amsterdam Mohawks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">June 19</div><div class="sched-date-dow">Friday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Mohawk Valley DiamondDawgs</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 20</div><div class="sched-date-dow">Saturday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Boonville Lumberjacks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 21</div><div class="sched-date-dow">Sunday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">June 23</div><div class="sched-date-dow">Tuesday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Oneonta Outlaws</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 24</div><div class="sched-date-dow">Wednesday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 25</div><div class="sched-date-dow">Thursday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Oneonta Outlaws</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">June 26</div><div class="sched-date-dow">Friday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Mohawk Valley DiamondDawgs</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">June 28</div><div class="sched-date-dow">Sunday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Amsterdam Mohawks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 29</div><div class="sched-date-dow">Monday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Utica Blue Sox</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">June 30</div><div class="sched-date-dow">Tuesday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Amsterdam Mohawks</td><td class="sched-time">TBD</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sched-month-title">July</h3>
+      <table class="sched-table">
+        <thead><tr><th>Date</th><th></th><th>Opponent</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr class="sched-row home"><td><div class="sched-date-day">July 1</div><div class="sched-date-dow">Wednesday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Boonville Lumberjacks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 4</div><div class="sched-date-dow">Saturday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Amsterdam Mohawks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">July 5</div><div class="sched-date-dow">Sunday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Oneonta Outlaws</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">July 7</div><div class="sched-date-dow">Tuesday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Mohawk Valley DiamondDawgs</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 8</div><div class="sched-date-dow">Wednesday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Boonville Lumberjacks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 9</div><div class="sched-date-dow">Thursday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 10</div><div class="sched-date-dow">Friday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 11</div><div class="sched-date-dow">Saturday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Albany Dutchmen</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">July 12</div><div class="sched-date-dow">Sunday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Amsterdam Mohawks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 13</div><div class="sched-date-dow">Monday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Boonville Lumberjacks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 15</div><div class="sched-date-dow">Wednesday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 16</div><div class="sched-date-dow">Thursday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Utica Blue Sox</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 17</div><div class="sched-date-dow">Friday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">July 20</div><div class="sched-date-dow">Monday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Oneonta Outlaws</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 21</div><div class="sched-date-dow">Tuesday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Amsterdam Mohawks</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">July 23</div><div class="sched-date-dow">Thursday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">July 24</div><div class="sched-date-dow">Friday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Mohawk Valley DiamondDawgs</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="sched-date-day">July 25</div><div class="sched-date-dow">Saturday</div></td><td><span class="sched-badge home">Home</span></td><td class="sched-opp">Utica Blue Sox</td><td class="sched-time">TBD</td></tr>
+          <tr class="sched-row away"><td><div class="sched-date-day">July 26</div><div class="sched-date-dow">Sunday</div></td><td><span class="sched-badge away">Away</span></td><td class="sched-opp"><span class="sched-prep">@</span>Saugerties Stallions</td><td class="sched-time">TBD</td></tr>
+        </tbody>
+      </table>
+
+    </div><!-- /hp-list-view -->
+
+    <!-- ── CALENDAR VIEW ── -->
+    <div id="hp-cal-view"></div>
+
+  </div>
+</section>
+
+<script>
+  // ── Home page schedule data ─────────────────────────────
+  const HP_GAMES = {
+    '2026-05-30': { type:'home', opp:'Saugerties Stallions' },
+    '2026-05-31': { type:'home', opp:'Utica Blue Sox' },
+    '2026-06-01': { type:'away', opp:'@ Oneonta Outlaws' },
+    '2026-06-03': { type:'away', opp:'@ Oneonta Outlaws' },
+    '2026-06-05': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-06': { type:'away', opp:'@ Mohawk Valley' },
+    '2026-06-08': { type:'away', opp:'@ Saugerties' },
+    '2026-06-09': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-10': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-06-11': { type:'away', opp:'@ Mohawk Valley' },
+    '2026-06-12': { type:'away', opp:'@ Oneonta Outlaws' },
+    '2026-06-14': { type:'away', opp:'@ Boonville' },
+    '2026-06-15': { type:'away', opp:'@ Utica Blue Sox' },
+    '2026-06-16': { type:'home', opp:'Boonville Lumberjacks' },
+    '2026-06-18': { type:'away', opp:'@ Amsterdam' },
+    '2026-06-19': { type:'home', opp:'Mohawk Valley' },
+    '2026-06-20': { type:'away', opp:'@ Boonville' },
+    '2026-06-21': { type:'away', opp:'@ Saugerties' },
+    '2026-06-23': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-06-24': { type:'away', opp:'@ Saugerties' },
+    '2026-06-25': { type:'away', opp:'@ Oneonta Outlaws' },
+    '2026-06-26': { type:'home', opp:'Mohawk Valley' },
+    '2026-06-28': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-29': { type:'away', opp:'@ Utica Blue Sox' },
+    '2026-06-30': { type:'away', opp:'@ Amsterdam' },
+    '2026-07-01': { type:'home', opp:'Boonville Lumberjacks' },
+    '2026-07-04': { type:'away', opp:'@ Amsterdam' },
+    '2026-07-05': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-07-07': { type:'home', opp:'Mohawk Valley' },
+    '2026-07-08': { type:'away', opp:'@ Boonville' },
+    '2026-07-09': { type:'away', opp:'@ Saugerties' },
+    '2026-07-10': { type:'away', opp:'@ Saugerties' },
+    '2026-07-11': { type:'away', opp:'@ Albany Dutchmen' },
+    '2026-07-12': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-07-13': { type:'away', opp:'@ Boonville' },
+    '2026-07-15': { type:'away', opp:'@ Saugerties' },
+    '2026-07-16': { type:'away', opp:'@ Utica Blue Sox' },
+    '2026-07-17': { type:'away', opp:'@ Saugerties' },
+    '2026-07-20': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-07-21': { type:'away', opp:'@ Amsterdam' },
+    '2026-07-23': { type:'home', opp:'Saugerties Stallions' },
+    '2026-07-24': { type:'home', opp:'Mohawk Valley' },
+    '2026-07-25': { type:'home', opp:'Utica Blue Sox' },
+    '2026-07-26': { type:'away', opp:'@ Saugerties' },
+  };
+  const HP_MONTHS = [
+    { label:'May',  year:2026, month:5,  days:31 },
+    { label:'June', year:2026, month:6,  days:30 },
+    { label:'July', year:2026, month:7,  days:31 },
+  ];
+  function hpPad(n){ return String(n).padStart(2,'0'); }
+  function hpBuildCal(){
+    const wrap = document.getElementById('hp-cal-view');
+    let html = '';
+    HP_MONTHS.forEach(({label,year,month,days})=>{
+      const firstDow = new Date(year,month-1,1).getDay();
+      html += `<div class="hp-cal-month"><h3 class="hp-cal-month-title">${label}</h3><div class="hp-cal-grid">`;
+      ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>{ html+=`<div class="hp-cal-dow">${d}</div>`; });
+      for(let i=0;i<firstDow;i++) html+=`<div class="hp-cal-day empty"><div class="hp-cal-num"></div></div>`;
+      for(let d=1;d<=days;d++){
+        const key=`${year}-${hpPad(month)}-${hpPad(d)}`;
+        const g=HP_GAMES[key];
+        let cls='hp-cal-day', chip='';
+        if(g){ cls+=g.type==='home'?' has-home':' has-away'; chip=`<div class="hp-cal-chip ${g.type}">${g.opp}</div>`; }
+        html+=`<div class="${cls}"><div class="hp-cal-num">${d}</div>${chip}</div>`;
+      }
+      html+='</div></div>';
+    });
+    wrap.innerHTML=html;
+  }
+  function hpSetView(v){
+    const l=document.getElementById('hp-list-view');
+    const c=document.getElementById('hp-cal-view');
+    const btns=document.querySelectorAll('.sched-toggle');
+    if(v==='cal'){
+      l.style.display='none'; c.style.display='block';
+      btns[0].classList.remove('active'); btns[1].classList.add('active');
+    } else {
+      l.style.display='block'; c.style.display='none';
+      btns[0].classList.add('active'); btns[1].classList.remove('active');
+    }
+  }
+  hpBuildCal();
+</script>
+
+<!-- Sponsors -->
+<section class="sponsors-section" id="sponsors">
+  <div class="container">
+    <div class="wall-eyebrow">2026 Season · Powered By</div>
+    <div class="wall-title">OUR <em>HOME-TOWN</em><br>SPONSORS</div>
+    <p class="wall-sub">The local businesses that make Dragons baseball happen at East Field. Every game, every theme night, every kid who catches a foul ball — these names are why.</p>
+
+    <!-- GRAND SLAM -->
+    <div class="tier-row">
+      <div class="tier-bar">
+        <div class="t-name">Grand Slam</div>
+        <div class="t-line"></div>
+        <div class="t-price">Title Sponsors · $3,000+</div>
+      </div>
+      <div class="grid-grand">
+        <a class="sp-tile" href="https://www.hannaford.com" target="_blank" rel="noopener"><img src="public/sponsors/hannaford-stores.png" alt="Hannaford" /></a>
+        <a class="sp-tile" href="https://www.hhhn.org" target="_blank" rel="noopener"><img src="public/sponsors/hudson-headwaters.png" alt="Hudson Headwaters Health Network" /></a>
+        <a class="sp-tile" href="https://www.lianissangf.com" target="_blank" rel="noopener"><img src="public/sponsors/lia-nissan-glens-falls.png" alt="Lia Nissan of Glens Falls" /></a>
+      </div>
+    </div>
+
+    <!-- DIAMOND -->
+    <div class="tier-row">
+      <div class="tier-bar">
+        <div class="t-name">Diamond</div>
+        <div class="t-line"></div>
+        <div class="t-price">$1,500+ / Season</div>
+      </div>
+      <div class="grid-diamond">
+        <a class="sp-tile compact" href="https://cooperscavefcu.com" target="_blank" rel="noopener"><img src="public/sponsors/ccfcu.png" alt="Cooper's Cave Federal Credit Union" /></a>
+        <a class="sp-tile" href="https://www.cwiweb.org" target="_blank" rel="noopener"><img src="public/sponsors/cwi.png" alt="CWI — Community, Work & Independence" /></a>
+        <a class="sp-tile" href="https://www.crisbro.com" target="_blank" rel="noopener"><img src="public/sponsors/crisafulli-bros.png" alt="Crisafulli Bros Plumbing & Heating" /></a>
+        <a class="sp-tile" href="https://millermfg.com" target="_blank" rel="noopener"><img src="public/sponsors/miller-mechanical.png" alt="Miller Industrial Manufacturing" /></a>
+      </div>
+    </div>
+
+    <!-- SUPPORTER -->
+    <div class="tier-row">
+      <div class="tier-bar">
+        <div class="t-name">Supporter</div>
+        <div class="t-line"></div>
+        <div class="t-price">Under $1,500</div>
+      </div>
+      <div class="grid-supporter">
+        <a class="sp-tile small compact" href="https://blackvelvetpaving.com" target="_blank" rel="noopener"><img src="public/sponsors/black-velvet-paving.png" alt="Black Velvet Paving" /></a>
+        <a class="sp-tile small" href="https://gogroundhogs.com" target="_blank" rel="noopener"><img src="public/sponsors/groundhogs-lawn-care.png" alt="Groundhogs Lawn Care" /></a>
+        <a class="sp-tile small" href="https://www.obrienagency.com" target="_blank" rel="noopener"><img src="public/sponsors/obrien-insurance.png" alt="O'Brien Insurance Agency" /></a>
+        <div class="sp-tile small empty">+ YOUR<br>LOGO</div>
+        <div class="sp-tile small empty">+ YOUR<br>LOGO</div>
+        <div class="sp-tile small empty">+ YOUR<br>LOGO</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="sponsor-cta-block">
+      <div>
+        <h3>Become a 2026 Sponsor</h3>
+        <p>Your business in front of 30,000+ fans across 24 home games. Every level from $100 event tables to title sponsorships.</p>
+      </div>
+      <a href="#" class="btn-primary">View Sponsorship Tiers</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer stub -->
+<footer class="footer">
+  <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:10px;">
+    <a href="https://pgcbl.com" target="_blank" rel="noopener">
+      <img src="public/pgcbl-logo.png" alt="PGCBL" style="height:56px;width:auto;opacity:0.75;filter:grayscale(1) brightness(1.4);" />
+    </a>
+  </div>
+  <p>© 2026 Glens Falls Dragons · East Field · Glens Falls, NY · Member of the Perfect Game Collegiate Baseball League</p>
+</footer>
+
+<div class="preview-badge">Preview</div>
+
+</body>
+</html>

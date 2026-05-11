@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Schedule — Glens Falls Dragons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0A0A0A;
+      --surface:  #141414;
+      --border:   #1F1F1F;
+      --green:    #C0181A;
+      --green-dim:#8f1012;
+      --white:    #F5F2EC;
+      --muted:    #B8B3A9;
+      --home-bg:  rgba(192, 24, 26, 0.14);
+      --away-bg:  rgba(255,255,255,0.04);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .page-header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 8vw, 88px);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--white);
+    }
+    .page-header h1 span { color: var(--green); }
+    .page-header p {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .legend-dot.home { background: var(--green); }
+    .legend-dot.away { background: var(--muted); }
+
+    /* ── Month block ── */
+    .month-section { margin-bottom: 56px; }
+    .month-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 4px;
+    }
+
+    /* ── Schedule table ── */
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .schedule-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .schedule-table th:last-child { text-align: right; }
+
+    .schedule-table tr.game-row {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .schedule-table tr.game-row:hover { background: rgba(255,255,255,0.03); }
+
+    .schedule-table tr.game-row.home { border-left: 3px solid var(--green); }
+    .schedule-table tr.game-row.away { border-left: 3px solid transparent; }
+
+    .schedule-table td {
+      padding: 14px 16px;
+      vertical-align: middle;
+    }
+
+    /* Date cell */
+    .date-cell {
+      white-space: nowrap;
+      min-width: 130px;
+    }
+    .date-day {
+      font-weight: 600;
+      color: var(--white);
+      font-size: 15px;
+    }
+    .date-dow {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* H/A badge */
+    .ha-cell { width: 90px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+    .badge.home {
+      background: var(--green);
+      color: #fff;
+    }
+    .badge.away {
+      background: transparent;
+      border: 1px solid var(--muted);
+      color: var(--muted);
+    }
+
+    /* Opponent cell */
+    .opp-cell {
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .opp-prep {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    /* Time / TBD */
+    .time-cell {
+      text-align: right;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      body { padding: 32px 16px 64px; }
+      .schedule-table th:nth-child(4),
+      .schedule-table td:nth-child(4) { display: none; }
+      .date-cell { min-width: 90px; }
+    }
+
+    /* ── View Toggle ── */
+    .view-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 40px;
+    }
+    .toggle-btn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      padding: 8px 24px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .toggle-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .toggle-btn:hover:not(.active) {
+      border-color: var(--muted);
+      color: var(--white);
+    }
+
+    /* ── Calendar View ── */
+    #cal-view { display: none; }
+    .cal-month { margin-bottom: 56px; }
+    .cal-month-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    /* Base tile — off-day */
+    .cal-day {
+      border-radius: 14px;
+      min-height: 86px;
+      padding: 10px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    /* Empty filler — invisible */
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+    /* HOME — bold red bubble */
+    .cal-day.has-home {
+      background: var(--green);
+      border-color: var(--green);
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(192,24,26,0.4);
+    }
+    /* AWAY — dark filled bubble */
+    .cal-day.has-away {
+      background: #1c1c1c;
+      border-color: #2e2e2e;
+      border-radius: 16px;
+    }
+    /* Date number */
+    .cal-num {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+    }
+    .cal-day.has-home .cal-num { color: rgba(255,255,255,0.75); }
+    .cal-day.has-away .cal-num { color: rgba(255,255,255,0.45); }
+    .cal-day.empty    .cal-num { color: var(--muted); opacity: 0.3; }
+    /* Team name — big bold italic like the PDF */
+    .cal-chip {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(11px, 1.5vw, 17px);
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      color: #fff;
+      margin-top: 4px;
+    }
+    .cal-chip.away { color: rgba(255,255,255,0.75); }
+    @media (max-width: 700px) {
+      .cal-day { min-height: 64px; padding: 8px 5px 5px; border-radius: 10px; }
+      .cal-chip { font-size: 10px; }
+      .cal-num  { font-size: 11px; }
+    }
+    @media (max-width: 460px) {
+      .cal-day { min-height: 50px; padding: 6px 3px 3px; border-radius: 8px; }
+      .cal-chip { font-size: 8px; }
+      .cal-num  { font-size: 10px; }
+    }
+
+    /* ── Print button ── */
+    .print-btn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      padding: 8px 24px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .print-btn:hover {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    /* ── Print header / footer (hidden on screen) ── */
+    .print-header { display: none; }
+    .print-footer { display: none; }
+
+    /* ═══════════════════════════════════════
+       PRINT STYLES
+    ═══════════════════════════════════════ */
+    @media print {
+      @page { size: letter portrait; margin: 0.45in 0.45in 0.5in; }
+
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        font-size: 9px;
+        padding: 0;
+      }
+
+      /* Show print header */
+      .print-header {
+        display: flex !important;
+        align-items: center;
+        gap: 14px;
+        border-bottom: 3px solid #C0181A;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .print-header img { width: 70px; height: auto; }
+      .print-header-text h1 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 26px;
+        font-weight: 900;
+        color: #111;
+        letter-spacing: 1px;
+        line-height: 1;
+      }
+      .print-header-text .sub {
+        font-size: 9px;
+        font-weight: 700;
+        color: #C0181A;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-top: 3px;
+      }
+      .print-header-url {
+        margin-left: auto;
+        font-size: 10px;
+        font-weight: 700;
+        color: #555;
+        white-space: nowrap;
+      }
+
+      /* Show print footer */
+      .print-footer {
+        display: flex !important;
+        justify-content: space-between;
+        border-top: 2px solid #C0181A;
+        margin-top: 10px;
+        padding-top: 6px;
+        font-size: 8px;
+        color: #888;
+      }
+      .print-footer strong { color: #111; font-size: 9px; }
+
+      /* Hide interactive chrome */
+      .view-toggle { display: none !important; }
+      .page-header  { display: none !important; }
+
+      /* Show BOTH views */
+      #list-view { display: block !important; }
+      #cal-view  { display: block !important; }
+
+      /* Reset list-view colours */
+      .legend { display: none; }
+      .month-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 18px;
+        color: #C0181A !important;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 4px;
+        margin-bottom: 2px;
+        margin-top: 10px;
+      }
+      .month-section { margin-bottom: 10px; }
+
+      .schedule-table th {
+        color: #555 !important;
+        font-size: 7px;
+        padding: 4px 6px;
+        border-bottom: 1px solid #ddd;
+      }
+      .schedule-table td { padding: 4px 6px; color: #111 !important; }
+      .schedule-table tr.game-row { border-bottom: 1px solid #eee; }
+      .schedule-table tr.game-row.home { border-left: 3px solid #C0181A; }
+      .schedule-table tr.game-row.away { border-left: 3px solid #ccc; }
+      .schedule-table tr.game-row:hover { background: transparent !important; }
+
+      .date-day { font-size: 9px; color: #111 !important; font-weight: 700; }
+      .date-dow { font-size: 7px; color: #888 !important; }
+      .opp-cell { font-size: 9px; color: #111 !important; }
+      .opp-prep { color: #888 !important; }
+      .time-cell { color: #888 !important; font-size: 8px; }
+
+      .badge.home { background: #C0181A !important; color: #fff !important; font-size: 7px; padding: 2px 5px; }
+      .badge.away { background: transparent !important; border: 1px solid #aaa; color: #555 !important; font-size: 7px; padding: 2px 5px; }
+
+      /* Calendar — page break before */
+      #cal-view { page-break-before: always; margin-top: 0; }
+      .cal-month { margin-bottom: 20px; }
+      .cal-month-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 20px;
+        color: #C0181A !important;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+      }
+      .cal-grid { gap: 3px; }
+      .cal-dow { color: #666 !important; font-size: 7px; padding: 4px 0; }
+      .cal-day {
+        background: #f5f5f5 !important;
+        border-color: #e0e0e0 !important;
+        min-height: 56px;
+        padding: 5px 4px 4px;
+        border-radius: 6px !important;
+      }
+      .cal-day.empty { background: transparent !important; border-color: transparent !important; }
+      .cal-day.has-home { background: #C0181A !important; border-color: #C0181A !important; box-shadow: none !important; }
+      .cal-day.has-away { background: #2a2a2a !important; border-color: #2a2a2a !important; }
+      .cal-num { font-size: 8px !important; color: #111 !important; }
+      .cal-day.has-home .cal-num { color: rgba(255,255,255,0.8) !important; }
+      .cal-day.has-away .cal-num { color: rgba(255,255,255,0.6) !important; }
+      .cal-chip { font-size: 7px !important; }
+
+      /* Screen-only footer */
+      footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print-only header (logo + URL) -->
+  <div class="print-header">
+    <img src="/dragons-logo.png" alt="Glens Falls Dragons">
+    <div class="print-header-text">
+      <h1>Glens Falls Dragons</h1>
+      <div class="sub">2026 Season Schedule &nbsp;·&nbsp; Perfect Game Collegiate Baseball League</div>
+    </div>
+    <div class="print-header-url">glensfallsdragons.com</div>
+  </div>
+
+  <header class="page-header">
+    <h1>2026 <span>Schedule</span></h1>
+    <p>Perfect Game Collegiate Baseball League &mdash; East Field, Glens Falls NY</p>
+  </header>
+
+  <div class="view-toggle">
+    <button class="toggle-btn active" onclick="setView('list')">☰ List</button>
+    <button class="toggle-btn" onclick="setView('cal')">▦ Calendar</button>
+    <button class="print-btn" onclick="window.print()">🖨 Print</button>
+  </div>
+
+  <div id="list-view">
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot home"></span>Home — East Field</div>
+    <div class="legend-item"><span class="legend-dot away"></span>Away</div>
+  </div>
+
+
+  <!-- ═══════════════ MAY ═══════════════ -->
+  <section class="month-section">
+    <h2 class="month-title">May</h2>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th></th>
+          <th>Opponent</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">May 30</div><div class="date-dow">Saturday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">May 31</div><div class="date-dow">Sunday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Utica Blue Sox</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ═══════════════ JUNE ═══════════════ -->
+  <section class="month-section">
+    <h2 class="month-title">June</h2>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th></th>
+          <th>Opponent</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 1</div><div class="date-dow">Monday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Oneonta Outlaws</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 3</div><div class="date-dow">Wednesday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Oneonta Outlaws</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">June 5</div><div class="date-dow">Friday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Amsterdam Mohawks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 6</div><div class="date-dow">Saturday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Mohawk Valley DiamondDawgs</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 8</div><div class="date-dow">Monday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">June 9</div><div class="date-dow">Tuesday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Amsterdam Mohawks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">June 10</div><div class="date-dow">Wednesday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Oneonta Outlaws</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 11</div><div class="date-dow">Thursday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Mohawk Valley DiamondDawgs</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 12</div><div class="date-dow">Friday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Oneonta Outlaws</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 14</div><div class="date-dow">Sunday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Boonville Lumberjacks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 15</div><div class="date-dow">Monday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Utica Blue Sox</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">June 16</div><div class="date-dow">Tuesday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Boonville Lumberjacks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 18</div><div class="date-dow">Thursday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Amsterdam Mohawks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">June 19</div><div class="date-dow">Friday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Mohawk Valley DiamondDawgs</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 20</div><div class="date-dow">Saturday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Boonville Lumberjacks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 21</div><div class="date-dow">Sunday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">June 23</div><div class="date-dow">Tuesday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Oneonta Outlaws</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 24</div><div class="date-dow">Wednesday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 25</div><div class="date-dow">Thursday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Oneonta Outlaws</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">June 26</div><div class="date-dow">Friday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Mohawk Valley DiamondDawgs</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">June 28</div><div class="date-dow">Sunday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Amsterdam Mohawks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 29</div><div class="date-dow">Monday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Utica Blue Sox</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">June 30</div><div class="date-dow">Tuesday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Amsterdam Mohawks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ═══════════════ JULY ═══════════════ -->
+  <section class="month-section">
+    <h2 class="month-title">July</h2>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th></th>
+          <th>Opponent</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">July 1</div><div class="date-dow">Wednesday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Boonville Lumberjacks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 4</div><div class="date-dow">Saturday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Amsterdam Mohawks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">July 5</div><div class="date-dow">Sunday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Oneonta Outlaws</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">July 7</div><div class="date-dow">Tuesday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Mohawk Valley DiamondDawgs</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 8</div><div class="date-dow">Wednesday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Boonville Lumberjacks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 9</div><div class="date-dow">Thursday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 10</div><div class="date-dow">Friday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 11</div><div class="date-dow">Saturday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Albany Dutchmen</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">July 12</div><div class="date-dow">Sunday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Amsterdam Mohawks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 13</div><div class="date-dow">Monday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Boonville Lumberjacks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 15</div><div class="date-dow">Wednesday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 16</div><div class="date-dow">Thursday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Utica Blue Sox</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 17</div><div class="date-dow">Friday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">July 20</div><div class="date-dow">Monday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Oneonta Outlaws</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 21</div><div class="date-dow">Tuesday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Amsterdam Mohawks</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">July 23</div><div class="date-dow">Thursday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">July 24</div><div class="date-dow">Friday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Mohawk Valley DiamondDawgs</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row home">
+          <td class="date-cell"><div class="date-day">July 25</div><div class="date-dow">Saturday</div></td>
+          <td class="ha-cell"><span class="badge home">Home</span></td>
+          <td class="opp-cell">Utica Blue Sox</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+        <tr class="game-row away">
+          <td class="date-cell"><div class="date-day">July 26</div><div class="date-dow">Sunday</div></td>
+          <td class="ha-cell"><span class="badge away">Away</span></td>
+          <td class="opp-cell"><span class="opp-prep">@</span>Saugerties Stallions</td>
+          <td class="time-cell">TBD</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  </div><!-- /list-view -->
+
+  <footer style="text-align:center; color: var(--muted); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; border-top:1px solid var(--border); padding-top:24px; margin-top:24px;">
+    All home games at East Field &mdash; Glens Falls, NY &nbsp;|&nbsp; Game times TBD
+  </footer>
+
+  <!-- ══════════ CALENDAR VIEW ══════════ -->
+  <div id="cal-view"></div>
+
+<script>
+  // ── Game data ──────────────────────────────────────────────
+  const GAMES = {
+    // May
+    '2026-05-30': { type:'home', opp:'Saugerties Stallions' },
+    '2026-05-31': { type:'home', opp:'Utica Blue Sox' },
+    // June
+    '2026-06-01': { type:'away', opp:'@ Oneonta Outlaws' },
+    '2026-06-03': { type:'away', opp:'@ Oneonta Outlaws' },
+    '2026-06-05': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-06': { type:'away', opp:'@ Mohawk Valley' },
+    '2026-06-08': { type:'away', opp:'@ Saugerties Stallions' },
+    '2026-06-09': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-10': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-06-11': { type:'away', opp:'@ Mohawk Valley' },
+    '2026-06-12': { type:'away', opp:'@ Oneonta Outlaws' },
+    '2026-06-14': { type:'away', opp:'@ Boonville Lumberjacks' },
+    '2026-06-15': { type:'away', opp:'@ Utica Blue Sox' },
+    '2026-06-16': { type:'home', opp:'Boonville Lumberjacks' },
+    '2026-06-18': { type:'away', opp:'@ Amsterdam Mohawks' },
+    '2026-06-19': { type:'home', opp:'Mohawk Valley' },
+    '2026-06-20': { type:'away', opp:'@ Boonville Lumberjacks' },
+    '2026-06-21': { type:'away', opp:'@ Saugerties Stallions' },
+    '2026-06-23': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-06-24': { type:'away', opp:'@ Saugerties Stallions' },
+    '2026-06-25': { type:'away', opp:'@ Oneonta Outlaws' },
+    '2026-06-26': { type:'home', opp:'Mohawk Valley' },
+    '2026-06-28': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-29': { type:'away', opp:'@ Utica Blue Sox' },
+    '2026-06-30': { type:'away', opp:'@ Amsterdam Mohawks' },
+    // July
+    '2026-07-01': { type:'home', opp:'Boonville Lumberjacks' },
+    '2026-07-04': { type:'away', opp:'@ Amsterdam Mohawks' },
+    '2026-07-05': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-07-07': { type:'home', opp:'Mohawk Valley' },
+    '2026-07-08': { type:'away', opp:'@ Boonville Lumberjacks' },
+    '2026-07-09': { type:'away', opp:'@ Saugerties Stallions' },
+    '2026-07-10': { type:'away', opp:'@ Saugerties Stallions' },
+    '2026-07-11': { type:'away', opp:'@ Albany Dutchmen' },
+    '2026-07-12': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-07-13': { type:'away', opp:'@ Boonville Lumberjacks' },
+    '2026-07-15': { type:'away', opp:'@ Saugerties Stallions' },
+    '2026-07-16': { type:'away', opp:'@ Utica Blue Sox' },
+    '2026-07-17': { type:'away', opp:'@ Saugerties Stallions' },
+    '2026-07-20': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-07-21': { type:'away', opp:'@ Amsterdam Mohawks' },
+    '2026-07-23': { type:'home', opp:'Saugerties Stallions' },
+    '2026-07-24': { type:'home', opp:'Mohawk Valley' },
+    '2026-07-25': { type:'home', opp:'Utica Blue Sox' },
+    '2026-07-26': { type:'away', opp:'@ Saugerties Stallions' },
+  };
+
+  const MONTHS = [
+    { label: 'May',  year: 2026, month: 5, days: 31 },
+    { label: 'June', year: 2026, month: 6, days: 30 },
+    { label: 'July', year: 2026, month: 7, days: 31 },
+  ];
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function pad(n) { return String(n).padStart(2,'0'); }
+
+  function buildCalendars() {
+    const wrap = document.getElementById('cal-view');
+    let html = '';
+    MONTHS.forEach(({label, year, month, days}) => {
+      const firstDow = new Date(year, month - 1, 1).getDay(); // 0=Sun
+      html += `<div class="cal-month"><h2 class="cal-month-title">${label}</h2><div class="cal-grid">`;
+      // Day-of-week headers
+      DOW.forEach(d => { html += `<div class="cal-dow">${d}</div>`; });
+      // Leading blanks
+      for (let i = 0; i < firstDow; i++) {
+        html += `<div class="cal-day empty"><span class="cal-num"></span></div>`;
+      }
+      // Days
+      for (let d = 1; d <= days; d++) {
+        const key = `${year}-${pad(month)}-${pad(d)}`;
+        const game = GAMES[key];
+        let cls = 'cal-day';
+        let chip = '';
+        if (game) {
+          cls += game.type === 'home' ? ' has-home' : ' has-away';
+          chip = `<div class="cal-chip ${game.type}">${game.opp}</div>`;
+        }
+        html += `<div class="${cls}"><div class="cal-num">${d}</div>${chip}</div>`;
+      }
+      html += `</div></div>`;
+    });
+    wrap.innerHTML = html;
+  }
+
+  // ── Toggle ──────────────────────────────────────────────────
+  function setView(v) {
+    const listEl = document.getElementById('list-view');
+    const calEl  = document.getElementById('cal-view');
+    const btns   = document.querySelectorAll('.toggle-btn');
+    if (v === 'cal') {
+      listEl.style.display = 'none';
+      calEl.style.display  = 'block';
+      btns[0].classList.remove('active');
+      btns[1].classList.add('active');
+    } else {
+      listEl.style.display = 'block';
+      calEl.style.display  = 'none';
+      btns[0].classList.add('active');
+      btns[1].classList.remove('active');
+    }
+  }
+
+  buildCalendars();
+</script>
+
+  <!-- Print-only footer -->
+  <div class="print-footer">
+    <div>All home games at East Field &nbsp;·&nbsp; Glens Falls, NY &nbsp;·&nbsp; Gates open 1 hr before first pitch</div>
+    <div><strong>glensfallsdragons.com</strong></div>
+    <div>*Schedule subject to change</div>
+  </div>
+
+</body>
+</html>

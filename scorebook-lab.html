@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scorebook Lab — iteration 1</title>
+<style>
+  :root {
+    --ink: #0A0A0A;
+    --ink-soft: #141414;
+    --ink-line: #1F1F1F;
+    --ember: #E04A1F;
+    --ember-deep: #B33310;
+    --ember-warm: #F17A2A;
+    --bone: #F5F2EC;
+    --bone-muted: #B8B3A9;
+    --grass: #2F7D3A;
+    --dirt: #6b4b32;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ink); color: var(--bone);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .display { font-family: Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+  .muted { color: var(--bone-muted); }
+  .ember { color: var(--ember); }
+  .mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+  .lab-badge {
+    display: inline-block; background: var(--ember); color: var(--ink);
+    padding: 4px 10px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; margin-bottom: 12px;
+  }
+  h1 { font-family: Impact, "Arial Narrow", sans-serif;
+       text-transform: uppercase; letter-spacing: 0.02em;
+       font-size: clamp(40px, 7vw, 72px); margin: 0; }
+  .lede { color: var(--bone-muted); max-width: 640px; margin-top: 12px; line-height: 1.5; }
+
+  .layout {
+    display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 32px;
+  }
+  @media (min-width: 900px) { .layout { grid-template-columns: 1.1fr 0.9fr; } }
+
+  .panel {
+    background: var(--ink-soft); border: 1px solid var(--ink-line);
+    padding: 20px;
+  }
+  .panel h2 {
+    font-family: Impact, "Arial Narrow", sans-serif; text-transform: uppercase;
+    letter-spacing: 0.02em; font-size: 24px; margin: 0 0 12px;
+  }
+  .panel .kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ember); margin: 0; }
+
+  /* Big diamond cell */
+  .big-cell { display: flex; flex-direction: column; align-items: center; }
+  .big-svg { width: 320px; height: 320px; max-width: 100%; user-select: none; }
+  .big-svg [data-zone] { cursor: pointer; transition: fill 0.1s; }
+  .big-svg [data-zone]:hover { fill: rgba(224,74,31,0.08); }
+  .big-svg [data-zone="center"]:hover { fill: rgba(224,74,31,0.18); }
+
+  .result {
+    margin-top: 16px; padding: 14px 18px;
+    background: var(--ink); border: 1px solid var(--ink-line);
+    width: 100%; text-align: center;
+  }
+  .result .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bone-muted); margin: 0; }
+  .result .notation {
+    font-family: ui-monospace, monospace; font-size: 28px;
+    color: var(--ember); margin: 6px 0 0; letter-spacing: 0.04em;
+  }
+  .result .english { color: var(--bone-muted); font-size: 14px; margin: 6px 0 0; }
+
+  .reset-btn {
+    margin-top: 12px; background: var(--ink); color: var(--bone-muted);
+    border: 1px solid var(--ink-line); padding: 8px 14px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    cursor: pointer; font-family: inherit;
+  }
+  .reset-btn:hover { border-color: var(--ember); color: var(--ember); }
+
+  /* Always-visible quick buttons under the diamond */
+  .quick-actions {
+    margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px;
+    justify-content: center; width: 100%;
+  }
+  .quick-actions button {
+    background: var(--ink); color: var(--bone); border: 1px solid var(--ink-line);
+    padding: 10px 14px; font-family: ui-monospace, monospace; font-size: 14px;
+    cursor: pointer; min-width: 56px; font-weight: 600;
+  }
+  .quick-actions button:hover { border-color: var(--ember); background: rgba(224,74,31,0.08); }
+  .quick-actions button.more { background: var(--ember); color: var(--ink); border-color: var(--ember); }
+  .quick-actions button.more:hover { background: var(--ember-deep); border-color: var(--ember-deep); }
+  .quick-actions button .sub {
+    display: block; font-size: 9px; color: var(--bone-muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; font-weight: 400;
+  }
+  .quick-actions button.more .sub { color: rgba(10,10,10,0.7); }
+
+  /* Tap hint shown over empty diamond center */
+  .center-hint { fill: rgba(224,74,31,0.4); font-size: 16px; font-weight: bold; pointer-events: none; }
+
+  /* Between-batter events panel */
+  .events-panel { margin-top: 24px; }
+  .event-buttons {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px;
+  }
+  @media (min-width: 600px) { .event-buttons { grid-template-columns: repeat(6, 1fr); } }
+  .event-buttons button {
+    background: var(--ink); color: var(--bone); border: 1px solid var(--ink-line);
+    padding: 10px 4px; font-size: 11px; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.04em; font-family: inherit;
+  }
+  .event-buttons button:hover { border-color: var(--ember); background: rgba(224,74,31,0.08); }
+  .event-log {
+    margin-top: 12px; padding: 10px 14px; background: var(--ink); border: 1px dashed var(--ink-line);
+    min-height: 50px;
+  }
+  .event-log .empty { color: var(--bone-muted); font-size: 13px; font-style: italic; }
+  .event-log .item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-bottom: 1px solid var(--ink-line);
+  }
+  .event-log .item:last-child { border-bottom: 0; }
+  .event-log .item .desc { color: var(--bone); font-size: 13px; }
+  .event-log .item .desc .code { color: var(--ember); font-family: ui-monospace, monospace; font-weight: 700; margin-right: 8px; }
+  .event-log .item button {
+    background: transparent; border: 0; color: var(--bone-muted); cursor: pointer; font-size: 16px;
+  }
+  .event-log .item button:hover { color: var(--ember); }
+
+  /* Vocabulary reference */
+  .vocab { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .vocab .row {
+    display: grid; grid-template-columns: 70px 1fr; gap: 10px;
+    padding: 8px 10px; background: var(--ink); border-left: 2px solid var(--ember);
+  }
+  .vocab .row .code { color: var(--ember); font-family: ui-monospace, monospace; font-size: 13px; font-weight: 700; }
+  .vocab .row .desc { color: var(--bone-muted); font-size: 13px; line-height: 1.4; }
+  .vocab .row .desc strong { color: var(--bone); }
+  .vocab-section-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ember); margin: 18px 0 6px; padding-top: 12px;
+    border-top: 1px solid var(--ink-line);
+  }
+  .vocab-section-title:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+  /* Out picker modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; z-index: 50;
+  }
+  .modal {
+    background: var(--ink-soft); border: 1px solid var(--ink-line);
+    width: 100%; max-width: 540px; padding: 22px;
+    max-height: 92vh; overflow-y: auto;
+  }
+  .modal h3 {
+    font-family: Impact, "Arial Narrow", sans-serif; text-transform: uppercase;
+    letter-spacing: 0.02em; font-size: 22px; margin: 0;
+  }
+  .modal .close-x {
+    background: transparent; border: 0; color: var(--bone-muted);
+    font-size: 24px; cursor: pointer; line-height: 1; padding: 0 4px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--ink-line); }
+
+  .quick-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .quick-btn {
+    background: var(--ink); color: var(--bone); border: 1px solid var(--ink-line);
+    padding: 10px 14px; font-family: ui-monospace, monospace; font-size: 14px;
+    cursor: pointer; min-width: 56px;
+  }
+  .quick-btn:hover { border-color: var(--ember); background: rgba(224,74,31,0.08); }
+  .quick-btn .sub { display: block; font-size: 9px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+  .section-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ember); margin: 18px 0 8px;
+  }
+
+  /* Type selector for fielding outs */
+  .type-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .type-btn {
+    background: var(--ink); color: var(--bone); border: 1px solid var(--ink-line);
+    padding: 10px 4px; font-size: 12px; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .type-btn.active { background: var(--ember); color: var(--ink); border-color: var(--ember); }
+
+  /* Field diagram */
+  .field-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+  .field-svg { width: 280px; height: 280px; max-width: 100%; user-select: none; }
+  .field-svg .pos {
+    cursor: pointer; transition: all 0.15s;
+  }
+  .field-svg .pos circle { fill: var(--ink); stroke: var(--ember); stroke-width: 2; }
+  .field-svg .pos:hover circle { fill: rgba(224,74,31,0.2); }
+  .field-svg .pos.tapped circle { fill: var(--ember); stroke: var(--ember-warm); }
+  .field-svg .pos text { fill: var(--bone); font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; }
+  .field-svg .pos.tapped text { fill: var(--ink); }
+
+  .building {
+    margin-top: 12px; padding: 10px 14px; background: var(--ink);
+    border: 1px dashed var(--ember); text-align: center;
+  }
+  .building .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bone-muted); margin: 0; }
+  .building .note { font-family: ui-monospace, monospace; font-size: 22px; color: var(--ember); margin: 4px 0 0; min-height: 28px; }
+
+  .modal-actions {
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ink-line);
+    display: flex; justify-content: space-between; gap: 8px;
+  }
+  .btn {
+    background: var(--ink); color: var(--bone); border: 1px solid var(--ink-line);
+    padding: 10px 16px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { border-color: var(--ember); }
+  .btn-primary { background: var(--ember); color: var(--ink); border-color: var(--ember); }
+  .btn-primary:hover { background: var(--ember-deep); border-color: var(--ember-deep); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .notes {
+    margin-top: 24px; padding: 16px 20px;
+    background: var(--ink-soft); border-left: 3px solid var(--ember);
+    color: var(--bone-muted); font-size: 14px; line-height: 1.6;
+  }
+  .notes strong { color: var(--bone); }
+  .notes ul { padding-left: 20px; }
+  .notes li { margin: 4px 0; }
+
+  /* Linescore (the actual scoreboard) */
+  .linescore-wrap {
+    margin-top: 24px; padding: 16px;
+    background: var(--ink-soft); border: 1px solid var(--ink-line);
+    overflow-x: auto;
+  }
+  .linescore-wrap .kicker {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ember); margin: 0 0 8px;
+  }
+  table.linescore { border-collapse: collapse; width: 100%; min-width: 600px; }
+  table.linescore th, table.linescore td {
+    padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--ink-line);
+    font-family: ui-monospace, monospace;
+  }
+  table.linescore thead th {
+    color: var(--bone-muted); font-size: 11px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  table.linescore th.team-name {
+    text-align: left; padding-left: 12px; color: var(--bone);
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase;
+    width: 200px;
+  }
+  table.linescore td.score-cell { color: var(--bone); font-size: 16px; min-width: 36px; }
+  table.linescore td.current { background: rgba(224,74,31,0.18); color: var(--ember); font-weight: 700; }
+  table.linescore td.future { color: #2a2a2a; }
+  table.linescore .totals { border-left: 2px solid var(--ink-line); }
+  table.linescore .totals .R { color: var(--ember); font-weight: 700; font-size: 18px; min-width: 44px; }
+  table.linescore .totals .H, table.linescore .totals .E { color: var(--bone-muted); }
+
+  /* Now Batting banner */
+  .now-batting {
+    margin-bottom: 16px; padding: 14px 18px;
+    background: linear-gradient(90deg, rgba(224,74,31,0.18), transparent);
+    border-left: 4px solid var(--ember);
+    display: grid; gap: 12px;
+    grid-template-columns: 1fr; align-items: center;
+  }
+  @media (min-width: 700px) { .now-batting { grid-template-columns: 1.4fr 1fr auto; } }
+  .now-batting .inning-state { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .now-batting .inning-line {
+    font-family: ui-monospace, monospace; font-size: 13px; color: var(--bone);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .now-batting .inning-line .top-half::before { content: "▲ "; color: var(--ember); }
+  .now-batting .inning-line .bot-half::before { content: "▼ "; color: var(--ember); }
+  .outs-dots { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 6px; }
+  .outs-dots .dot { width: 10px; height: 10px; border-radius: 50%; background: #2a2a2a; border: 1px solid #3a3a3a; }
+  .outs-dots .dot.on { background: var(--ember); border-color: var(--ember); }
+
+  /* Bases mini-diamond inside Now Batting */
+  .mini-bases { width: 110px; height: 110px; user-select: none; }
+  .mini-bases .b-empty { fill: #2a2a2a; stroke: #3a3a3a; }
+  .mini-bases .b-occ   { fill: var(--ember); stroke: var(--ember-warm); }
+  .mini-bases text { fill: var(--bone); font-family: ui-monospace, monospace; font-size: 8px; }
+  .mini-bases .b-tap { cursor: pointer; }
+  .mini-bases .b-tap:hover .b-empty { fill: rgba(224,74,31,0.25); }
+  .now-batting .left .label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ember); margin: 0;
+  }
+  .now-batting .left .who {
+    font-family: Impact, "Arial Narrow", sans-serif;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    font-size: 28px; margin: 4px 0 0;
+  }
+  .now-batting .left .who .num { color: var(--ember); margin-right: 8px; }
+  .now-batting .left .who .pos {
+    font-family: ui-monospace, monospace; font-size: 13px;
+    color: var(--bone-muted); margin-left: 8px; letter-spacing: 0;
+  }
+  .next-btn {
+    background: var(--ember); color: var(--ink); border: 0;
+    padding: 12px 18px; font-family: inherit; font-size: 13px;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  .next-btn:hover { background: var(--ember-deep); }
+
+  /* Roster panel */
+  .roster-section + .roster-section { margin-top: 16px; }
+  .roster-section .head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ember); margin-bottom: 8px;
+  }
+  .roster-section .head .add {
+    background: transparent; border: 1px solid var(--ink-line); color: var(--bone-muted);
+    font-family: inherit; font-size: 11px; padding: 3px 8px; cursor: pointer;
+  }
+  .roster-section .head .add:hover { border-color: var(--ember); color: var(--ember); }
+
+  .lineup-list, .bench-list, .out-list { display: flex; flex-direction: column; gap: 4px; }
+  .roster-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; background: var(--ink); border: 1px solid var(--ink-line);
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .roster-row:hover { border-color: var(--ember); }
+  .roster-row.active {
+    background: rgba(224,74,31,0.12); border-color: var(--ember);
+  }
+  .roster-row .order {
+    width: 22px; text-align: center; color: var(--ember);
+    font-family: ui-monospace, monospace; font-weight: 700; font-size: 14px;
+  }
+  .roster-row .name {
+    flex: 1; color: var(--bone); font-size: 14px;
+  }
+  .roster-row .pos {
+    color: var(--bone-muted); font-family: ui-monospace, monospace; font-size: 12px;
+  }
+  .roster-row .sub-btn {
+    background: transparent; border: 1px solid var(--ink-line); color: var(--bone-muted);
+    font-size: 11px; padding: 4px 8px; cursor: pointer; font-family: inherit;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .roster-row .sub-btn:hover { border-color: var(--ember); color: var(--ember); }
+  .roster-row.out { opacity: 0.5; cursor: default; }
+  .roster-row.out .sub-btn { display: none; }
+  .bench-list .roster-row, .out-list .roster-row { padding: 6px 10px; font-size: 13px; }
+  .bench-list .roster-row .name { font-size: 13px; }
+
+  .source-note {
+    margin-top: 14px; padding: 8px 10px; font-size: 11px; color: var(--bone-muted);
+    background: var(--ink); border: 1px dashed var(--ink-line);
+    line-height: 1.4;
+  }
+  .source-note strong { color: var(--ember); }
+
+  /* Scan card flow */
+  .scan-card-btn {
+    background: var(--ember); color: var(--ink); border: 0;
+    padding: 6px 12px; font-family: inherit; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer;
+  }
+  .scan-card-btn:hover { background: var(--ember-deep); }
+  .scan-photo {
+    margin-top: 12px; padding: 10px; background: var(--ink);
+    border: 1px solid var(--ember); display: flex; flex-direction: column; align-items: center;
+  }
+  .scan-photo img { max-width: 100%; max-height: 220px; display: block; border: 1px solid var(--ink-line); }
+  .scan-processing {
+    color: var(--ember); font-size: 13px; padding: 14px;
+    text-align: center; font-family: ui-monospace, monospace;
+  }
+  .scan-processing::after { content: ""; display: inline-block; width: 8px; animation: dots 1.2s infinite; }
+  @keyframes dots {
+    0%   { content: ""; }
+    33%  { content: "."; }
+    66%  { content: ".."; }
+    100% { content: "..."; }
+  }
+  .extracted-rows { width: 100%; display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+  .extracted-rows .row {
+    display: grid; grid-template-columns: 26px 1fr 60px 50px;
+    gap: 6px; align-items: center;
+  }
+  .extracted-rows .row .num-order {
+    color: var(--ember); font-family: ui-monospace, monospace;
+    font-weight: 700; text-align: right; font-size: 13px;
+  }
+  .extracted-rows input {
+    background: var(--ink); border: 1px solid var(--ink-line);
+    color: var(--bone); padding: 6px 8px; font-family: inherit; font-size: 13px;
+  }
+  .scan-empty-state {
+    padding: 24px; text-align: center; color: var(--bone-muted);
+    border: 2px dashed var(--ink-line); cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .scan-empty-state:hover { border-color: var(--ember); color: var(--bone); }
+  .scan-empty-state .big { font-size: 32px; margin-bottom: 8px; }
+  .scan-empty-state strong { color: var(--bone); display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="lab-badge">SCOREBOOK LAB · ITERATION 1</div>
+    <h1>Build the Scoring Brain</h1>
+    <p class="lede">
+      Sandbox for figuring out how to capture <em>everything</em> a real scorebook captures &mdash; without making a casual fan feel like they&rsquo;re flying a 747.
+      One giant cell, the full notation vocabulary, and the field-diagram-as-keyboard idea wired up. Break it. Tell me what feels wrong.
+    </p>
+
+    <!-- Linescore: full scoreboard, runs by inning -->
+    <div class="linescore-wrap">
+      <p class="kicker">Linescore</p>
+      <table class="linescore" id="linescore"></table>
+    </div>
+
+    <div class="layout">
+      <!-- Left: the interactive cell -->
+      <section class="panel">
+        <div class="now-batting">
+          <div class="left">
+            <p class="label">Now Batting</p>
+            <p class="who" id="nowBatting">&mdash;</p>
+            <div class="inning-state">
+              <span class="inning-line" id="inningLine">Inning 1 · ▲ Top</span>
+              <span class="inning-line">
+                Outs <span class="outs-dots" id="outsDots"></span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bases mini-diamond: tap a base to override the runner there -->
+          <svg viewBox="0 0 120 120" class="mini-bases" id="miniBases"></svg>
+
+          <button class="next-btn" id="nextBatterBtn">Next Batter →</button>
+        </div>
+
+        <p class="kicker">The Big Cell</p>
+        <h2>Tap the diamond. Tap the buttons. See what comes out.</h2>
+        <div class="big-cell">
+          <svg viewBox="0 0 240 240" class="big-svg" id="bigCell">
+            <!-- (rendered by JS) -->
+          </svg>
+
+          <div class="quick-actions" id="quickActions">
+            <button data-quick="K">K<span class="sub">strikeout</span></button>
+            <button data-quick="ꓘ">ꓘ<span class="sub">looking</span></button>
+            <button data-quick="BB">BB<span class="sub">walk</span></button>
+            <button data-quick="HBP">HBP<span class="sub">hit by pitch</span></button>
+            <button class="more" data-quick="more">More…<span class="sub">fielding plays</span></button>
+            <button data-quick="clear">⌫<span class="sub">clear</span></button>
+          </div>
+
+          <div class="result">
+            <p class="label">Notation</p>
+            <p class="notation mono" id="notation">·</p>
+            <p class="english" id="english">Empty cell. Tap a base on the diamond, the buttons below, or the center to record any outcome.</p>
+          </div>
+
+          <button class="reset-btn" id="resetBtn">Clear Cell</button>
+        </div>
+
+        <!-- Between-batter events: wild pitches, stolen bases, etc. -->
+        <div class="events-panel">
+          <p class="kicker">Between-Batter Events</p>
+          <h2 style="font-size:18px; margin: 4px 0 6px;">Stuff that happens <em>without</em> the batter doing it</h2>
+          <p class="muted" style="font-size:13px; margin: 0 0 10px;">
+            Wild pitches, stolen bases, balks &mdash; these don&rsquo;t belong in any single at-bat cell. They get logged separately, attached to the inning + runner.
+          </p>
+          <div class="event-buttons" id="eventButtons">
+            <button data-event="WP">+ Wild Pitch</button>
+            <button data-event="PB">+ Passed Ball</button>
+            <button data-event="SB">+ Stolen Base</button>
+            <button data-event="CS">+ Caught Stealing</button>
+            <button data-event="BK">+ Balk</button>
+            <button data-event="PO">+ Pickoff</button>
+          </div>
+          <div class="event-log" id="eventLog"></div>
+        </div>
+      </section>
+
+      <!-- Right: roster + lineup -->
+      <section class="panel">
+        <p class="kicker">Roster</p>
+        <h2>Lineup, Bench, Substitutions</h2>
+
+        <div class="roster-section">
+          <div class="head">
+            <span>⚾ Active Lineup</span>
+            <span style="display:flex; gap:6px;">
+              <button class="scan-card-btn" id="scanCardBtn">📷 Scan Card</button>
+              <button class="add" id="addToLineup">+ add</button>
+            </span>
+          </div>
+          <div class="lineup-list" id="lineupList"></div>
+        </div>
+
+        <div class="roster-section">
+          <div class="head">
+            <span>🪑 Bench</span>
+            <button class="add" id="addToBench">+ add</button>
+          </div>
+          <div class="bench-list" id="benchList"></div>
+        </div>
+
+        <div class="roster-section" id="outSection" style="display:none;">
+          <div class="head">
+            <span>❌ Out of Game</span>
+          </div>
+          <div class="out-list" id="outList"></div>
+        </div>
+
+        <div class="source-note">
+          <strong>Production:</strong> roster auto-loads from the team&rsquo;s Sanity CMS roster (the same data that feeds <span class="mono">/roster</span> on the website). When the manager updates the official roster, it syncs here. Stub data shown for now.
+        </div>
+      </section>
+    </div>
+
+    <!-- Vocabulary reference (collapsible, kept for our reference while iterating) -->
+    <details class="panel" style="margin-top: 24px;">
+      <summary style="cursor: pointer; font-weight: 700; color: var(--ember); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;">
+        Scorekeeping Vocabulary Reference (click to expand)
+      </summary>
+      <div class="vocab" id="vocab" style="margin-top: 14px;"></div>
+    </details>
+
+    <div class="notes">
+      <p style="margin:0 0 8px;"><strong>Open questions for us to decide:</strong></p>
+      <ul>
+        <li>Is the field-diagram input the right move for grounders / flies, or too clever?</li>
+        <li>Do we need pitch-by-pitch tracking (B/S/F/X), or is the at-bat outcome enough?</li>
+        <li>How do we handle WP / PB / SB / CS &mdash; events that happen <em>between</em> batters? A separate per-inning log?</li>
+        <li>Mode toggle: <strong>casual</strong> (3 button outcomes) vs <strong>classic</strong> (full notation), or one unified UI?</li>
+        <li>For RBI tracking, do we infer from home-plate taps, or make the user mark each one explicitly?</li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+  // ============================================================
+  //  ROSTER (stub — in production: pulled from Sanity)
+  // ============================================================
+  // In the live site this comes from the same CMS doc that feeds /roster.
+  // For the lab we hard-code a starting nine + bench so we can test the flow.
+  let nextPlayerId = 100;
+  const ROSTER = {
+    active: [
+      { id: 1, num: 7,  name: "M. Chen",      pos: "SS"  },
+      { id: 2, num: 22, name: "T. Brooks",    pos: "CF"  },
+      { id: 3, num: 9,  name: "D. Wells",     pos: "1B"  },
+      { id: 4, num: 14, name: "A. Russo",     pos: "RF"  },
+      { id: 5, num: 11, name: "J. Sullivan",  pos: "C"   },
+      { id: 6, num: 5,  name: "B. O'Hara",    pos: "3B"  },
+      { id: 7, num: 24, name: "C. Mendez",    pos: "LF"  },
+      { id: 8, num: 4,  name: "Z. Petrov",    pos: "2B"  },
+      { id: 9, num: 18, name: "R. McCarthy",  pos: "P"   }
+    ],
+    bench: [
+      { id: 10, num: 17, name: "K. Nguyen",   pos: "OF"  },
+      { id: 11, num: 33, name: "P. Castillo", pos: "IF"  },
+      { id: 12, num: 21, name: "S. Walker",   pos: "C"   },
+      { id: 13, num: 28, name: "L. Hampton",  pos: "P"   },
+      { id: 14, num: 12, name: "M. Friedman", pos: "P"   }
+    ],
+    out: [] // players removed from the game (cannot return in baseball)
+  };
+
+  // ============================================================
+  //  GAME STATE (the scoreboard brain)
+  // ============================================================
+  // For the lab: simulating one team batting (the active lineup). In production,
+  // we'd track both teams' lineups, swap them on half-inning flip, etc.
+  // Linescore arrays are 1-indexed slots padded with null for "future" innings.
+  const TOTAL_INNINGS = 9;
+  const game = {
+    awayName: "Visitors",
+    homeName: "Dragons",
+    inning: 1,
+    half: "top", // "top" or "bottom"
+    outs: 0,
+    bases: { 1: null, 2: null, 3: null }, // null or { id, name, num }
+    linescore: {
+      away: Array(TOTAL_INNINGS).fill(null),
+      home: Array(TOTAL_INNINGS).fill(null)
+    },
+    hits: { away: 0, home: 0 },
+    errors: { away: 0, home: 0 }
+  };
+
+  function whoIsBatting() {
+    // For the lab: active lineup always bats. In production: pick by half-inning.
+    return "away"; // arbitrary — the lab simulates one side
+  }
+
+  // ============================================================
+  //  STATE
+  // ============================================================
+  let currentBatterIdx = 0;             // which slot in the lineup is up
+  const cellsByPlayer = {};              // playerId → at-bat (current AB this lab session)
+  let cell = { kind: "empty" };          // alias to current player's cell, kept in sync
+
+  // ============================================================
+  //  VOCABULARY (rendered as reference, also drives the picker)
+  // ============================================================
+  const VOCAB = [
+    { section: "Hits" },
+    { code: "1B",  desc: "<strong>Single</strong> &mdash; reached first on a hit" },
+    { code: "2B",  desc: "<strong>Double</strong> &mdash; reached second on a hit" },
+    { code: "3B",  desc: "<strong>Triple</strong> &mdash; reached third on a hit" },
+    { code: "HR",  desc: "<strong>Home run</strong> &mdash; full circuit" },
+
+    { section: "Strikeouts" },
+    { code: "K",   desc: "<strong>Strikeout swinging</strong>" },
+    { code: "ꓘ",   desc: "<strong>Strikeout looking</strong> &mdash; called third strike (backwards K)" },
+    { code: "K-2-3", desc: "Dropped third strike, catcher to first" },
+
+    { section: "Fielding outs (notation = fielder sequence)" },
+    { code: "6-3", desc: "Ground ball: SS fielded, threw to 1B" },
+    { code: "4-3", desc: "Ground ball: 2B to 1B" },
+    { code: "5-3", desc: "Ground ball: 3B to 1B" },
+    { code: "1-3", desc: "Pitcher to 1B" },
+    { code: "3U",  desc: "First baseman <strong>unassisted</strong>" },
+    { code: "6-4-3", desc: "<strong>Double play</strong>: SS to 2B to 1B" },
+    { code: "F8",  desc: "Fly out to center field (8 = CF)" },
+    { code: "F7",  desc: "Fly out to left field" },
+    { code: "L4",  desc: "Line out to 2B" },
+    { code: "P5",  desc: "Pop out to 3B" },
+    { code: "P3",  desc: "Pop out to 1B (often foul territory)" },
+
+    { section: "Reached base" },
+    { code: "BB",  desc: "<strong>Walk</strong> (base on balls)" },
+    { code: "IBB", desc: "Intentional walk" },
+    { code: "HBP", desc: "Hit by pitch" },
+    { code: "E6",  desc: "Reached on <strong>error</strong> by SS (number = fielder)" },
+    { code: "FC",  desc: "<strong>Fielder&rsquo;s choice</strong> &mdash; runner ahead was put out" },
+    { code: "CI",  desc: "Catcher&rsquo;s interference" },
+    { code: "SH",  desc: "Sacrifice hit (bunt)" },
+    { code: "SF",  desc: "Sacrifice fly" },
+
+    { section: "Between-batter events" },
+    { code: "WP",  desc: "Wild pitch (runner advances)" },
+    { code: "PB",  desc: "Passed ball" },
+    { code: "BK",  desc: "Balk" },
+    { code: "SB2", desc: "Stole second" },
+    { code: "CS3", desc: "Caught stealing third" },
+    { code: "PO",  desc: "Picked off" }
+  ];
+
+  function renderVocab() {
+    const el = document.getElementById("vocab");
+    let html = "";
+    VOCAB.forEach(item => {
+      if (item.section) {
+        html += `<p class="vocab-section-title">${item.section}</p>`;
+      } else {
+        html += `<div class="row"><div class="code">${item.code}</div><div class="desc">${item.desc}</div></div>`;
+      }
+    });
+    el.innerHTML = html;
+  }
+
+  // ============================================================
+  //  BIG DIAMOND CELL
+  // ============================================================
+  // Diamond on a 240x240 viewBox.
+  // Home (bottom): 120,200 | 1B (right): 200,120 | 2B (top): 120,40 | 3B (left): 40,120
+  function basesReached(c) {
+    if (c.kind === "empty" || c.kind === "out") return 0;
+    if (c.kind === "hit") return c.runs > 0 ? 4 : c.bases;
+    if (c.kind === "walk" || c.kind === "error" || c.kind === "fc") return c.runs > 0 ? 4 : 1;
+    if (c.kind === "sac") return c.runs > 0 ? 4 : 0;
+    return 0;
+  }
+
+  function renderCell() {
+    const reached = basesReached(cell);
+    const scored = cell.kind !== "empty" && cell.runs > 0;
+    const stroke = "#3a3a3a";
+    const adv = "#E04A1F";
+    const fill = scored ? "rgba(224,74,31,0.22)" : "transparent";
+    const txtColor = cell.kind === "empty" ? "#3a3a3a" : "#F5F2EC";
+    const label = cell.kind === "empty" ? "" : (cell.label || "");
+
+    function line(b) {
+      const segs = [
+        ["120","200","200","120"],
+        ["200","120","120","40"],
+        ["120","40","40","120"],
+        ["40","120","120","200"]
+      ];
+      if (reached < b) return "";
+      const [x1,y1,x2,y2] = segs[b-1];
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${adv}" stroke-width="6" stroke-linecap="round" pointer-events="none" />`;
+    }
+
+    function dot(x, y, lit) {
+      const f = lit ? adv : "#1F1F1F";
+      const s = lit ? adv : "#3a3a3a";
+      return `<circle cx="${x}" cy="${y}" r="9" fill="${f}" stroke="${s}" stroke-width="2" pointer-events="none" />`;
+    }
+
+    const svg = `
+      <polygon points="0,0 240,0 120,120"   fill="transparent" data-zone="2" />
+      <polygon points="240,0 240,240 120,120" fill="transparent" data-zone="1" />
+      <polygon points="0,240 240,240 120,120" fill="transparent" data-zone="0" />
+      <polygon points="0,0 0,240 120,120"   fill="transparent" data-zone="3" />
+
+      <polygon points="120,40 200,120 120,200 40,120" fill="${fill}" stroke="${stroke}" stroke-width="2" pointer-events="none" />
+
+      ${line(1)}${line(2)}${line(3)}${line(4)}
+
+      ${dot(200, 120, reached >= 1)}
+      ${dot(120, 40,  reached >= 2)}
+      ${dot(40,  120, reached >= 3)}
+      ${dot(120, 200, reached >= 4)}
+
+      <text x="120" y="128" text-anchor="middle" font-size="32" font-family="ui-monospace, monospace" font-weight="bold" fill="${txtColor}" pointer-events="none">${label}</text>
+
+      ${cell.kind === "empty" ? `
+        <circle cx="120" cy="120" r="22" fill="rgba(224,74,31,0.12)" stroke="rgba(224,74,31,0.4)" stroke-width="1" stroke-dasharray="3 3" pointer-events="none" />
+        <text x="120" y="125" text-anchor="middle" class="center-hint">tap</text>
+      ` : ""}
+
+      <circle cx="120" cy="120" r="36" fill="transparent" data-zone="center" />
+    `;
+    document.getElementById("bigCell").innerHTML = svg;
+    bindCellTaps();
+    renderResult();
+  }
+
+  function bindCellTaps() {
+    document.querySelectorAll("#bigCell [data-zone]").forEach(z => {
+      z.addEventListener("click", (e) => {
+        e.stopPropagation();
+        handleZoneTap(z.dataset.zone);
+      });
+    });
+  }
+
+  function handleZoneTap(zone) {
+    if (zone === "center") {
+      openOutPicker();
+      return;
+    }
+    const z = parseInt(zone);
+    if (z === 0) {
+      // home plate
+      if (cell.kind === "empty") {
+        cell = { kind: "hit", label: "HR", bases: 4, runs: 1 };
+      } else if (cell.kind === "hit" && cell.runs > 0) {
+        cell = { kind: "empty" };
+      } else if (cell.kind !== "empty" && cell.kind !== "out" && cell.runs === 0) {
+        cell.runs = 1;
+      } else {
+        cell = { kind: "empty" };
+      }
+    } else {
+      const labels = ["", "1B", "2B", "3B"];
+      if (cell.kind === "hit" && cell.bases === z && cell.runs === 0) {
+        cell = { kind: "empty" };
+      } else {
+        cell = { kind: "hit", label: labels[z], bases: z, runs: 0 };
+      }
+    }
+    renderCell();
+  }
+
+  // ============================================================
+  //  RESULT PANEL
+  // ============================================================
+  function renderResult() {
+    const n = document.getElementById("notation");
+    const e = document.getElementById("english");
+    if (cell.kind === "empty") {
+      n.textContent = "·";
+      e.textContent = "Empty cell. Tap a base on the diamond, or tap the center to record an out / walk / error.";
+      return;
+    }
+    n.textContent = cell.label;
+    e.textContent = (cell.runs > 0 ? "Scored. " : "") + describe(cell);
+  }
+
+  function describe(c) {
+    const map = {
+      "1B": "Single.",
+      "2B": "Double.",
+      "3B": "Triple.",
+      "HR": "Home run.",
+      "K":  "Strikeout swinging.",
+      "ꓘ":  "Strikeout looking (called third strike).",
+      "BB": "Walk.",
+      "IBB":"Intentional walk.",
+      "HBP":"Hit by pitch.",
+      "FC": "Fielder's choice — runner ahead was put out.",
+      "CI": "Catcher's interference.",
+      "SH": "Sacrifice bunt.",
+      "SF": "Sacrifice fly."
+    };
+    if (map[c.label]) return map[c.label];
+    if (c.label && c.label.startsWith("E"))   return `Reached on error by ${posName(c.label.slice(1))}.`;
+    if (c.label && c.label.startsWith("F"))   return `Fly out to ${posName(c.label.slice(1))}.`;
+    if (c.label && c.label.startsWith("L"))   return `Line out to ${posName(c.label.slice(1))}.`;
+    if (c.label && c.label.startsWith("P"))   return `Pop out to ${posName(c.label.slice(1))}.`;
+    if (c.label && /^\d(-\d)+/.test(c.label)) {
+      const seq = c.label.split("-").map(posName).join(" → ");
+      return `Ground out: ${seq}.`;
+    }
+    if (c.label && /^\dU$/.test(c.label)) {
+      return `${posName(c.label[0])} unassisted.`;
+    }
+    return "Recorded.";
+  }
+
+  function posName(n) {
+    return ({
+      "1":"P","2":"C","3":"1B","4":"2B","5":"3B","6":"SS","7":"LF","8":"CF","9":"RF"
+    })[n] || n;
+  }
+
+  // ============================================================
+  //  OUT PICKER (the field-diagram input)
+  // ============================================================
+  // Two-step:
+  //   Step 1: pick the type of out (or one-tap quick: K, BB, HBP, etc.)
+  //   Step 2: tap the fielder(s) on the field diagram in order; auto-builds notation.
+  function openOutPicker() {
+    let outType = null;          // "ground" | "fly" | "line" | "pop"
+    let fielderSeq = [];          // numbers 1-9
+
+    const wrap = document.createElement("div");
+    wrap.className = "modal-bg";
+    wrap.innerHTML = `
+      <div class="modal">
+        <div class="modal-head">
+          <h3>What Happened?</h3>
+          <button class="close-x" data-close>&times;</button>
+        </div>
+
+        <p class="section-title">Quick — strikeouts, walks, sacrifices</p>
+        <div class="quick-row" id="quickRow"></div>
+
+        <p class="section-title">Out by fielding play</p>
+        <div class="type-row">
+          <button class="type-btn" data-type="ground">Ground</button>
+          <button class="type-btn" data-type="fly">Fly</button>
+          <button class="type-btn" data-type="line">Line</button>
+          <button class="type-btn" data-type="pop">Pop</button>
+          <button class="type-btn" data-type="foul">Foul</button>
+        </div>
+
+        <div class="field-wrap" id="fieldWrap" style="display:none;">
+          <svg viewBox="0 0 240 240" class="field-svg" id="fieldSvg"></svg>
+          <p class="muted" style="font-size:12px; margin-top:6px;" id="fieldHint">Tap the fielder(s) in the order they touched the ball.</p>
+        </div>
+
+        <div class="building" id="building" style="display:none;">
+          <p class="label">Building</p>
+          <p class="note mono" id="buildingNote">·</p>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" data-clear>Clear cell</button>
+          <button class="btn btn-primary" data-commit disabled>Save Notation</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    // ---------- Quick buttons (one-tap commit) ----------
+    const QUICKS = [
+      { code: "K",   sub: "swinging",   apply: () => ({ kind:"out",  label:"K",   runs:0 }) },
+      { code: "ꓘ",   sub: "looking",    apply: () => ({ kind:"out",  label:"ꓘ",   runs:0 }) },
+      { code: "BB",  sub: "walk",        apply: () => ({ kind:"walk", label:"BB",  runs:0 }) },
+      { code: "IBB", sub: "intentional", apply: () => ({ kind:"walk", label:"IBB", runs:0 }) },
+      { code: "HBP", sub: "hit by pitch",apply: () => ({ kind:"walk", label:"HBP", runs:0 }) },
+      { code: "FC",  sub: "field choice",apply: () => ({ kind:"fc",   label:"FC",  runs:0 }) },
+      { code: "SH",  sub: "sac bunt",    apply: () => ({ kind:"sac",  label:"SH",  runs:0 }) },
+      { code: "SF",  sub: "sac fly",     apply: () => ({ kind:"sac",  label:"SF",  runs:0 }) },
+      { code: "CI",  sub: "interference",apply: () => ({ kind:"walk", label:"CI",  runs:0 }) }
+    ];
+    const quickRow = wrap.querySelector("#quickRow");
+    QUICKS.forEach(q => {
+      const b = document.createElement("button");
+      b.className = "quick-btn";
+      b.innerHTML = `${q.code}<span class="sub">${q.sub}</span>`;
+      b.addEventListener("click", () => {
+        cell = q.apply();
+        renderCell();
+        wrap.remove();
+      });
+      quickRow.appendChild(b);
+    });
+
+    // ---------- Field diagram ----------
+    // Position layout in 240x240 viewBox
+    const POSITIONS = [
+      { num: 7, label: "LF", x: 50,  y: 60 },
+      { num: 8, label: "CF", x: 120, y: 36 },
+      { num: 9, label: "RF", x: 190, y: 60 },
+      { num: 6, label: "SS", x: 90,  y: 105 },
+      { num: 4, label: "2B", x: 150, y: 105 },
+      { num: 5, label: "3B", x: 60,  y: 150 },
+      { num: 3, label: "1B", x: 180, y: 150 },
+      { num: 1, label: "P",  x: 120, y: 145 },
+      { num: 2, label: "C",  x: 120, y: 210 }
+    ];
+
+    function drawField() {
+      // Decorative diamond + outfield arc, then the 9 tappable fielder circles.
+      let svg = `
+        <!-- outfield grass arc -->
+        <path d="M 20,140 Q 120,-30 220,140 L 200,150 Q 120,10 40,150 Z" fill="#163a1d" stroke="${"#2F7D3A"}" stroke-width="1" opacity="0.5" />
+        <!-- infield diamond -->
+        <polygon points="120,170 165,125 120,80 75,125" fill="#3a2818" stroke="#6b4b32" stroke-width="1" opacity="0.7" />
+        <!-- bases -->
+        <rect x="116" y="166" width="8" height="8" fill="#F5F2EC" />
+        <rect x="161" y="121" width="8" height="8" fill="#F5F2EC" />
+        <rect x="116" y="76"  width="8" height="8" fill="#F5F2EC" />
+        <rect x="71"  y="121" width="8" height="8" fill="#F5F2EC" />
+      `;
+      POSITIONS.forEach(p => {
+        const tapped = fielderSeq.includes(p.num);
+        const order = fielderSeq.indexOf(p.num) + 1;
+        svg += `
+          <g class="pos${tapped ? " tapped" : ""}" data-pos="${p.num}">
+            <circle cx="${p.x}" cy="${p.y}" r="16" />
+            <text x="${p.x}" y="${p.y + 4}" text-anchor="middle">${p.label}</text>
+            ${tapped ? `<text x="${p.x + 14}" y="${p.y - 12}" text-anchor="middle" fill="#F17A2A" font-size="11" font-weight="700">${order}</text>` : ""}
+          </g>
+        `;
+      });
+      document.getElementById("fieldSvg").innerHTML = svg;
+
+      // Bind taps
+      document.querySelectorAll("#fieldSvg .pos").forEach(g => {
+        g.addEventListener("click", () => {
+          const n = parseInt(g.dataset.pos);
+          if (fielderSeq[fielderSeq.length - 1] === n) {
+            // tapping last-tapped fielder again removes it
+            fielderSeq.pop();
+          } else {
+            fielderSeq.push(n);
+          }
+          drawField();
+          updateBuilding();
+        });
+      });
+    }
+
+    function updateBuilding() {
+      const note = wrap.querySelector("#buildingNote");
+      const commit = wrap.querySelector("[data-commit]");
+      if (!outType || fielderSeq.length === 0) {
+        note.textContent = "·";
+        commit.disabled = true;
+        return;
+      }
+      const not = buildNotation(outType, fielderSeq);
+      note.textContent = not;
+      commit.disabled = false;
+    }
+
+    function buildNotation(type, seq) {
+      if (type === "fly")  return "F" + seq[0];
+      if (type === "line") return "L" + seq[0];
+      if (type === "pop")  return "P" + seq[0];
+      if (type === "foul") return "F-" + seq[0]; // foul fly catch
+      // ground
+      if (seq.length === 1) return seq[0] + "U"; // unassisted
+      return seq.join("-");
+    }
+
+    // Type buttons
+    wrap.querySelectorAll(".type-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        wrap.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        outType = btn.dataset.type;
+        fielderSeq = [];
+        wrap.querySelector("#fieldWrap").style.display = "flex";
+        wrap.querySelector("#building").style.display = "block";
+        wrap.querySelector("#fieldHint").textContent =
+          outType === "ground" ? "Tap each fielder who touched the ball, in order. Single tap = unassisted." :
+          outType === "foul"   ? "Tap the fielder who caught the foul fly." :
+          "Tap the fielder who caught it.";
+        drawField();
+        updateBuilding();
+      });
+    });
+
+    // Commit / clear / close
+    wrap.querySelector("[data-commit]").addEventListener("click", () => {
+      const not = buildNotation(outType, fielderSeq);
+      cell = { kind: "out", label: not, runs: 0 };
+      renderCell();
+      wrap.remove();
+    });
+    wrap.querySelector("[data-clear]").addEventListener("click", () => {
+      cell = { kind: "empty" };
+      renderCell();
+      wrap.remove();
+    });
+    function close() { wrap.remove(); }
+    wrap.addEventListener("click", e => { if (e.target === wrap) close(); });
+    wrap.querySelector("[data-close]").addEventListener("click", close);
+  }
+
+  // ============================================================
+  //  QUICK-ACTION BUTTONS (always visible under the diamond)
+  // ============================================================
+  const QUICK_MAP = {
+    "K":   { kind: "out",  label: "K",   runs: 0 },
+    "ꓘ":   { kind: "out",  label: "ꓘ",   runs: 0 },
+    "BB":  { kind: "walk", label: "BB",  runs: 0 },
+    "HBP": { kind: "walk", label: "HBP", runs: 0 }
+  };
+  document.querySelectorAll("#quickActions button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const q = btn.dataset.quick;
+      if (q === "clear") {
+        cell = { kind: "empty" };
+      } else if (q === "more") {
+        openOutPicker();
+        return;
+      } else if (QUICK_MAP[q]) {
+        cell = Object.assign({}, QUICK_MAP[q]);
+      }
+      renderCell();
+    });
+  });
+
+  // ============================================================
+  //  BETWEEN-BATTER EVENTS LOG
+  // ============================================================
+  const EVENT_LABELS = {
+    WP: "Wild Pitch",
+    PB: "Passed Ball",
+    SB: "Stolen Base",
+    CS: "Caught Stealing",
+    BK: "Balk",
+    PO: "Pickoff"
+  };
+  let events = [];
+
+  function addEvent(code) {
+    let detail = "";
+    if (code === "SB" || code === "CS") {
+      const base = prompt(`${EVENT_LABELS[code]} — which base? (2, 3, or H)`, "2");
+      if (!base) return;
+      detail = ` ${base}`;
+      code = code + base.toUpperCase();
+    } else if (code === "PO") {
+      const base = prompt("Picked off at which base? (1, 2, or 3)", "1");
+      if (!base) return;
+      detail = ` at ${base}`;
+      code = code + base;
+    }
+    events.push({
+      code,
+      label: EVENT_LABELS[code.replace(/\d|H/g, "")] || code,
+      detail,
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      inning: game.inning,
+      half: game.half
+    });
+    // Apply to game state — runners advance, runs score, outs may add
+    applyEventToBases(code);
+    renderEvents();
+    renderAll();
+  }
+
+  function renderEvents() {
+    const log = document.getElementById("eventLog");
+    if (events.length === 0) {
+      log.innerHTML = `<p class="empty">No events logged yet. These would attach to the current inning + runner.</p>`;
+      return;
+    }
+    log.innerHTML = events.map((ev, i) => `
+      <div class="item">
+        <span class="desc"><span class="code">${ev.code}</span> ${ev.label}${ev.detail || ""} <span class="muted" style="font-size:11px;">· ${ev.time}</span></span>
+        <button data-remove="${i}" aria-label="Remove event">&times;</button>
+      </div>
+    `).join("");
+    log.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        events.splice(parseInt(btn.dataset.remove), 1);
+        renderEvents();
+      });
+    });
+  }
+
+  document.querySelectorAll("#eventButtons button").forEach(btn => {
+    btn.addEventListener("click", () => addEvent(btn.dataset.event));
+  });
+
+  // ============================================================
+  //  ROSTER + CURRENT BATTER
+  // ============================================================
+  function currentBatter() {
+    return ROSTER.active[currentBatterIdx];
+  }
+
+  // Wrap cell mutations: whenever cell changes, persist to the player's slot.
+  // We monkey-patch renderCell so it re-syncs cellsByPlayer first.
+  const _origRenderCell = renderCell;
+  renderCell = function() {
+    // Sync the current player's cell into the cellsByPlayer map every render
+    const p = currentBatter();
+    if (p) cellsByPlayer[p.id] = cell;
+    _origRenderCell();
+    renderNowBatting();
+    renderRoster();
+  };
+
+  function loadCellForCurrentBatter() {
+    const p = currentBatter();
+    cell = cellsByPlayer[p.id] ? Object.assign({}, cellsByPlayer[p.id]) : { kind: "empty" };
+  }
+
+  function renderNowBatting() {
+    const p = currentBatter();
+    const el = document.getElementById("nowBatting");
+    if (!p) { el.textContent = "—"; return; }
+    el.innerHTML = `<span class="num">#${p.num}</span>${p.name}<span class="pos">${p.pos}</span>`;
+  }
+
+  function renderRoster() {
+    // Active lineup
+    const lineup = document.getElementById("lineupList");
+    lineup.innerHTML = "";
+    ROSTER.active.forEach((p, i) => {
+      const row = document.createElement("div");
+      row.className = "roster-row" + (i === currentBatterIdx ? " active" : "");
+      row.innerHTML = `
+        <span class="order">${i + 1}</span>
+        <span class="name">${escapeHtml(p.name)} <span class="pos">#${p.num} · ${p.pos}</span></span>
+        <button class="sub-btn" data-sub-idx="${i}">Sub</button>
+      `;
+      row.addEventListener("click", (e) => {
+        if (e.target.matches(".sub-btn")) return;
+        // Tapping the row jumps the "now batting" pointer to that slot
+        cellsByPlayer[currentBatter().id] = cell;
+        currentBatterIdx = i;
+        loadCellForCurrentBatter();
+        renderCell();
+      });
+      lineup.appendChild(row);
+    });
+    lineup.querySelectorAll("[data-sub-idx]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openSubModal(parseInt(btn.dataset.subIdx));
+      });
+    });
+
+    // Bench
+    const bench = document.getElementById("benchList");
+    bench.innerHTML = "";
+    ROSTER.bench.forEach(p => {
+      const row = document.createElement("div");
+      row.className = "roster-row";
+      row.innerHTML = `<span class="name">${escapeHtml(p.name)} <span class="pos">#${p.num} · ${p.pos}</span></span>`;
+      bench.appendChild(row);
+    });
+    if (ROSTER.bench.length === 0) {
+      bench.innerHTML = `<p class="muted" style="font-size:12px; padding:6px 10px;">No bench players.</p>`;
+    }
+
+    // Out of game
+    const outSec = document.getElementById("outSection");
+    const outList = document.getElementById("outList");
+    if (ROSTER.out.length === 0) {
+      outSec.style.display = "none";
+    } else {
+      outSec.style.display = "block";
+      outList.innerHTML = ROSTER.out.map(p =>
+        `<div class="roster-row out"><span class="name">${escapeHtml(p.name)} <span class="pos">#${p.num} · ${p.pos}</span></span></div>`
+      ).join("");
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[c]);
+  }
+
+  // ============================================================
+  //  GAME ENGINE — runner advancement, outs, runs, inning flip
+  // ============================================================
+
+  // Standard runner advancement on a hit/walk/etc.
+  // Returns { newBases, runs, outsAdded } — caller commits this to game state.
+  function computeAdvancement(batter, ab) {
+    let nb = { 1: game.bases[1], 2: game.bases[2], 3: game.bases[3] };
+    let runs = 0, outsAdded = 0;
+    const batterRunner = { id: batter.id, name: batter.name, num: batter.num };
+
+    function score(base) {
+      if (nb[base]) { runs++; nb[base] = null; }
+    }
+    function force(from, to) {
+      if (nb[from]) { nb[to] = nb[from]; nb[from] = null; }
+    }
+
+    if (ab.kind === "out") {
+      outsAdded = 1;
+      // Force outs: a SF (sac fly) scores a runner from 3rd. SH (sac bunt) advances.
+      // Skipping detailed DP/sac logic for now — overrideable on the bases.
+    } else if (ab.kind === "hit") {
+      if (ab.bases === 1) {
+        // Single — runners advance one base by default
+        score(3);
+        force(2, 3);
+        force(1, 2);
+        nb[1] = batterRunner;
+      } else if (ab.bases === 2) {
+        score(3); score(2);
+        force(1, 3);
+        nb[2] = batterRunner;
+      } else if (ab.bases === 3) {
+        score(3); score(2); score(1);
+        nb[3] = batterRunner;
+      } else if (ab.bases === 4) {
+        score(3); score(2); score(1);
+        runs++; // batter scores
+      }
+    } else if (ab.kind === "walk") {
+      // BB / HBP / IBB / CI: forced advances only when bases are loaded behind
+      if (nb[1]) {
+        if (nb[2]) {
+          if (nb[3]) { runs++; nb[3] = null; }
+          force(2, 3);
+        }
+        force(1, 2);
+      }
+      nb[1] = batterRunner;
+    } else if (ab.kind === "error" || ab.kind === "fc") {
+      // Treat batter as reaching first; runners might advance — leave to manual override
+      // For FC, the lead runner is typically out, but the cell already records "FC" — user can mark out via bases panel
+      // Default: advance like a single (conservative)
+      force(2, 3);
+      force(1, 2);
+      nb[1] = batterRunner;
+    } else if (ab.kind === "sac") {
+      outsAdded = 1; // batter is out
+      if (ab.label === "SF") {
+        score(3); // sac fly scores runner from 3rd
+      } else {
+        // Sac bunt: typical 1→2, 2→3
+        if (nb[2] && !nb[3]) { force(2, 3); }
+        if (nb[1] && !nb[2]) { force(1, 2); }
+      }
+    }
+
+    return { newBases: nb, runs, outsAdded };
+  }
+
+  function commitAtBat(batter, ab) {
+    if (!ab || ab.kind === "empty") return; // nothing to apply
+    const adv = computeAdvancement(batter, ab);
+    game.bases = adv.newBases;
+    game.outs += adv.outsAdded;
+    addRuns(adv.runs);
+    if (ab.kind === "hit") game.hits[whoIsBatting()]++;
+    if (ab.kind === "error") game.errors[whoIsBatting() === "away" ? "home" : "away"]++;
+    checkInningFlip();
+  }
+
+  function addRuns(r) {
+    if (!r) return;
+    const team = whoIsBatting();
+    const arr = game.linescore[team];
+    arr[game.inning - 1] = (arr[game.inning - 1] || 0) + r;
+  }
+
+  function checkInningFlip() {
+    if (game.outs < 3) return;
+    // Lock in 0 for any innings that didn't have a recorded run
+    const team = whoIsBatting();
+    if (game.linescore[team][game.inning - 1] === null) {
+      game.linescore[team][game.inning - 1] = 0;
+    }
+    // Flip
+    game.bases = { 1: null, 2: null, 3: null };
+    game.outs = 0;
+    if (game.half === "top") {
+      game.half = "bottom";
+    } else {
+      game.half = "top";
+      game.inning = Math.min(game.inning + 1, TOTAL_INNINGS);
+    }
+    // For the lab: alert the user the half-inning ended
+    flashInningChange();
+  }
+
+  function flashInningChange() {
+    const banner = document.querySelector(".now-batting");
+    if (!banner) return;
+    banner.style.transition = "background 0.4s";
+    const orig = banner.style.background;
+    banner.style.background = "linear-gradient(90deg, rgba(224,74,31,0.5), transparent)";
+    setTimeout(() => { banner.style.background = orig; }, 700);
+  }
+
+  // ============================================================
+  //  EVENT ENGINE — apply WP/PB/SB/CS/BK/PO immediately to bases
+  // ============================================================
+  function applyEventToBases(code) {
+    // Each runner advances 1 base on WP / PB / BK
+    if (code === "WP" || code === "PB" || code === "BK") {
+      let runs = 0;
+      const newBases = { 1: null, 2: null, 3: null };
+      if (game.bases[3]) { runs++; }                    // 3B → home
+      if (game.bases[2]) { newBases[3] = game.bases[2]; } // 2B → 3B
+      if (game.bases[1]) { newBases[2] = game.bases[1]; } // 1B → 2B
+      game.bases = newBases;
+      addRuns(runs);
+    } else if (code.startsWith("SB")) {
+      const target = code.slice(2); // "2", "3", or "H"
+      // Move the runner who would naturally steal that base
+      if (target === "2" && game.bases[1]) {
+        game.bases[2] = game.bases[1]; game.bases[1] = null;
+      } else if (target === "3" && game.bases[2]) {
+        game.bases[3] = game.bases[2]; game.bases[2] = null;
+      } else if (target === "H" && game.bases[3]) {
+        game.bases[3] = null; addRuns(1);
+      }
+    } else if (code.startsWith("CS")) {
+      const target = code.slice(2); // base where caught
+      if (target === "2" && game.bases[1]) game.bases[1] = null;
+      else if (target === "3" && game.bases[2]) game.bases[2] = null;
+      else if (target === "H" && game.bases[3]) game.bases[3] = null;
+      game.outs++;
+      checkInningFlip();
+    } else if (code.startsWith("PO")) {
+      const at = code.slice(2);
+      if (at === "1") game.bases[1] = null;
+      else if (at === "2") game.bases[2] = null;
+      else if (at === "3") game.bases[3] = null;
+      game.outs++;
+      checkInningFlip();
+    }
+  }
+
+  // ============================================================
+  //  LINESCORE + BASES RENDER
+  // ============================================================
+  function totalRuns(team) {
+    return game.linescore[team].reduce((s, v) => s + (v || 0), 0);
+  }
+
+  function renderLinescore() {
+    const tbl = document.getElementById("linescore");
+    let head = `<thead><tr><th class="team-name"></th>`;
+    for (let i = 1; i <= TOTAL_INNINGS; i++) head += `<th>${i}</th>`;
+    head += `<th class="totals">R</th><th class="totals">H</th><th class="totals">E</th></tr></thead>`;
+    function row(team, name) {
+      let r = `<tr><th class="team-name">${escapeHtml(name)}</th>`;
+      for (let i = 0; i < TOTAL_INNINGS; i++) {
+        const v = game.linescore[team][i];
+        const isCurrent = (game.inning - 1 === i) && whoIsBatting() === team;
+        const isFuture  = i + 1 > game.inning || (i + 1 === game.inning && !isCurrent && v === null);
+        let cls = "score-cell" + (isCurrent ? " current" : "") + (isFuture ? " future" : "");
+        const display = v === null ? (isCurrent ? "–" : (isFuture ? "" : "0")) : v;
+        r += `<td class="${cls}">${display}</td>`;
+      }
+      r += `<td class="totals R">${totalRuns(team)}</td>`;
+      r += `<td class="totals H">${game.hits[team]}</td>`;
+      r += `<td class="totals E">${game.errors[team]}</td></tr>`;
+      return r;
+    }
+    tbl.innerHTML = head + `<tbody>${row("away", game.awayName)}${row("home", game.homeName)}</tbody>`;
+  }
+
+  function renderInningState() {
+    const il = document.getElementById("inningLine");
+    const halfClass = game.half === "top" ? "top-half" : "bot-half";
+    il.innerHTML = `Inning ${game.inning} · <span class="${halfClass}">${game.half === "top" ? "Top" : "Bottom"}</span>`;
+    const dots = document.getElementById("outsDots");
+    dots.innerHTML = "";
+    for (let i = 0; i < 3; i++) {
+      const d = document.createElement("span");
+      d.className = "dot" + (i < game.outs ? " on" : "");
+      dots.appendChild(d);
+    }
+  }
+
+  function renderMiniBases() {
+    const svg = document.getElementById("miniBases");
+    // 4 base squares at corners. tap any to override the runner there.
+    const BASE_POS = {
+      1: { x: 90, y: 60, label: "1B" },
+      2: { x: 60, y: 30, label: "2B" },
+      3: { x: 30, y: 60, label: "3B" }
+    };
+    let h = `<polygon points="60,30 90,60 60,90 30,60" fill="none" stroke="#3a3a3a" stroke-width="1" />`;
+    for (const b of [1, 2, 3]) {
+      const p = BASE_POS[b];
+      const occ = !!game.bases[b];
+      h += `<g class="b-tap" data-base="${b}">
+        <rect x="${p.x - 10}" y="${p.y - 10}" width="20" height="20" transform="rotate(45 ${p.x} ${p.y})" class="${occ ? "b-occ" : "b-empty"}" />
+        <text x="${p.x}" y="${p.y + 3}" text-anchor="middle">${occ ? game.bases[b].name.split(" ").slice(-1)[0].slice(0,4) : p.label}</text>
+      </g>`;
+    }
+    // Home plate
+    h += `<polygon points="55,95 65,95 65,100 60,105 55,100" fill="#F5F2EC" stroke="#F5F2EC" />`;
+    svg.innerHTML = h;
+    svg.querySelectorAll("[data-base]").forEach(g => {
+      g.addEventListener("click", () => openBaseOverride(parseInt(g.dataset.base)));
+    });
+  }
+
+  function openBaseOverride(base) {
+    const occupant = game.bases[base];
+    const wrap = document.createElement("div");
+    wrap.className = "modal-bg";
+    wrap.innerHTML = `
+      <div class="modal" style="max-width:420px;">
+        <div class="modal-head">
+          <h3>${["", "1st Base", "2nd Base", "3rd Base"][base]}</h3>
+          <button class="close-x" data-close>&times;</button>
+        </div>
+        <p class="muted" style="font-size:13px; margin-top:10px;">
+          ${occupant
+            ? `<strong style="color:var(--bone);">${escapeHtml(occupant.name)}</strong> is on ${["", "1st", "2nd", "3rd"][base]}. Where do you want them?`
+            : `No one on ${["", "1st", "2nd", "3rd"][base]} right now. Place a runner here?`
+          }
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;" id="moveOpts"></div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    const opts = wrap.querySelector("#moveOpts");
+
+    function btn(label, fn) {
+      const b = document.createElement("button");
+      b.className = "btn";
+      b.textContent = label;
+      b.addEventListener("click", () => { fn(); wrap.remove(); renderAll(); });
+      opts.appendChild(b);
+    }
+
+    if (occupant) {
+      btn("Advance to next base", () => {
+        if (base === 3) { game.bases[3] = null; addRuns(1); }
+        else { game.bases[base + 1] = occupant; game.bases[base] = null; }
+      });
+      btn("Score (cross home)", () => {
+        game.bases[base] = null; addRuns(1);
+      });
+      btn("Out (tagged / forced)", () => {
+        game.bases[base] = null; game.outs++; checkInningFlip();
+      });
+      btn("Move to 1st", () => { game.bases[base] = null; game.bases[1] = occupant; });
+      btn("Move to 2nd", () => { game.bases[base] = null; game.bases[2] = occupant; });
+      btn("Move to 3rd", () => { game.bases[base] = null; game.bases[3] = occupant; });
+      btn("Remove (clear)", () => { game.bases[base] = null; });
+    } else {
+      // Place a runner: pick from active lineup
+      ROSTER.active.forEach(p => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.style.cssText = "text-align:left;";
+        b.innerHTML = `<strong>${escapeHtml(p.name)}</strong> · #${p.num}`;
+        b.addEventListener("click", () => {
+          game.bases[base] = { id: p.id, name: p.name, num: p.num };
+          wrap.remove();
+          renderAll();
+        });
+        opts.appendChild(b);
+      });
+    }
+
+    function close() { wrap.remove(); }
+    wrap.addEventListener("click", e => { if (e.target === wrap) close(); });
+    wrap.querySelector("[data-close]").addEventListener("click", close);
+  }
+
+  function renderAll() {
+    renderLinescore();
+    renderInningState();
+    renderMiniBases();
+    renderRoster();
+  }
+
+  // ---------- Next Batter (now commits to game state) ----------
+  document.getElementById("nextBatterBtn").addEventListener("click", () => {
+    const batter = currentBatter();
+    cellsByPlayer[batter.id] = cell;
+    commitAtBat(batter, cell);
+    currentBatterIdx = (currentBatterIdx + 1) % ROSTER.active.length;
+    loadCellForCurrentBatter();
+    renderCell();
+    renderAll();
+  });
+
+  // ---------- Substitution modal ----------
+  function openSubModal(slotIdx) {
+    const outgoing = ROSTER.active[slotIdx];
+    const wrap = document.createElement("div");
+    wrap.className = "modal-bg";
+    wrap.innerHTML = `
+      <div class="modal">
+        <div class="modal-head">
+          <h3>Substitute</h3>
+          <button class="close-x" data-close>&times;</button>
+        </div>
+        <p class="muted" style="font-size:13px; margin-top:10px;">
+          Bring in a new player for <strong style="color:var(--bone);">${escapeHtml(outgoing.name)} · #${outgoing.num} · ${outgoing.pos}</strong>.
+          The original player moves to <strong>Out of Game</strong> and can&rsquo;t return — that&rsquo;s baseball.
+        </p>
+
+        <p class="section-title">From the bench</p>
+        <div id="benchPick" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+        <p class="section-title">Or add a new player</p>
+        <div style="display:grid; grid-template-columns: 2fr 1fr 0.8fr 0.6fr; gap:6px;">
+          <input id="newName" placeholder="Name" style="padding:8px; background:var(--ink); border:1px solid var(--ink-line); color:var(--bone); font-family:inherit;" />
+          <input id="newPos"  placeholder="Pos"  style="padding:8px; background:var(--ink); border:1px solid var(--ink-line); color:var(--bone); font-family:inherit;" />
+          <input id="newNum"  placeholder="#"    style="padding:8px; background:var(--ink); border:1px solid var(--ink-line); color:var(--bone); font-family:inherit;" />
+          <button class="btn btn-primary" id="addNewBtn">Add</button>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" data-close>Cancel</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    const benchPick = wrap.querySelector("#benchPick");
+    if (ROSTER.bench.length === 0) {
+      benchPick.innerHTML = `<p class="muted" style="font-size:13px;">Bench is empty.</p>`;
+    } else {
+      ROSTER.bench.forEach(p => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.style.cssText = "text-align:left; padding:10px 14px;";
+        b.innerHTML = `<strong>${escapeHtml(p.name)}</strong> · #${p.num} · ${p.pos}`;
+        b.addEventListener("click", () => {
+          performSub(slotIdx, p);
+          wrap.remove();
+        });
+        benchPick.appendChild(b);
+      });
+    }
+
+    wrap.querySelector("#addNewBtn").addEventListener("click", () => {
+      const name = wrap.querySelector("#newName").value.trim();
+      const pos  = wrap.querySelector("#newPos").value.trim() || "—";
+      const num  = wrap.querySelector("#newNum").value.trim() || "—";
+      if (!name) return;
+      const newPlayer = { id: nextPlayerId++, num, name, pos };
+      performSub(slotIdx, newPlayer);
+      wrap.remove();
+    });
+
+    function close() { wrap.remove(); }
+    wrap.addEventListener("click", e => { if (e.target === wrap) close(); });
+    wrap.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", close));
+  }
+
+  function performSub(slotIdx, incoming) {
+    const outgoing = ROSTER.active[slotIdx];
+    // Move outgoing to "out of game"
+    ROSTER.out.push(outgoing);
+    // Remove incoming from bench (if they were there)
+    ROSTER.bench = ROSTER.bench.filter(p => p.id !== incoming.id);
+    // Place incoming in the lineup slot
+    ROSTER.active[slotIdx] = incoming;
+    // If we subbed in for the current batter, refresh the cell
+    if (slotIdx === currentBatterIdx) {
+      loadCellForCurrentBatter();
+    }
+    renderCell();
+  }
+
+  // ============================================================
+  //  SCAN LINEUP CARD — coach photographs the card, OCR extracts roster
+  // ============================================================
+  // In production: file is uploaded to a backend endpoint that calls a vision API
+  // (Claude / OpenAI) to extract names + positions. The lab uses a mock so the
+  // UX flow is testable without infrastructure. Replace MOCK_OCR with a real fetch
+  // when wiring up the API.
+  function openScanModal() {
+    const wrap = document.createElement("div");
+    wrap.className = "modal-bg";
+    wrap.innerHTML = `
+      <div class="modal" style="max-width:560px;">
+        <div class="modal-head">
+          <h3>Scan Lineup Card</h3>
+          <button class="close-x" data-close>&times;</button>
+        </div>
+        <p class="muted" style="font-size:13px; margin-top:10px;">
+          Coach: snap a clear photo of the gameday lineup card. We&rsquo;ll read it and
+          drop the nine batters into the Active Lineup. You can fix names before applying.
+        </p>
+
+        <div id="scanStage"></div>
+
+        <input type="file" id="scanFile" accept="image/*" capture="environment" style="display:none;" />
+
+        <div class="modal-actions" id="scanActions" style="display:none;"></div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    const stage = wrap.querySelector("#scanStage");
+    const fileInput = wrap.querySelector("#scanFile");
+    const actions = wrap.querySelector("#scanActions");
+
+    function setEmpty() {
+      stage.innerHTML = `
+        <div class="scan-empty-state" id="emptyTrigger">
+          <div class="big">📸</div>
+          <strong>Tap to take a photo or pick a file</strong>
+          <span style="font-size:12px;">JPG, PNG &mdash; the card itself, not a shadow of it.</span>
+        </div>
+      `;
+      stage.querySelector("#emptyTrigger").addEventListener("click", () => fileInput.click());
+      actions.style.display = "none";
+    }
+
+    function setProcessing(dataUrl) {
+      stage.innerHTML = `
+        <div class="scan-photo">
+          <img src="${dataUrl}" alt="Lineup card" />
+        </div>
+        <div class="scan-processing">Reading the card</div>
+      `;
+      actions.style.display = "none";
+    }
+
+    function setExtracted(dataUrl, players) {
+      stage.innerHTML = `
+        <div class="scan-photo">
+          <img src="${dataUrl}" alt="Lineup card" />
+          <p class="ember mono" style="font-size:12px; margin:8px 0 0; text-transform:uppercase; letter-spacing:0.08em;">
+            Extracted &mdash; review &amp; fix before applying
+          </p>
+          <div class="extracted-rows" id="extractedRows"></div>
+        </div>
+      `;
+      const rows = stage.querySelector("#extractedRows");
+      players.forEach((p, i) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `
+          <span class="num-order">${i + 1}</span>
+          <input data-field="name" data-idx="${i}" value="${escapeHtml(p.name)}" />
+          <input data-field="pos"  data-idx="${i}" value="${escapeHtml(p.pos)}"  />
+          <input data-field="num"  data-idx="${i}" value="${escapeHtml(p.num)}"  />
+        `;
+        rows.appendChild(row);
+      });
+
+      actions.innerHTML = `
+        <button class="btn" id="rescanBtn">Re-scan</button>
+        <button class="btn btn-primary" id="applyBtn">Replace Active Lineup</button>
+      `;
+      actions.style.display = "flex";
+
+      stage.querySelectorAll("input[data-field]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const idx = parseInt(inp.dataset.idx);
+          players[idx][inp.dataset.field] = inp.value;
+        });
+      });
+
+      actions.querySelector("#rescanBtn").addEventListener("click", () => {
+        fileInput.value = "";
+        setEmpty();
+      });
+      actions.querySelector("#applyBtn").addEventListener("click", () => {
+        applyExtractedLineup(players);
+        wrap.remove();
+      });
+    }
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        setProcessing(ev.target.result);
+        // MOCK_OCR — replace with real API call:
+        //   fetch("/api/ocr-lineup", { method: "POST", body: file })
+        //     .then(r => r.json()).then(j => setExtracted(ev.target.result, j.players));
+        setTimeout(() => {
+          const mock = [
+            { name: "L. Hampton",  pos: "P",  num: "28" },
+            { name: "S. Walker",   pos: "C",  num: "21" },
+            { name: "K. Nguyen",   pos: "1B", num: "17" },
+            { name: "P. Castillo", pos: "2B", num: "33" },
+            { name: "M. Friedman", pos: "SS", num: "12" },
+            { name: "J. Beckett",  pos: "3B", num: "6"  },
+            { name: "T. Yamamoto", pos: "LF", num: "19" },
+            { name: "E. Carrasco", pos: "CF", num: "30" },
+            { name: "A. Donnelly", pos: "RF", num: "44" }
+          ];
+          setExtracted(ev.target.result, mock);
+        }, 1400);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function close() { wrap.remove(); }
+    wrap.addEventListener("click", e => { if (e.target === wrap) close(); });
+    wrap.querySelector("[data-close]").addEventListener("click", close);
+
+    setEmpty();
+  }
+
+  function applyExtractedLineup(players) {
+    // Move existing active players to the bench (preserving them) — coach can swap back if needed
+    ROSTER.bench = ROSTER.bench.concat(ROSTER.active);
+    ROSTER.active = players.map(p => ({
+      id: nextPlayerId++,
+      num: p.num || "—",
+      name: p.name || "Unknown",
+      pos: p.pos || "—"
+    }));
+    // Reset the at-bat state for a fresh game start
+    currentBatterIdx = 0;
+    Object.keys(cellsByPlayer).forEach(k => delete cellsByPlayer[k]);
+    loadCellForCurrentBatter();
+    renderCell();
+    renderAll();
+  }
+
+  document.getElementById("scanCardBtn").addEventListener("click", openScanModal);
+
+  // ============================================================
+  //  INIT
+  // ============================================================
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    cell = { kind: "empty" };
+    renderCell();
+  });
+  document.getElementById("addToLineup").addEventListener("click", () => {
+    const name = prompt("New active player name?");
+    if (!name) return;
+    const pos = prompt("Position?", "—") || "—";
+    const num = prompt("Number?", "—") || "—";
+    ROSTER.active.push({ id: nextPlayerId++, num, name, pos });
+    renderCell();
+  });
+  document.getElementById("addToBench").addEventListener("click", () => {
+    const name = prompt("New bench player name?");
+    if (!name) return;
+    const pos = prompt("Position?", "—") || "—";
+    const num = prompt("Number?", "—") || "—";
+    ROSTER.bench.push({ id: nextPlayerId++, num, name, pos });
+    renderCell();
+  });
+  renderVocab();
+  loadCellForCurrentBatter();
+  renderCell();
+  renderEvents();
+  renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dragons — Sponsor Layouts v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --ink: #141414;
+    --card: #1a1a1a;
+    --card-2: #232323;
+    --border: rgba(255,255,255,0.08);
+    --line: rgba(255,255,255,0.12);
+    --bone: #f5f1ea;
+    --muted: #a8a39c;
+    --ember: #e84a1f;
+    --ember-deep: #b8351a;
+    --dragon: #1f9a4a;
+    --dragon-deep: #0e6a32;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--black);
+    color: var(--bone);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 120px;
+  }
+  .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+  .mono { font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .section-label {
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 60px 32px 12px;
+    max-width: 1280px;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+    margin-top: 80px;
+  }
+  .section-label:first-of-type { border-top: none; margin-top: 0; padding-top: 32px; }
+
+  /* ============ WEBSITE SPONSOR WALL ============ */
+  .wall-header {
+    padding: 60px 0 40px;
+    text-align: left;
+  }
+  .wall-eyebrow {
+    color: var(--ember);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    margin-bottom: 12px;
+  }
+  .wall-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--bone);
+  }
+  .wall-title em {
+    font-style: normal;
+    color: var(--dragon);
+  }
+  .wall-sub {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 540px;
+    margin-top: 18px;
+  }
+
+  /* TIER labels */
+  .tier-row {
+    margin-top: 56px;
+  }
+  .tier-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .tier-bar .name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--bone);
+    letter-spacing: 0.08em;
+  }
+  .tier-bar .price {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+  .tier-bar .line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .grid-grand { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-diamond { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-supporter { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+
+  .sponsor-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .sponsor-tile.tall { aspect-ratio: 4/3; }
+  .sponsor-tile.small { aspect-ratio: 1/1; padding: 16px; }
+  .sponsor-tile:hover {
+    background: var(--card-2);
+    border-color: var(--ember);
+    transform: translateY(-2px);
+  }
+  .sponsor-tile img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: brightness(1.05);
+  }
+  /* Tile that needs a white interior because the logo is dark/dense */
+  .sponsor-tile.lightbg {
+    background: var(--bone);
+  }
+  .sponsor-tile.lightbg:hover {
+    background: #fff;
+  }
+
+  /* CTA at bottom of sponsor section */
+  .sponsor-cta {
+    margin-top: 48px;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--ember);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .sponsor-cta h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .sponsor-cta p { color: var(--muted); max-width: 460px; }
+  .btn-ember {
+    background: var(--ember);
+    color: var(--bone);
+    border: none;
+    padding: 16px 28px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.15s;
+  }
+  .btn-ember:hover { background: var(--ember-deep); }
+
+  /* ============ SOCIAL POST MOCKUPS ============ */
+  .social-row {
+    display: grid;
+    grid-template-columns: 540px 1fr;
+    gap: 32px;
+    align-items: start;
+    padding-top: 24px;
+  }
+  .social-card {
+    width: 540px;
+    height: 540px;
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+    color: var(--bone);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .social-card .corner-mark {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .social-card .corner-mark img {
+    height: 36px;
+    width: auto;
+  }
+  .social-card .corner-mark .txt {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    line-height: 1.2;
+  }
+  .social-card .corner-mark .txt strong {
+    color: var(--bone);
+    font-weight: 500;
+  }
+  .social-card .eyebrow {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ember);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+  }
+  .social-card .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--ember);
+    margin-right: 8px;
+    vertical-align: 1px;
+  }
+  .social-card .stage {
+    position: absolute;
+    inset: 100px 56px 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bone);
+    border-radius: 2px;
+  }
+  .social-card .stage img {
+    max-width: 78%;
+    max-height: 78%;
+    object-fit: contain;
+  }
+  .social-card .footer {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 28px;
+  }
+  .social-card .footer .welcome {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .social-card .footer .welcome em {
+    font-style: normal;
+    color: var(--ember);
+  }
+  .social-card .footer .meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .social-card .accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ember) 0%, var(--ember-deep) 60%, transparent 60%, transparent 100%);
+  }
+
+  /* Story format (9:16) */
+  .story-card {
+    width: 270px;
+    height: 480px;
+    background: linear-gradient(180deg, #0a0a0a 0%, #1c1c1c 100%);
+    color: var(--bone);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .story-card .top {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .story-card .top img.logo { height: 28px; }
+  .story-card .top .ribbon {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    color: var(--ember);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    text-align: right;
+  }
+  .story-card .stage {
+    position: absolute;
+    top: 100px;
+    left: 32px;
+    right: 32px;
+    height: 200px;
+    background: var(--bone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .story-card .stage img { max-width: 90%; max-height: 90%; object-fit: contain; }
+  .story-card .text {
+    position: absolute;
+    bottom: 60px;
+    left: 24px;
+    right: 24px;
+  }
+  .story-card .text .welcome {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    line-height: 0.95;
+    margin-bottom: 8px;
+  }
+  .story-card .text .welcome em { font-style: normal; color: var(--ember); }
+  .story-card .text .tier {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .story-card .accent {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 3px;
+    background: var(--ember);
+  }
+
+  .legend {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 420px;
+  }
+  .legend strong { color: var(--bone); display: block; margin-bottom: 8px; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.05em; }
+  .legend ul { list-style: none; padding: 0; }
+  .legend li { padding-left: 20px; position: relative; margin-bottom: 6px; }
+  .legend li::before { content: "▸"; position: absolute; left: 0; color: var(--ember); }
+
+  .header {
+    padding: 32px;
+    border-bottom: 1px solid var(--line);
+    background: #050505;
+  }
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+  }
+  .header p { color: var(--muted); font-size: 13px; margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+  .stories-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="container">
+    <h1>Sponsor Layouts — v1</h1>
+    <p>WEBSITE SPONSOR WALL · SOCIAL POST · STORY · REPLACES THE BASEBALL-WITH-LOGO TEMPLATE</p>
+  </div>
+</div>
+
+<!-- ============ SECTION 1: WEBSITE SPONSOR WALL ============ -->
+<div class="section-label">01 / WEBSITE — HOMEPAGE & SPONSORS PAGE</div>
+
+<div class="container">
+  <div class="wall-header">
+    <div class="wall-eyebrow">2026 SEASON · POWERED BY</div>
+    <div class="wall-title">OUR <em>HOME-TOWN</em><br>SPONSORS</div>
+    <div class="wall-sub">The businesses that make Dragons baseball happen at East Field. Every game, every fireworks night, every kid who catches a foul ball — these names are why.</div>
+  </div>
+
+  <!-- GRAND SLAM TIER -->
+  <div class="tier-row">
+    <div class="tier-bar">
+      <div class="name">GRAND SLAM</div>
+      <div class="line"></div>
+      <div class="price">$3,000+ / SEASON</div>
+    </div>
+    <div class="grid-grand">
+      <div class="sponsor-tile"><img src="public/sponsors/hannaford-stores.png" alt="Hannaford" /></div>
+      <div class="sponsor-tile"><img src="public/sponsors/hudson-headwaters.png" alt="Hudson Headwaters" /></div>
+      <div class="sponsor-tile"><img src="public/sponsors/lia-nissan-glens-falls.png" alt="Lia Nissan" /></div>
+    </div>
+  </div>
+
+  <!-- DIAMOND TIER -->
+  <div class="tier-row">
+    <div class="tier-bar">
+      <div class="name">DIAMOND</div>
+      <div class="line"></div>
+      <div class="price">$1,500+ / SEASON</div>
+    </div>
+    <div class="grid-diamond">
+      <div class="sponsor-tile lightbg"><img src="public/sponsors/ccfcu.png" alt="CCFCU" /></div>
+      <div class="sponsor-tile"><img src="public/sponsors/cwi.png" alt="CWI" /></div>
+      <div class="sponsor-tile"><img src="public/sponsors/crisafulli-bros.png" alt="Crisafulli Bros" /></div>
+      <div class="sponsor-tile"><img src="public/sponsors/miller-mechanical.png" alt="Miller Mechanical" /></div>
+    </div>
+  </div>
+
+  <!-- SUPPORTER TIER -->
+  <div class="tier-row">
+    <div class="tier-bar">
+      <div class="name">SUPPORTER</div>
+      <div class="line"></div>
+      <div class="price">UNDER $1,500</div>
+    </div>
+    <div class="grid-supporter">
+      <div class="sponsor-tile small"><img src="public/sponsors/black-velvet-paving.png" alt="Black Velvet Paving" /></div>
+      <div class="sponsor-tile small"><img src="public/sponsors/groundhogs-lawn-care.png" alt="Groundhogs Lawn Care" /></div>
+      <div class="sponsor-tile small"><img src="public/sponsors/obrien-insurance.png" alt="O'Brien Insurance" /></div>
+      <!-- placeholder tiles -->
+      <div class="sponsor-tile small" style="opacity:0.3"><span class="mono" style="font-size:10px;color:var(--muted)">+ YOUR LOGO</span></div>
+      <div class="sponsor-tile small" style="opacity:0.3"><span class="mono" style="font-size:10px;color:var(--muted)">+ YOUR LOGO</span></div>
+      <div class="sponsor-tile small" style="opacity:0.3"><span class="mono" style="font-size:10px;color:var(--muted)">+ YOUR LOGO</span></div>
+    </div>
+  </div>
+
+  <!-- CTA BLOCK -->
+  <div class="sponsor-cta">
+    <div>
+      <h3>BECOME A 2026 SPONSOR</h3>
+      <p>Your business in front of 30,000+ fans across 24 home games. Every level from $100 event tables to title sponsorships.</p>
+    </div>
+    <a href="#" class="btn-ember">VIEW SPONSORSHIP TIERS →</a>
+  </div>
+</div>
+
+<!-- ============ SECTION 2: SOCIAL ANNOUNCEMENT POST ============ -->
+<div class="section-label">02 / SOCIAL — SPONSOR ANNOUNCEMENT POST (1080×1080 · IG/FB FEED)</div>
+
+<div class="container">
+  <div class="social-row">
+    <div class="social-card">
+      <div class="corner-mark">
+        <img src="public/dragons-logo.svg" alt="Dragons" />
+        <div class="txt">GLENS FALLS<br><strong>DRAGONS</strong></div>
+      </div>
+      <div class="eyebrow">NEW SPONSOR</div>
+      <div class="stage">
+        <img src="public/sponsors/hannaford-stores.png" alt="Hannaford Stores" />
+      </div>
+      <div class="footer">
+        <div class="welcome">WELCOME <em>HANNAFORD</em><br>TO THE 2026 SEASON</div>
+        <div class="meta">GRAND SLAM SPONSOR · #GODRAGONS</div>
+      </div>
+      <div class="accent"></div>
+    </div>
+
+    <div class="legend">
+      <strong>WHY THIS WORKS</strong>
+      <ul>
+        <li>Sponsor logo gets the centerpiece — clean light card on dark, readable on every feed</li>
+        <li>Dragons brand stays in the corner mark — present but not competing</li>
+        <li>"NEW SPONSOR" eyebrow + ember dot = repeatable visual signal across the season</li>
+        <li>Tier badge in the footer doubles as social proof for future prospects</li>
+        <li>Same template renders any sponsor — swap two images, change two text lines, post</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 3: SOCIAL STORY ============ -->
+<div class="section-label">03 / SOCIAL — STORY FORMAT (1080×1920 · IG/FB STORIES)</div>
+
+<div class="container">
+  <div class="stories-row">
+    <div class="story-card">
+      <div class="top">
+        <img class="logo" src="public/dragons-logo.svg" alt="Dragons" />
+        <div class="ribbon">● NEW<br>SPONSOR</div>
+      </div>
+      <div class="stage"><img src="public/sponsors/hannaford-stores.png" alt="Hannaford" /></div>
+      <div class="text">
+        <div class="welcome">WELCOME <em>HANNAFORD</em><br>TO THE DRAGONS</div>
+        <div class="tier">GRAND SLAM SPONSOR · 2026</div>
+      </div>
+      <div class="accent"></div>
+    </div>
+
+    <div class="story-card">
+      <div class="top">
+        <img class="logo" src="public/dragons-logo.svg" alt="Dragons" />
+        <div class="ribbon">● NEW<br>SPONSOR</div>
+      </div>
+      <div class="stage"><img src="public/sponsors/hudson-headwaters.png" alt="Hudson Headwaters" /></div>
+      <div class="text">
+        <div class="welcome">WELCOME <em>HUDSON HEADWATERS</em><br>TO THE DRAGONS</div>
+        <div class="tier">GRAND SLAM SPONSOR · 2026</div>
+      </div>
+      <div class="accent"></div>
+    </div>
+
+    <div class="story-card">
+      <div class="top">
+        <img class="logo" src="public/dragons-logo.svg" alt="Dragons" />
+        <div class="ribbon">● NEW<br>SPONSOR</div>
+      </div>
+      <div class="stage"><img src="public/sponsors/crisafulli-bros.png" alt="Crisafulli Bros" /></div>
+      <div class="text">
+        <div class="welcome">WELCOME <em>CRISAFULLI BROS</em><br>TO THE DRAGONS</div>
+        <div class="tier">DIAMOND SPONSOR · 2026</div>
+      </div>
+      <div class="accent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMPARE: OLD vs NEW ============ -->
+<div class="section-label">04 / COMPARED TO THE EXISTING TEMPLATE</div>
+
+<div class="container">
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 24px;">
+    <div>
+      <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.2em; margin-bottom:12px;">OLD — 2026 .PPTX TEMPLATE</div>
+      <div style="background:white; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;">
+        <img src="assets-inbox/sample-existing-sponsor-slide.png" alt="Old template" style="max-width:100%; max-height:100%;" />
+      </div>
+      <div style="color:var(--muted); font-size:13px; margin-top:12px;">Clip-art baseball + sponsor logo pasted on. No team identity. No tier signal. Doesn't look like a professional baseball org.</div>
+    </div>
+    <div>
+      <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--ember); text-transform:uppercase; letter-spacing:0.2em; margin-bottom:12px;">NEW — DRAGONS SPONSOR CARD</div>
+      <div class="social-card" style="width:100%; height:auto; aspect-ratio:1/1;">
+        <div class="corner-mark">
+          <img src="public/dragons-logo.svg" alt="Dragons" />
+          <div class="txt">GLENS FALLS<br><strong>DRAGONS</strong></div>
+        </div>
+        <div class="eyebrow">NEW SPONSOR</div>
+        <div class="stage" style="inset: 90px 56px 120px;">
+          <img src="public/sponsors/hannaford-stores.png" alt="Hannaford" />
+        </div>
+        <div class="footer">
+          <div class="welcome">WELCOME <em>HANNAFORD</em><br>TO THE 2026 SEASON</div>
+          <div class="meta">GRAND SLAM SPONSOR · #GODRAGONS</div>
+        </div>
+        <div class="accent"></div>
+      </div>
+      <div style="color:var(--muted); font-size:13px; margin-top:12px;">Dragons brand in corner. Sponsor logo gets the spotlight. Tier badge = social proof. Same template scales to every sponsor.</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

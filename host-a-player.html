@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Host a Player — Glens Falls Dragons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0A0A0A; --ink-soft: #141414; --ink-line: #1F1F1F;
+    --ember: #E04A1F; --ember-deep: #B33310; --ember-warm: #F17A2A;
+    --bone: #F5F2EC; --bone-muted: #B8B3A9; --scale: #2F7D3A;
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+  html, body { background: var(--ink); color: var(--bone); font-family: var(--font-body); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  a { color: var(--ember); }
+  a:hover { color: var(--ember-warm); }
+
+  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  @media (min-width: 768px) { .container { padding: 0 2rem; } }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--ink-line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+  .nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; color: var(--bone); text-decoration: none; }
+  .nav-logo span { color: var(--ember); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bone-muted); text-decoration: none; }
+  .nav-links a:hover, .nav-links a.active { color: var(--bone); }
+  .nav-cta { font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ember); color: var(--bone); padding: 0 20px; height: 38px; display: inline-flex; align-items: center; border-radius: 2px; text-decoration: none; }
+  .nav-cta:hover { background: var(--ember-deep); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  /* SUB-NAV (Dragons Info dropdown emulation) */
+  .subnav { background: #0d0d0d; border-bottom: 1px solid var(--ink-line); }
+  .subnav-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; display: flex; gap: 1.5rem; overflow-x: auto; }
+  .subnav a { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em; color: var(--bone-muted); text-decoration: none; padding: 14px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .subnav a:hover { color: var(--bone); }
+  .subnav a.active { color: var(--bone); border-bottom-color: var(--ember); }
+
+  /* HERO */
+  .page-hero { position: relative; padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--ink-line); overflow: hidden; }
+  .page-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 70% 60% at 30% 60%, rgba(224,74,31,0.18) 0%, rgba(10,10,10,0) 68%); pointer-events: none; }
+  .page-hero .container { position: relative; z-index: 1; }
+  .crumbs { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ember); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--bone-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--bone); }
+  .crumbs .sep { color: var(--ink-line); margin: 0 0.5rem; }
+  .page-title { font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 0.95; letter-spacing: 0.01em; color: var(--bone); margin-bottom: 1rem; }
+  .page-title span { color: var(--ember); }
+  .page-lede { font-size: 1.1rem; line-height: 1.55; color: var(--bone-muted); max-width: 720px; }
+
+  /* CONTENT */
+  .content { padding: 3.5rem 0 5rem; }
+  .content h2 { font-family: var(--font-display); font-size: 1.85rem; letter-spacing: 0.02em; color: var(--bone); margin: 2.5rem 0 1rem; }
+  .content h2:first-child { margin-top: 0; }
+  .content p { margin-bottom: 1.1rem; color: var(--bone); }
+  .content ul { margin: 0.5rem 0 1.5rem 1.25rem; }
+  .content li { margin-bottom: 0.5rem; }
+
+  /* CALLOUT */
+  .callout { background: var(--ink-soft); border-left: 3px solid var(--ember); padding: 1.5rem 1.75rem; margin: 2rem 0; border-radius: 0 4px 4px 0; }
+  .callout .label { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.16em; color: var(--ember); margin-bottom: 0.6rem; }
+  .callout .big { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 0.02em; color: var(--bone); line-height: 1.1; }
+
+  /* CONTACT BOX */
+  .contact-box { background: var(--ink-soft); border: 1px solid var(--ink-line); padding: 2rem 1.75rem; margin: 3rem 0 0; border-radius: 4px; }
+  .contact-box h3 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; margin-bottom: 1.25rem; color: var(--bone); }
+  .contact-row { display: flex; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--ink-line); font-size: 0.95rem; }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row .k { width: 110px; flex-shrink: 0; font-family: var(--font-display); letter-spacing: 0.14em; font-size: 0.78rem; color: var(--bone-muted); padding-top: 2px; text-transform: uppercase; }
+  .contact-row .v { color: var(--bone); }
+  .contact-row .v a { color: var(--ember); text-decoration: none; }
+
+  /* CTA STRIP */
+  .cta-strip { background: linear-gradient(135deg, var(--ember-deep), var(--ember)); padding: 3rem 0; margin-top: 3rem; }
+  .cta-strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .cta-strip h3 { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.02em; color: var(--bone); }
+  .cta-strip a { background: var(--ink); color: var(--bone); text-decoration: none; font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.14em; padding: 14px 28px; border-radius: 2px; display: inline-flex; align-items: center; gap: 10px; }
+  .cta-strip a:hover { background: #000; color: var(--ember-warm); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--ink-line); padding: 2.5rem 0; background: #080808; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bone-muted); }
+  .footer-inner a { color: var(--bone-muted); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="dragons-homepage-preview.html" class="nav-logo">GLENS FALLS <span>DRAGONS</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Roster</a></li>
+      <li><a href="#">Tickets</a></li>
+      <li><a href="dragons-info.html" class="active">Dragons Info</a></li>
+      <li><a href="#">Shop</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Tickets</a>
+  </div>
+</nav>
+
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="host-a-player.html" class="active">Host a Player</a>
+    <a href="internship-opportunities.html">Internship Opportunities</a>
+    <a href="coopers-corner.html">Cooper's Corner</a>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="dragons-homepage-preview.html">Home</a><span class="sep">/</span><a href="dragons-info.html">Dragons Info</a><span class="sep">/</span>Host a Player</div>
+    <h1 class="page-title">HOST A <span>PLAYER</span></h1>
+    <p class="page-lede">A Dragons summer doesn't happen without the families who open their homes to our players. If you've got a spare bedroom and a love for the game, we want to hear from you.</p>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container">
+
+    <h2>What it means to host</h2>
+    <p>Our players are college athletes traveling to Glens Falls from across the country to play summer wood-bat baseball in the Perfect Game Collegiate Baseball League. They need a safe, welcoming place to call home from late May through early August.</p>
+    <p>Host families provide a bedroom, access to basic amenities, and the kind of small-town hospitality that turns a summer roster into a Dragons family. Many of our hosts stay in touch with their players for years after the season ends.</p>
+
+    <div class="callout">
+      <div class="label">Thank you gift</div>
+      <div class="big">Host families receive season tickets to every Dragons home game.</div>
+    </div>
+
+    <h2>What we ask of host families</h2>
+    <ul>
+      <li>A private bedroom for the player (shared bathroom is fine).</li>
+      <li>Access to laundry, kitchen, and Wi-Fi.</li>
+      <li>Willingness to provide some meals — though players are responsible for most of their own food.</li>
+      <li>A welcoming, family-friendly home environment.</li>
+      <li>Availability for the full season — roughly late May through the first week of August.</li>
+    </ul>
+
+    <h2>What you get</h2>
+    <ul>
+      <li>Season tickets to every home game at East Field.</li>
+      <li>A front-row seat to a player's summer — including the calls home after the wins and losses.</li>
+      <li>An extended Dragons family that often lasts long past the final out of the season.</li>
+    </ul>
+
+    <h2>Ready to host?</h2>
+    <p>Reach out to our Host Family Housing Coordinator. We'll walk you through the details, answer your questions, and match you with a player who fits your household.</p>
+
+    <div class="contact-box">
+      <h3>HOST FAMILY COORDINATOR</h3>
+      <div class="contact-row"><div class="k">Contact</div><div class="v">Victoria Ferguson</div></div>
+      <div class="contact-row"><div class="k">Email</div><div class="v"><a href="mailto:missf123@gmail.com">missf123@gmail.com</a></div></div>
+      <div class="contact-row"><div class="k">Front Office</div><div class="v"><a href="tel:5187464121">(518) 746-4121</a></div></div>
+      <div class="contact-row"><div class="k">Address</div><div class="v">175 Dix Avenue, Glens Falls NY 12801</div></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="container cta-strip-inner">
+    <h3>OPEN YOUR DOOR. EARN A SEASON.</h3>
+    <a href="mailto:missf123@gmail.com">Email Victoria →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Glens Falls Baseball Club</div>
+    <div>175 Dix Ave · Glens Falls NY 12801 · (518) 746-4121</div>
+    <div><a href="mailto:gfdragonsbaseballteam@gmail.com">gfdragonsbaseballteam@gmail.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dragons — Live Site Preview (Homepage · Sponsors · League)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:         #0A0A0A;
+    --ink-soft:    #141414;
+    --ink-line:    #1F1F1F;
+    --ember:       #E04A1F;
+    --ember-deep:  #B33310;
+    --ember-warm:  #F17A2A;
+    --bone:        #F5F2EC;
+    --bone-muted:  #B8B3A9;
+    --scale:       #2F7D3A;
+  }
+
+  html, body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 768px) { .container { padding: 0 2rem; } }
+  @media (min-width: 1280px) { .container { padding: 0 3rem; } }
+
+  .display { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; }
+  .mono { font-family: 'DM Mono', monospace; letter-spacing: 0.08em; }
+  .tracking-huge { letter-spacing: 0.08em; }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ─── PREVIEW HARNESS BANNER ─── */
+  .preview-banner {
+    background: var(--ember);
+    color: var(--bone);
+    padding: 10px 24px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  /* ─── SECTION DIVIDER LABEL (between pages) ─── */
+  .preview-divider {
+    background: #050505;
+    border-top: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+    padding: 40px 0;
+    margin-top: 80px;
+  }
+  .preview-divider .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--ember);
+    margin-bottom: 8px;
+  }
+  .preview-divider h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.04em;
+    color: var(--bone);
+  }
+  .preview-divider p {
+    color: var(--bone-muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* ─── SITE NAV ─── */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .site-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .site-nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--bone);
+  }
+  .site-nav-logo img { height: 36px; width: auto; }
+  .site-nav-logo .word { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.04em; }
+  .site-nav-links {
+    display: none;
+    gap: 24px;
+    list-style: none;
+  }
+  @media (min-width: 1024px) { .site-nav-links { display: flex; } }
+  .site-nav-links a {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--bone-muted);
+    transition: color .15s;
+  }
+  .site-nav-links a:hover { color: var(--bone); }
+  .site-nav-cta {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--ember);
+    color: var(--bone);
+    padding: 0 18px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+  }
+  .site-nav-cta:hover { background: var(--ember-deep); }
+
+  /* ─── SPONSOR MARQUEE ─── */
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--ink-line);
+    background: var(--ink);
+  }
+  .marquee-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0 4px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .marquee-meta .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ember);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+  .marquee-meta .line { flex: 1; height: 1px; background: var(--ink-line); }
+  .marquee-meta a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--bone-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+  .marquee-meta a:hover { color: var(--ember); }
+
+  .marquee-track-wrap { position: relative; }
+  .marquee-fade-l, .marquee-fade-r {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 96px;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .marquee-fade-l { left: 0; background: linear-gradient(to right, var(--ink), transparent); }
+  .marquee-fade-r { right: 0; background: linear-gradient(to left, var(--ink), transparent); }
+
+  .marquee-track {
+    display: flex;
+    gap: 12px;
+    padding: 16px 0;
+    width: max-content;
+    align-items: center;
+    animation: marquee-scroll 70s linear infinite;
+    will-change: transform;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  .marquee-tile {
+    flex: 0 0 auto;
+    height: 64px;
+    width: 176px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 2px;
+    padding: 8px 16px;
+    transition: transform .15s;
+  }
+  .marquee-tile:hover { transform: translateY(-2px); }
+  .marquee-tile img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    isolation: isolate;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    z-index: -2;
+    background: radial-gradient(ellipse 80% 70% at 30% 55%, rgba(224,74,31,0.18) 0%, rgba(10,10,10,0) 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 22%; top: 50%;
+    width: 288px; height: 288px;
+    transform: translateY(-50%);
+    background: rgba(179,51,16,0.20);
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 96px 0 80px;
+  }
+  @media (min-width: 768px) { .hero-inner { min-height: 88vh; padding: 112px 0 112px; } }
+  .hero-eyebrow {
+    font-size: 12px;
+    color: var(--ember);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+  .hero-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    margin-top: 32px;
+  }
+  @media (min-width: 768px) { .hero-row { flex-direction: row; align-items: center; gap: 48px; } }
+  @media (min-width: 1024px) { .hero-row { gap: 64px; } }
+  .hero-logo {
+    filter: drop-shadow(0 0 56px rgba(224,74,31,0.40));
+    flex-shrink: 0;
+  }
+  .hero-logo img { height: 192px; width: auto; object-fit: contain; }
+  @media (min-width: 768px) { .hero-logo img { height: 256px; } }
+  @media (min-width: 1024px) { .hero-logo img { height: 320px; } }
+  .hero-word {
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .hero-word .small { display: block; font-size: 30px; }
+  .hero-word .big   { display: block; font-size: 72px; }
+  @media (min-width: 768px) {
+    .hero-word .small { font-size: 36px; }
+    .hero-word .big   { font-size: 96px; }
+  }
+  @media (min-width: 1024px) {
+    .hero-word .small { font-size: 48px; }
+    .hero-word .big   { font-size: 108px; }
+  }
+  .hero-sub {
+    margin-top: 32px;
+    max-width: 32rem;
+    font-size: 18px;
+    color: var(--bone-muted);
+  }
+  @media (min-width: 768px) { .hero-sub { font-size: 20px; } }
+  .hero-ctas { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .btn-primary {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    height: 48px;
+    padding: 0 32px;
+    background: var(--ember);
+    color: var(--bone);
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .btn-primary:hover { background: var(--ember-deep); }
+  .btn-secondary {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    height: 48px;
+    padding: 0 32px;
+    border: 1px solid rgba(245,242,236,0.25);
+    color: var(--bone);
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .btn-secondary:hover { border-color: rgba(245,242,236,0.5); background: rgba(245,242,236,0.05); }
+
+  /* ─── NEXT GAME CARD ─── */
+  .next-game {
+    background: var(--ink-soft);
+    border-top: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .next-game-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 0;
+    align-items: flex-start;
+  }
+  @media (min-width: 768px) {
+    .next-game-inner {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 56px 0;
+    }
+  }
+  .next-game .meta { font-size: 12px; color: var(--ember); text-transform: uppercase; letter-spacing: 0.18em; }
+  .next-game h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+  }
+  @media (min-width: 768px) { .next-game h2 { font-size: 48px; } }
+  .next-game .opp { color: var(--bone-muted); margin-top: 8px; }
+  .next-game .opp em { color: var(--ember); font-style: normal; }
+  .countdown { display: grid; grid-auto-flow: column; gap: 24px; text-align: center; }
+  .countdown .num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; color: var(--bone); }
+  .countdown .lbl { font-size: 10px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; margin-top: 4px; }
+
+  /* ─── 4-TILE GRID ─── */
+  .tiles { padding: 80px 0; }
+  @media (min-width: 768px) { .tiles { padding: 112px 0; } }
+  .tiles .eyebrow { font-size: 12px; color: var(--ember); text-transform: uppercase; letter-spacing: 0.18em; }
+  .tiles h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    margin-top: 12px;
+    max-width: 720px;
+  }
+  @media (min-width: 768px) { .tiles h2 { font-size: 56px; } }
+  .tiles h2 span { color: var(--bone-muted); }
+  .tile-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+  @media (min-width: 640px) { .tile-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .tile-grid { grid-template-columns: repeat(4, 1fr); } }
+  .tile {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .tile::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(179,51,16,0.4), var(--ink), var(--ink));
+    transition: transform .5s;
+  }
+  .tile:hover::before { transform: scale(1.05); }
+  .tile::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--ink) 0%, rgba(10,10,10,0.4) 50%, transparent 100%);
+  }
+  .tile-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 24px;
+    z-index: 2;
+  }
+  .tile-content .label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--bone);
+    letter-spacing: 0.02em;
+  }
+  @media (min-width: 768px) { .tile-content .label { font-size: 36px; } }
+  .tile-content .sub { font-size: 14px; color: var(--bone-muted); margin-top: 8px; }
+
+  /* ─── UPCOMING GAMES STRIP ─── */
+  .upcoming {
+    background: var(--ink-soft);
+    border-top: 1px solid var(--ink-line);
+  }
+  .upcoming-inner { padding: 64px 0; }
+  @media (min-width: 768px) { .upcoming-inner { padding: 80px 0; } }
+  .upcoming-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .upcoming-head .eyebrow { font-size: 12px; color: var(--ember); text-transform: uppercase; letter-spacing: 0.18em; }
+  .upcoming-head h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+  }
+  @media (min-width: 768px) { .upcoming-head h2 { font-size: 48px; } }
+  .upcoming-head a { font-size: 12px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; }
+  .upcoming-head a:hover { color: var(--bone); }
+  .upcoming-list {
+    margin-top: 40px;
+    border-top: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+    list-style: none;
+  }
+  .upcoming-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--ink-line);
+    align-items: center;
+  }
+  .upcoming-row:last-child { border-bottom: none; }
+  @media (min-width: 768px) {
+    .upcoming-row { grid-template-columns: 180px 1fr 220px 140px; }
+  }
+  .upcoming-row .date { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.02em; }
+  .upcoming-row .opp-name { font-size: 16px; color: var(--bone); }
+  .upcoming-row .venue { font-size: 11px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; margin-top: 2px; }
+  .upcoming-row .promo { font-size: 14px; color: var(--ember); }
+  .upcoming-row .ticket-cell { text-align: left; }
+  @media (min-width: 768px) { .upcoming-row .ticket-cell { text-align: right; } }
+  .ticket-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    height: 40px;
+    padding: 0 20px;
+    background: var(--ember);
+    color: var(--bone);
+    display: inline-flex; align-items: center;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ticket-btn:hover { background: var(--ember-deep); }
+  .away-tag { font-size: 11px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; }
+
+  /* ─── FEATURED PLAYER ─── */
+  .featured { padding: 80px 0; }
+  @media (min-width: 768px) { .featured { padding: 112px 0; } }
+  .featured-inner {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+  @media (min-width: 768px) { .featured-inner { grid-template-columns: 1fr 1fr; } }
+  .featured-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .featured-photo::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(179,51,16,0.3), var(--ink), var(--ink));
+  }
+  .featured-photo .num {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    line-height: 1;
+    color: rgba(245,242,236,0.8);
+    letter-spacing: 0.02em;
+  }
+  .featured-meta .eyebrow { font-size: 12px; color: var(--ember); text-transform: uppercase; letter-spacing: 0.18em; }
+  .featured-meta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-top: 12px;
+  }
+  @media (min-width: 768px) { .featured-meta h2 { font-size: 72px; } }
+  .featured-meta .who { color: var(--bone-muted); margin-top: 8px; }
+  .featured-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+    padding: 24px 0;
+    border-top: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .featured-stats .val { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--bone); }
+  .featured-stats .key { font-size: 10px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; margin-top: 4px; }
+  .featured-meta .more { display: inline-block; margin-top: 32px; font-size: 13px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; }
+  .featured-meta .more:hover { color: var(--bone); }
+
+  /* ─── EMAIL SIGNUP ─── */
+  .signup {
+    background: var(--ink-soft);
+    border-top: 1px solid var(--ink-line);
+  }
+  .signup-inner {
+    padding: 64px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  @media (min-width: 768px) {
+    .signup-inner { padding: 80px 0; flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+  .signup .eyebrow { font-size: 12px; color: var(--ember); text-transform: uppercase; letter-spacing: 0.18em; }
+  .signup h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+  }
+  @media (min-width: 768px) { .signup h2 { font-size: 48px; } }
+  .signup p { color: var(--bone-muted); margin-top: 8px; max-width: 480px; }
+  .signup-form { display: flex; gap: 8px; width: 100%; max-width: 480px; }
+  .signup-form input {
+    flex: 1;
+    height: 48px;
+    background: var(--ink);
+    border: 1px solid var(--ink-line);
+    color: var(--bone);
+    padding: 0 16px;
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .signup-form input:focus { outline: 2px solid var(--ember); outline-offset: 2px; }
+  .signup-form button {
+    font-family: 'Bebas Neue', sans-serif;
+    height: 48px;
+    padding: 0 24px;
+    background: var(--ember);
+    color: var(--bone);
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+  }
+  .signup-form button:hover { background: var(--ember-deep); }
+
+  /* ─── SPONSOR PAGE ─── */
+  .page-header { padding: 64px 0 24px; }
+  @media (min-width: 768px) { .page-header { padding: 96px 0 24px; } }
+  .page-eyebrow { font-size: 12px; color: var(--ember); text-transform: uppercase; letter-spacing: 0.18em; }
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-top: 12px;
+    color: var(--bone);
+  }
+  @media (min-width: 768px) { .page-title { font-size: 96px; } }
+  .page-title em { font-style: normal; color: var(--scale); }
+  .page-sub { font-size: 18px; color: var(--bone-muted); margin-top: 16px; max-width: 32rem; }
+
+  .category-bar {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 64px;
+  }
+  .category-bar .name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.08em; color: var(--bone); }
+  .category-bar .line { flex: 1; height: 1px; background: var(--ink-line); }
+  .category-bar .count { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; }
+
+  .sponsor-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  @media (min-width: 640px) { .sponsor-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .sponsor-grid { grid-template-columns: repeat(3, 1fr); } }
+  .sponsor-tile {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: white;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .sponsor-tile:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -16px rgba(224,74,31,0.45); }
+  .sponsor-tile img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .sponsor-tile .arrow {
+    position: absolute; top: 4px; right: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--ember);
+    opacity: 0;
+    transition: opacity .15s;
+  }
+  .sponsor-tile:hover .arrow { opacity: 1; }
+  .sponsor-tile .underline {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: var(--ember);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .sponsor-tile:hover .underline { transform: scaleX(1); }
+
+  .become-cta {
+    margin-top: 80px;
+    border: 1px solid var(--ink-line);
+    border-left: 4px solid var(--ember);
+    background: var(--ink-soft);
+    padding: 32px;
+    border-radius: 2px;
+    display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;
+  }
+  @media (min-width: 768px) { .become-cta { padding: 40px; } }
+  .become-cta h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.02em;
+  }
+  @media (min-width: 768px) { .become-cta h3 { font-size: 40px; } }
+  .become-cta p { color: var(--bone-muted); margin-top: 8px; max-width: 36rem; }
+
+  /* ─── LEAGUE PAGE ─── */
+  .division-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 1px solid var(--ink-line);
+    padding-bottom: 12px;
+  }
+  .division-header .name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.02em; color: var(--ember); }
+  .division-header .count { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; }
+  .division-header .line { flex: 1; height: 1px; background: var(--ink-line); }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  @media (min-width: 640px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 768px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .team-grid { grid-template-columns: repeat(4, 1fr); } }
+  .team-card {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    border: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+    border-radius: 2px;
+    padding: 24px;
+    transition: all .2s;
+  }
+  .team-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(224,74,31,0.4);
+    box-shadow: 0 16px 40px -16px rgba(224,74,31,0.45);
+  }
+  .team-card.home {
+    border-color: rgba(224,74,31,0.6);
+    background: rgba(224,74,31,0.06);
+  }
+  .team-logo-wrap { display: flex; align-items: center; justify-content: center; height: 96px; width: 100%; }
+  .team-logo-wrap img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .team-card .team-name { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.02em; text-align: center; }
+  .team-card .team-city { display: block; font-size: 11px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; text-align: center; margin-top: 4px; }
+  .team-card .visit {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ember);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    opacity: 0;
+    transition: opacity .15s;
+  }
+  .team-card:hover .visit { opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    margin-top: 96px;
+    border-top: 1px solid var(--ink-line);
+    background: var(--ink-soft);
+  }
+  .site-footer-inner {
+    padding: 56px 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 768px) { .site-footer-inner { grid-template-columns: repeat(4, 1fr); } }
+  .footer-col p.title { font-size: 12px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em; }
+  .footer-col .brand-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; margin-top: 16px; }
+  .footer-col .brand-line { color: var(--bone-muted); font-size: 14px; margin-top: 12px; line-height: 1.6; }
+  .footer-col img.foot-logo { height: 64px; width: auto; }
+  .footer-col ul { list-style: none; margin-top: 12px; }
+  .footer-col ul li { margin-top: 8px; font-size: 14px; }
+  .footer-col ul a:hover { color: var(--ember); }
+  .footer-legal { border-top: 1px solid var(--ink-line); }
+  .footer-legal-inner { padding: 24px 0; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--bone-muted); }
+  @media (min-width: 768px) { .footer-legal-inner { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+  /* ─── SCHEDULE PAGE ─── */
+  .sched-toggle { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 40px; }
+  .toggle-btn, .sched-print {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 2px;
+    border: 1px solid var(--ink-line);
+    background: transparent;
+    color: var(--bone-muted);
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all .15s;
+    display: inline-flex; align-items: center;
+  }
+  .toggle-btn:hover, .sched-print:hover { border-color: var(--bone); color: var(--bone); }
+  .toggle-btn.active { background: var(--ember); border-color: var(--ember); color: var(--bone); }
+  .toggle-btn.active:hover { background: var(--ember-deep); border-color: var(--ember-deep); color: var(--bone); }
+
+  .sched-legend { margin-top: 24px; display: flex; gap: 24px; font-size: 14px; color: var(--bone-muted); }
+  .sched-legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+  .sched-legend .dot.home { background: var(--ember); }
+  .sched-legend .dot.away { border: 1px solid var(--ink-line); }
+
+  .month-section { margin-bottom: 56px; }
+  .month-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.06em;
+    color: var(--ember);
+    border-bottom: 1px solid var(--ink-line);
+    padding-bottom: 12px;
+    margin-bottom: 0;
+  }
+  .sched-table { width: 100%; border-collapse: collapse; }
+  .sched-table th {
+    text-align: left;
+    padding: 12px 16px 12px 0;
+    font-size: 11px;
+    color: var(--bone-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .sched-table td {
+    padding: 16px 16px 16px 0;
+    border-bottom: 1px solid var(--ink-line);
+    vertical-align: top;
+  }
+  .sched-row.home td:first-child { border-left: 2px solid var(--ember); padding-left: 12px; }
+  .sched-row.away td:first-child { border-left: 2px solid transparent; padding-left: 12px; }
+  .sched-row:hover { background: var(--ink-soft); }
+  .date-day { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.02em; color: var(--bone); }
+  .date-dow { font-size: 12px; color: var(--bone-muted); margin-top: 2px; }
+  .ha-badge {
+    display: inline-flex; align-items: center;
+    padding: 2px 8px;
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .ha-badge.home { background: var(--ember); color: var(--bone); }
+  .ha-badge.away { border: 1px solid var(--ink-line); color: var(--bone-muted); }
+  .opp-cell { font-size: 14px; color: var(--bone); }
+  .opp-prep { color: var(--bone-muted); margin-right: 4px; }
+  .time-cell { text-align: right; font-size: 14px; color: var(--bone-muted); }
+
+  #cal-view { display: none; }
+  .cal-month { margin-bottom: 56px; }
+  .cal-month-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.06em;
+    color: var(--ember);
+    border-bottom: 1px solid var(--ink-line);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal-dow {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone-muted);
+    padding: 8px 0;
+  }
+  .cal-day {
+    border-radius: 14px;
+    min-height: 86px;
+    padding: 10px 8px 8px;
+    display: flex; flex-direction: column;
+    background: var(--ink-soft);
+    border: 1px solid var(--ink-line);
+  }
+  .cal-day.empty { background: transparent; border-color: transparent; }
+  .cal-day.has-home {
+    background: var(--ember);
+    border-color: var(--ember);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(224,74,31,0.4);
+  }
+  .cal-day.has-away {
+    background: #1c1c1c;
+    border-color: #2e2e2e;
+    border-radius: 16px;
+  }
+  .cal-num { font-size: 13px; font-weight: 700; line-height: 1; color: var(--bone); }
+  .cal-day.has-home .cal-num { color: rgba(245,242,236,0.75); }
+  .cal-day.has-away .cal-num { color: rgba(245,242,236,0.45); }
+  .cal-day.empty .cal-num { color: var(--bone-muted); opacity: 0.3; }
+  .cal-chip {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(11px, 1.3vw, 15px);
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    color: #fff;
+    margin-top: 4px;
+  }
+  .cal-chip.away { color: rgba(245,242,236,0.75); }
+  @media (max-width: 700px) {
+    .cal-day { min-height: 64px; padding: 8px 5px 5px; border-radius: 10px; }
+    .cal-chip { font-size: 10px; }
+    .cal-num { font-size: 11px; }
+  }
+  @media (max-width: 460px) {
+    .cal-day { min-height: 50px; padding: 6px 3px 3px; border-radius: 8px; }
+    .cal-chip { font-size: 8px; }
+    .cal-num { font-size: 10px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ─── PREVIEW BANNER ─── -->
+<div class="preview-banner">
+  PREVIEW · Glens Falls Dragons Website · Homepage + Sponsors + League
+</div>
+
+<!-- ─── SITE NAV ─── -->
+<header class="site-nav">
+  <div class="container site-nav-inner">
+    <a class="site-nav-logo" href="#">
+      <img src="public/dragons-logo.svg" alt="" aria-hidden="true" />
+      <span class="word">Dragons</span>
+    </a>
+    <nav>
+      <ul class="site-nav-links">
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#league">League</a></li>
+        <li><a href="#east-field">East Field</a></li>
+        <li><a href="#sponsors">Sponsors</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <a href="#tickets" class="site-nav-cta">Get Tickets</a>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- HOMEPAGE                                                     -->
+<!-- ============================================================ -->
+
+<!-- ─── SPONSOR MARQUEE ─── -->
+<section class="marquee" aria-label="Sponsors">
+  <div class="marquee-meta">
+    <span class="badge">■ Powered by</span>
+    <span class="line"></span>
+    <a href="#sponsors">See All Sponsors →</a>
+  </div>
+  <div class="marquee-track-wrap">
+    <div class="marquee-fade-l"></div>
+    <div class="marquee-fade-r"></div>
+    <div class="marquee-track">
+      <!-- 20 sponsors, then duplicated for seamless loop -->
+      <a class="marquee-tile" href="https://www.albanymed.org" target="_blank" rel="noopener"><img src="public/sponsors/albany-med.svg" alt="Albany Med" /></a>
+      <a class="marquee-tile" href="#" target="_blank" rel="noopener"><img src="public/sponsors/better-than-new-painting.png" alt="Better Than New Painting" /></a>
+      <a class="marquee-tile" href="https://blackvelvetpaving.com" target="_blank" rel="noopener"><img src="public/sponsors/black-velvet-paving.png" alt="Black Velvet Paving" /></a>
+      <a class="marquee-tile" href="https://www.cooperscaveale.com" target="_blank" rel="noopener"><img src="public/sponsors/coopers-cave-ale.svg" alt="Cooper's Cave Ale" /></a>
+      <a class="marquee-tile" href="https://cooperscavefcu.com" target="_blank" rel="noopener"><img src="public/sponsors/ccfcu.png" alt="Cooper's Cave FCU" /></a>
+      <a class="marquee-tile" href="https://www.crisbro.com" target="_blank" rel="noopener"><img src="public/sponsors/crisafulli-bros.png" alt="Crisafulli Bros" /></a>
+      <a class="marquee-tile" href="https://www.curtislumber.com" target="_blank" rel="noopener"><img src="public/sponsors/curtis-lumber.png" alt="Curtis Lumber" /></a>
+      <a class="marquee-tile" href="https://www.cwiweb.org" target="_blank" rel="noopener"><img src="public/sponsors/cwi.png" alt="CWI" /></a>
+      <a class="marquee-tile" href="https://www.dellaautogroup.com" target="_blank" rel="noopener"><img src="public/sponsors/della-auto-group.png" alt="Della Auto Group" /></a>
+      <a class="marquee-tile" href="https://www.greatmeadowfcu.org" target="_blank" rel="noopener"><img src="public/sponsors/great-meadow-fcu.jpg" alt="Great Meadow FCU" /></a>
+      <a class="marquee-tile" href="https://gogroundhogs.com" target="_blank" rel="noopener"><img src="public/sponsors/groundhogs-lawn-care.png" alt="Groundhogs Lawn Care" /></a>
+      <a class="marquee-tile" href="https://www.hannaford.com" target="_blank" rel="noopener"><img src="public/sponsors/hannaford-stores.png" alt="Hannaford" /></a>
+      <a class="marquee-tile" href="https://www.hhhn.org" target="_blank" rel="noopener"><img src="public/sponsors/hudson-headwaters.png" alt="Hudson Headwaters" /></a>
+      <a class="marquee-tile" href="https://www.lianissangf.com" target="_blank" rel="noopener"><img src="public/sponsors/lia-nissan-glens-falls.png" alt="Lia Nissan" /></a>
+      <a class="marquee-tile" href="https://millermfg.com" target="_blank" rel="noopener"><img src="public/sponsors/miller-mechanical.png" alt="Miller Industrial" /></a>
+      <a class="marquee-tile" href="https://dmna.ny.gov" target="_blank" rel="noopener"><img src="public/sponsors/ny-army-national-guard.svg" alt="NY Army National Guard" /></a>
+      <a class="marquee-tile" href="https://www.obrienagency.com" target="_blank" rel="noopener"><img src="public/sponsors/obrien-insurance.png" alt="O'Brien Insurance" /></a>
+      <a class="marquee-tile" href="https://www.ottocars.com" target="_blank" rel="noopener"><img src="public/sponsors/otto-cars-greenwich.png" alt="Otto Cars Greenwich" /></a>
+      <a class="marquee-tile" href="https://www.queensburyhotel.com" target="_blank" rel="noopener"><img src="public/sponsors/queensbury-hotel.png" alt="Queensbury Hotel" /></a>
+      <a class="marquee-tile" href="https://www.wwaarc.org" target="_blank" rel="noopener"><img src="public/sponsors/wwaarc.png" alt="WWAARC" /></a>
+
+      <!-- DUPLICATE for seamless loop -->
+      <a class="marquee-tile" href="https://www.albanymed.org" target="_blank" rel="noopener"><img src="public/sponsors/albany-med.svg" alt="Albany Med" /></a>
+      <a class="marquee-tile" href="#" target="_blank" rel="noopener"><img src="public/sponsors/better-than-new-painting.png" alt="Better Than New Painting" /></a>
+      <a class="marquee-tile" href="https://blackvelvetpaving.com" target="_blank" rel="noopener"><img src="public/sponsors/black-velvet-paving.png" alt="Black Velvet Paving" /></a>
+      <a class="marquee-tile" href="https://www.cooperscaveale.com" target="_blank" rel="noopener"><img src="public/sponsors/coopers-cave-ale.svg" alt="Cooper's Cave Ale" /></a>
+      <a class="marquee-tile" href="https://cooperscavefcu.com" target="_blank" rel="noopener"><img src="public/sponsors/ccfcu.png" alt="Cooper's Cave FCU" /></a>
+      <a class="marquee-tile" href="https://www.crisbro.com" target="_blank" rel="noopener"><img src="public/sponsors/crisafulli-bros.png" alt="Crisafulli Bros" /></a>
+      <a class="marquee-tile" href="https://www.curtislumber.com" target="_blank" rel="noopener"><img src="public/sponsors/curtis-lumber.png" alt="Curtis Lumber" /></a>
+      <a class="marquee-tile" href="https://www.cwiweb.org" target="_blank" rel="noopener"><img src="public/sponsors/cwi.png" alt="CWI" /></a>
+      <a class="marquee-tile" href="https://www.dellaautogroup.com" target="_blank" rel="noopener"><img src="public/sponsors/della-auto-group.png" alt="Della Auto Group" /></a>
+      <a class="marquee-tile" href="https://www.greatmeadowfcu.org" target="_blank" rel="noopener"><img src="public/sponsors/great-meadow-fcu.jpg" alt="Great Meadow FCU" /></a>
+      <a class="marquee-tile" href="https://gogroundhogs.com" target="_blank" rel="noopener"><img src="public/sponsors/groundhogs-lawn-care.png" alt="Groundhogs Lawn Care" /></a>
+      <a class="marquee-tile" href="https://www.hannaford.com" target="_blank" rel="noopener"><img src="public/sponsors/hannaford-stores.png" alt="Hannaford" /></a>
+      <a class="marquee-tile" href="https://www.hhhn.org" target="_blank" rel="noopener"><img src="public/sponsors/hudson-headwaters.png" alt="Hudson Headwaters" /></a>
+      <a class="marquee-tile" href="https://www.lianissangf.com" target="_blank" rel="noopener"><img src="public/sponsors/lia-nissan-glens-falls.png" alt="Lia Nissan" /></a>
+      <a class="marquee-tile" href="https://millermfg.com" target="_blank" rel="noopener"><img src="public/sponsors/miller-mechanical.png" alt="Miller Industrial" /></a>
+      <a class="marquee-tile" href="https://dmna.ny.gov" target="_blank" rel="noopener"><img src="public/sponsors/ny-army-national-guard.svg" alt="NY Army National Guard" /></a>
+      <a class="marquee-tile" href="https://www.obrienagency.com" target="_blank" rel="noopener"><img src="public/sponsors/obrien-insurance.png" alt="O'Brien Insurance" /></a>
+      <a class="marquee-tile" href="https://www.ottocars.com" target="_blank" rel="noopener"><img src="public/sponsors/otto-cars-greenwich.png" alt="Otto Cars Greenwich" /></a>
+      <a class="marquee-tile" href="https://www.queensburyhotel.com" target="_blank" rel="noopener"><img src="public/sponsors/queensbury-hotel.png" alt="Queensbury Hotel" /></a>
+      <a class="marquee-tile" href="https://www.wwaarc.org" target="_blank" rel="noopener"><img src="public/sponsors/wwaarc.png" alt="WWAARC" /></a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="hero-eyebrow">PGCBL · East Field · Glens Falls, NY</p>
+    <div class="hero-row">
+      <div class="hero-logo">
+        <img src="public/dragons-logo.png" alt="Glens Falls Dragons logo" />
+      </div>
+      <h1 class="hero-word">
+        <span class="small">Glens Falls</span>
+        <span class="big">Dragons.</span>
+      </h1>
+    </div>
+    <div class="hero-ctas" style="margin-top: 48px;">
+      <a href="#tickets" class="btn-primary">Get Tickets</a>
+      <a href="#schedule" class="btn-secondary">See Schedule</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEXT GAME ─── -->
+<section class="next-game">
+  <div class="container next-game-inner">
+    <div>
+      <p class="meta">Next Home Game</p>
+      <h2>Sat · May 30 · 7:05 PM</h2>
+      <p class="opp">Dragons vs. Saugerties Stallions · <em>Opening Night Fireworks</em></p>
+    </div>
+    <div class="countdown">
+      <div>
+        <div class="num">19</div>
+        <div class="lbl">Days</div>
+      </div>
+      <div>
+        <div class="num">04</div>
+        <div class="lbl">Hrs</div>
+      </div>
+      <div>
+        <div class="num">12</div>
+        <div class="lbl">Min</div>
+      </div>
+    </div>
+    <a href="#tickets" class="ticket-btn">Buy Tickets</a>
+  </div>
+</section>
+
+<!-- ─── UPCOMING GAMES ─── -->
+<section class="upcoming">
+  <div class="container upcoming-inner">
+    <div class="upcoming-head">
+      <div>
+        <p class="eyebrow">Up Next</p>
+        <h2>The Next Five Games</h2>
+      </div>
+      <a href="#schedule">Full Schedule →</a>
+    </div>
+    <ul class="upcoming-list">
+      <li class="upcoming-row">
+        <p class="date">Sat · May 30</p>
+        <div><p class="opp-name">vs. Saugerties Stallions</p><p class="venue">East Field</p></div>
+        <p class="promo">Opening Night Fireworks</p>
+        <div class="ticket-cell"><a href="#tickets" class="ticket-btn">Tickets</a></div>
+      </li>
+      <li class="upcoming-row">
+        <p class="date">Sun · May 31</p>
+        <div><p class="opp-name">vs. Utica Blue Sox</p><p class="venue">East Field</p></div>
+        <p class="promo">Family Sunday</p>
+        <div class="ticket-cell"><a href="#tickets" class="ticket-btn">Tickets</a></div>
+      </li>
+      <li class="upcoming-row">
+        <p class="date">Mon · Jun 1</p>
+        <div><p class="opp-name">at Oneonta Outlaws</p><p class="venue">Away</p></div>
+        <p class="promo"></p>
+        <div class="ticket-cell"><span class="away-tag">Away Game</span></div>
+      </li>
+      <li class="upcoming-row">
+        <p class="date">Fri · Jun 5</p>
+        <div><p class="opp-name">vs. Amsterdam Mohawks</p><p class="venue">East Field</p></div>
+        <p class="promo">Fireworks Friday</p>
+        <div class="ticket-cell"><a href="#tickets" class="ticket-btn">Tickets</a></div>
+      </li>
+      <li class="upcoming-row">
+        <p class="date">Tue · Jun 9</p>
+        <div><p class="opp-name">vs. Amsterdam Mohawks</p><p class="venue">East Field</p></div>
+        <p class="promo">Dollar Dogs</p>
+        <div class="ticket-cell"><a href="#tickets" class="ticket-btn">Tickets</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ─── FEATURED PLAYER ─── -->
+<section class="featured">
+  <div class="container featured-inner">
+    <div class="featured-photo">
+      <div class="num">22</div>
+    </div>
+    <div class="featured-meta">
+      <p class="eyebrow">Featured Player</p>
+      <h2>Jack Bernard</h2>
+      <p class="who">OF · R/R · Siena College · Glens Falls, NY</p>
+      <div class="featured-stats">
+        <div><div class="val">.342</div><div class="key">AVG</div></div>
+        <div><div class="val">6</div><div class="key">HR</div></div>
+        <div><div class="val">14</div><div class="key">SB</div></div>
+      </div>
+      <a href="#roster" class="more">Meet the Roster →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EMAIL SIGNUP ─── -->
+<section class="signup">
+  <div class="container signup-inner">
+    <div>
+      <p class="eyebrow">Stay in the Loop</p>
+      <h2>Game Day Updates.</h2>
+      <p>Weekly recaps, fireworks reminders, special ticket drops. No spam, no filler.</p>
+    </div>
+    <form class="signup-form" onsubmit="event.preventDefault(); alert('Preview only — newsletter signup not yet wired up.');">
+      <input type="email" placeholder="you@email.com" required />
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- SPONSORS PAGE                                                -->
+<!-- ============================================================ -->
+
+<div class="preview-divider">
+  <div class="container">
+    <p class="label">PAGE 2 of 4</p>
+    <h2>SPONSORS PAGE</h2>
+    <p>What visitors see at glensfallsdragons.com/sponsors — wall of logos, alphabetized, grouped by category. No more tiers.</p>
+  </div>
+</div>
+
+<div class="container" id="sponsors">
+  <div class="page-header">
+    <p class="page-eyebrow">2026 Season · Powered by</p>
+    <h1 class="page-title">Our <em>Home-Town</em><br>Sponsors</h1>
+    <p class="page-sub">The local businesses that make Dragons baseball happen at East Field. Click any logo to visit them.</p>
+  </div>
+
+  <!-- AUTO -->
+  <section>
+    <div class="category-bar">
+      <span class="name">AUTO</span>
+      <span class="line"></span>
+      <span class="count">3 Partners</span>
+    </div>
+    <div class="sponsor-grid">
+      <a class="sponsor-tile" href="https://www.dellaautogroup.com" target="_blank" rel="noopener"><img src="public/sponsors/della-auto-group.png" alt="Della Auto Group" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.lianissangf.com" target="_blank" rel="noopener"><img src="public/sponsors/lia-nissan-glens-falls.png" alt="Lia Nissan of Glens Falls" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.ottocars.com" target="_blank" rel="noopener"><img src="public/sponsors/otto-cars-greenwich.png" alt="Otto Cars Greenwich" /><span class="arrow">↗</span><span class="underline"></span></a>
+    </div>
+  </section>
+
+  <!-- BANKING & INSURANCE -->
+  <section>
+    <div class="category-bar">
+      <span class="name">BANKING & INSURANCE</span>
+      <span class="line"></span>
+      <span class="count">3 Partners</span>
+    </div>
+    <div class="sponsor-grid">
+      <a class="sponsor-tile" href="https://cooperscavefcu.com" target="_blank" rel="noopener"><img src="public/sponsors/ccfcu.png" alt="Cooper's Cave FCU" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.greatmeadowfcu.org" target="_blank" rel="noopener"><img src="public/sponsors/great-meadow-fcu.jpg" alt="Great Meadow FCU" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.obrienagency.com" target="_blank" rel="noopener"><img src="public/sponsors/obrien-insurance.png" alt="O'Brien Insurance" /><span class="arrow">↗</span><span class="underline"></span></a>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section>
+    <div class="category-bar">
+      <span class="name">COMMUNITY</span>
+      <span class="line"></span>
+      <span class="count">3 Partners</span>
+    </div>
+    <div class="sponsor-grid">
+      <a class="sponsor-tile" href="https://www.cwiweb.org" target="_blank" rel="noopener"><img src="public/sponsors/cwi.png" alt="Community, Work & Independence" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://dmna.ny.gov" target="_blank" rel="noopener"><img src="public/sponsors/ny-army-national-guard.svg" alt="NY Army National Guard" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.wwaarc.org" target="_blank" rel="noopener"><img src="public/sponsors/wwaarc.png" alt="WWAARC" /><span class="arrow">↗</span><span class="underline"></span></a>
+    </div>
+  </section>
+
+  <!-- GROCERY -->
+  <section>
+    <div class="category-bar">
+      <span class="name">GROCERY</span>
+      <span class="line"></span>
+      <span class="count">1 Partner</span>
+    </div>
+    <div class="sponsor-grid">
+      <a class="sponsor-tile" href="https://www.hannaford.com" target="_blank" rel="noopener"><img src="public/sponsors/hannaford-stores.png" alt="Hannaford" /><span class="arrow">↗</span><span class="underline"></span></a>
+    </div>
+  </section>
+
+  <!-- HEALTHCARE -->
+  <section>
+    <div class="category-bar">
+      <span class="name">HEALTHCARE</span>
+      <span class="line"></span>
+      <span class="count">2 Partners</span>
+    </div>
+    <div class="sponsor-grid">
+      <a class="sponsor-tile" href="https://www.albanymed.org" target="_blank" rel="noopener"><img src="public/sponsors/albany-med.svg" alt="Albany Med" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.hhhn.org" target="_blank" rel="noopener"><img src="public/sponsors/hudson-headwaters.png" alt="Hudson Headwaters Health Network" /><span class="arrow">↗</span><span class="underline"></span></a>
+    </div>
+  </section>
+
+  <!-- HOME & CONSTRUCTION -->
+  <section>
+    <div class="category-bar">
+      <span class="name">HOME & CONSTRUCTION</span>
+      <span class="line"></span>
+      <span class="count">6 Partners</span>
+    </div>
+    <div class="sponsor-grid">
+      <a class="sponsor-tile" href="#" target="_blank" rel="noopener"><img src="public/sponsors/better-than-new-painting.png" alt="Better Than New Painting" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://blackvelvetpaving.com" target="_blank" rel="noopener"><img src="public/sponsors/black-velvet-paving.png" alt="Black Velvet Paving" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.crisbro.com" target="_blank" rel="noopener"><img src="public/sponsors/crisafulli-bros.png" alt="Crisafulli Bros Plumbing & Heating" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.curtislumber.com" target="_blank" rel="noopener"><img src="public/sponsors/curtis-lumber.png" alt="Curtis Lumber" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://gogroundhogs.com" target="_blank" rel="noopener"><img src="public/sponsors/groundhogs-lawn-care.png" alt="Groundhogs Lawn Care" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://millermfg.com" target="_blank" rel="noopener"><img src="public/sponsors/miller-mechanical.png" alt="Miller Industrial Manufacturing" /><span class="arrow">↗</span><span class="underline"></span></a>
+    </div>
+  </section>
+
+  <!-- HOSPITALITY -->
+  <section>
+    <div class="category-bar">
+      <span class="name">HOSPITALITY</span>
+      <span class="line"></span>
+      <span class="count">2 Partners</span>
+    </div>
+    <div class="sponsor-grid">
+      <a class="sponsor-tile" href="https://www.cooperscaveale.com" target="_blank" rel="noopener"><img src="public/sponsors/coopers-cave-ale.svg" alt="Cooper's Cave Ale Company" /><span class="arrow">↗</span><span class="underline"></span></a>
+      <a class="sponsor-tile" href="https://www.queensburyhotel.com" target="_blank" rel="noopener"><img src="public/sponsors/queensbury-hotel.png" alt="Queensbury Hotel" /><span class="arrow">↗</span><span class="underline"></span></a>
+    </div>
+  </section>
+
+  <!-- BECOME CTA -->
+  <section class="become-cta">
+    <div>
+      <h3>Become a 2026 Sponsor</h3>
+      <p>Your business in front of 30,000+ fans across 24 home games at East Field. Outfield signs, promo-night presenting, radio reads, ballpark pouring rights — let's find the right fit.</p>
+    </div>
+    <a href="#contact" class="btn-primary">Start the Conversation →</a>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- LEAGUE PAGE                                                  -->
+<!-- ============================================================ -->
+
+<div class="preview-divider">
+  <div class="container">
+    <p class="label">PAGE 3 of 4</p>
+    <h2>LEAGUE PAGE</h2>
+    <p>What visitors see at glensfallsdragons.com/league — all 16 PGCBL teams in two divisions, each clickable to their site.</p>
+  </div>
+</div>
+
+<div class="container" id="league">
+  <div class="page-header">
+    <p class="page-eyebrow">PGCBL · 2026 Season</p>
+    <h1 class="page-title">The League</h1>
+    <p class="page-sub">All 16 teams across both divisions of the Perfect Game Collegiate Baseball League. Click any team to visit their official website.</p>
+  </div>
+
+  <!-- EAST DIVISION -->
+  <section style="margin-top:64px;">
+    <div class="division-header">
+      <span class="name">EAST DIVISION</span>
+      <span class="count">7 Teams</span>
+      <span class="line"></span>
+    </div>
+    <div class="team-grid">
+      <a class="team-card" href="https://www.amsterdammohawks.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/amsterdam-mohawks.png" alt="Amsterdam Mohawks" /></div>
+        <div><span class="team-name">Mohawks</span><span class="team-city">Amsterdam, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.boonvillelumberjacks.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/boonville-lumberjacks.png" alt="Boonville Lumberjacks" /></div>
+        <div><span class="team-name">Lumberjacks</span><span class="team-city">Boonville, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card home" href="https://www.glensfallsdragons.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/glens-falls-dragons.png" alt="Glens Falls Dragons" /></div>
+        <div><span class="team-name">Dragons</span><span class="team-city">Glens Falls, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.mvdiamondawgs.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/mohawk-valley-diamondawgs.png" alt="Mohawk Valley DiamondDawgs" /></div>
+        <div><span class="team-name">DiamondDawgs</span><span class="team-city">Mohawk Valley, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.oneontaoutlaws.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/oneonta-outlaws.png" alt="Oneonta Outlaws" /></div>
+        <div><span class="team-name">Outlaws</span><span class="team-city">Oneonta, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.saugertiesstallions.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/saugerties-stallions.png" alt="Saugerties Stallions" /></div>
+        <div><span class="team-name">Stallions</span><span class="team-city">Saugerties, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.uticabluesox.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/utica-blue-sox.png" alt="Utica Blue Sox" /></div>
+        <div><span class="team-name">Blue Sox</span><span class="team-city">Utica, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- WEST DIVISION -->
+  <section style="margin-top:80px;">
+    <div class="division-header">
+      <span class="name">WEST DIVISION</span>
+      <span class="count">9 Teams</span>
+      <span class="line"></span>
+    </div>
+    <div class="team-grid">
+      <a class="team-card" href="https://www.auburnbaseballclub.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/auburn-doubledays.png" alt="Auburn Doubledays" /></div>
+        <div><span class="team-name">Doubledays</span><span class="team-city">Auburn, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.bataviamuckdogs.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/batavia-muckdogs.png" alt="Batavia Muckdogs" /></div>
+        <div><span class="team-name">Muckdogs</span><span class="team-city">Batavia, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.elmirapioneerbaseball.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/elmira-pioneers.png" alt="Elmira Pioneers" /></div>
+        <div><span class="team-name">Pioneers</span><span class="team-city">Elmira, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.genevarwbaseball.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/geneva-red-wings.png" alt="Geneva Red Wings" /></div>
+        <div><span class="team-name">Red Wings</span><span class="team-city">Geneva, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.jamestowntarpskunks.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/jamestown-tarp-skunks.png" alt="Jamestown Tarp Skunks" /></div>
+        <div><span class="team-name">Tarp Skunks</span><span class="team-city">Jamestown, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.newarkpilots.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/newark-pilots.png" alt="Newark Pilots" /></div>
+        <div><span class="team-name">Pilots</span><span class="team-city">Newark, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.niagarafallsamericans.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/niagara-falls-americans.png" alt="Niagara Falls Americans" /></div>
+        <div><span class="team-name">Americans</span><span class="team-city">Niagara Falls, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.niagaraironbacks.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/niagara-ironbacks.png" alt="Niagara Ironbacks" /></div>
+        <div><span class="team-name">Ironbacks</span><span class="team-city">Niagara, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+      <a class="team-card" href="https://www.oleanoilers.com" target="_blank" rel="noopener">
+        <div class="team-logo-wrap"><img src="public/league/olean-oilers.png" alt="Olean Oilers" /></div>
+        <div><span class="team-name">Oilers</span><span class="team-city">Olean, NY</span></div>
+        <span class="visit">Visit Site ↗</span>
+      </a>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SCHEDULE PAGE                                                -->
+<!-- ============================================================ -->
+
+<div class="preview-divider">
+  <div class="container">
+    <p class="label">PAGE 4 of 4</p>
+    <h2>SCHEDULE PAGE</h2>
+    <p>What visitors see at glensfallsdragons.com/schedule — toggle between list and calendar views, click Print for a clean paper version.</p>
+  </div>
+</div>
+
+<div class="container" id="schedule">
+  <div class="page-header">
+    <p class="page-eyebrow">2026 Season</p>
+    <h1 class="page-title">Schedule</h1>
+    <p class="page-sub">Every game. Home nights tagged. All at East Field, Glens Falls NY.</p>
+  </div>
+
+  <div class="sched-toggle">
+    <button type="button" class="toggle-btn active" id="btn-list" onclick="setSchedView('list')">&#9776; List</button>
+    <button type="button" class="toggle-btn" id="btn-cal" onclick="setSchedView('cal')">&#9646;&#9646; Calendar</button>
+    <button type="button" class="sched-print" onclick="window.print()">&#128424; Print</button>
+  </div>
+
+  <div class="sched-legend">
+    <span><span class="dot home"></span>Home — East Field</span>
+    <span><span class="dot away"></span>Away</span>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div id="list-view" style="margin-top: 48px;">
+    <section class="month-section">
+      <h2 class="month-title">May</h2>
+      <table class="sched-table">
+        <thead>
+          <tr><th>Date</th><th style="width: 96px;">H/A</th><th>Opponent</th><th style="text-align:right;">Time</th></tr>
+        </thead>
+        <tbody>
+          <tr class="sched-row home"><td><div class="date-day">May 30</div><div class="date-dow">Saturday</div></td><td><span class="ha-badge home">Home</span></td><td class="opp-cell">Saugerties Stallions</td><td class="time-cell">TBD</td></tr>
+          <tr class="sched-row home"><td><div class="date-day">May 31</div><div class="date-dow">Sunday</div></td><td><span class="ha-badge home">Home</span></td><td class="opp-cell">Utica Blue Sox</td><td class="time-cell">TBD</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="month-section">
+      <h2 class="month-title">June</h2>
+      <table class="sched-table">
+        <thead>
+          <tr><th>Date</th><th style="width: 96px;">H/A</th><th>Opponent</th><th style="text-align:right;">Time</th></tr>
+        </thead>
+        <tbody id="june-rows"></tbody>
+      </table>
+    </section>
+
+    <section class="month-section">
+      <h2 class="month-title">July</h2>
+      <table class="sched-table">
+        <thead>
+          <tr><th>Date</th><th style="width: 96px;">H/A</th><th>Opponent</th><th style="text-align:right;">Time</th></tr>
+        </thead>
+        <tbody id="july-rows"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- CALENDAR VIEW -->
+  <div id="cal-view" style="margin-top: 48px;"></div>
+
+  <p style="margin-top: 32px; font-size: 12px; color: var(--bone-muted); text-transform: uppercase; letter-spacing: 0.18em;">
+    Schedule subject to change &middot; Game times TBD
+  </p>
+</div>
+
+<script>
+  const GAMES = {
+    '2026-05-30': { type:'home', opp:'Saugerties Stallions' },
+    '2026-05-31': { type:'home', opp:'Utica Blue Sox' },
+    '2026-06-01': { type:'away', opp:'Oneonta Outlaws' },
+    '2026-06-03': { type:'away', opp:'Oneonta Outlaws' },
+    '2026-06-05': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-06': { type:'away', opp:'Mohawk Valley' },
+    '2026-06-08': { type:'away', opp:'Saugerties Stallions' },
+    '2026-06-09': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-10': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-06-11': { type:'away', opp:'Mohawk Valley' },
+    '2026-06-12': { type:'away', opp:'Oneonta Outlaws' },
+    '2026-06-14': { type:'away', opp:'Boonville Lumberjacks' },
+    '2026-06-15': { type:'away', opp:'Utica Blue Sox' },
+    '2026-06-16': { type:'home', opp:'Boonville Lumberjacks' },
+    '2026-06-18': { type:'away', opp:'Amsterdam Mohawks' },
+    '2026-06-19': { type:'home', opp:'Mohawk Valley' },
+    '2026-06-20': { type:'away', opp:'Boonville Lumberjacks' },
+    '2026-06-21': { type:'away', opp:'Saugerties Stallions' },
+    '2026-06-23': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-06-24': { type:'away', opp:'Saugerties Stallions' },
+    '2026-06-25': { type:'away', opp:'Oneonta Outlaws' },
+    '2026-06-26': { type:'home', opp:'Mohawk Valley' },
+    '2026-06-28': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-06-29': { type:'away', opp:'Utica Blue Sox' },
+    '2026-06-30': { type:'away', opp:'Amsterdam Mohawks' },
+    '2026-07-01': { type:'home', opp:'Boonville Lumberjacks' },
+    '2026-07-04': { type:'away', opp:'Amsterdam Mohawks' },
+    '2026-07-05': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-07-07': { type:'home', opp:'Mohawk Valley' },
+    '2026-07-08': { type:'away', opp:'Boonville Lumberjacks' },
+    '2026-07-09': { type:'away', opp:'Saugerties Stallions' },
+    '2026-07-10': { type:'away', opp:'Saugerties Stallions' },
+    '2026-07-11': { type:'away', opp:'Albany Dutchmen' },
+    '2026-07-12': { type:'home', opp:'Amsterdam Mohawks' },
+    '2026-07-13': { type:'away', opp:'Boonville Lumberjacks' },
+    '2026-07-15': { type:'away', opp:'Saugerties Stallions' },
+    '2026-07-16': { type:'away', opp:'Utica Blue Sox' },
+    '2026-07-17': { type:'away', opp:'Saugerties Stallions' },
+    '2026-07-20': { type:'home', opp:'Oneonta Outlaws' },
+    '2026-07-21': { type:'away', opp:'Amsterdam Mohawks' },
+    '2026-07-23': { type:'home', opp:'Saugerties Stallions' },
+    '2026-07-24': { type:'home', opp:'Mohawk Valley' },
+    '2026-07-25': { type:'home', opp:'Utica Blue Sox' },
+    '2026-07-26': { type:'away', opp:'Saugerties Stallions' }
+  };
+  const MONTHS = [
+    { label: 'May',  year: 2026, month: 5, days: 31, rowsId: null },
+    { label: 'June', year: 2026, month: 6, days: 30, rowsId: 'june-rows' },
+    { label: 'July', year: 2026, month: 7, days: 31, rowsId: 'july-rows' }
+  ];
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const DOW_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  function pad(n) { return String(n).padStart(2,'0'); }
+
+  function buildListRows() {
+    MONTHS.forEach((m) => {
+      if (!m.rowsId) return;
+      const tbody = document.getElementById(m.rowsId);
+      if (!tbody) return;
+      let html = '';
+      for (let d = 1; d <= m.days; d++) {
+        const key = m.year + '-' + pad(m.month) + '-' + pad(d);
+        const g = GAMES[key];
+        if (!g) continue;
+        const dow = DOW_LONG[new Date(m.year, m.month - 1, d).getDay()];
+        const isHome = g.type === 'home';
+        const oppDisplay = isHome ? g.opp : '<span class="opp-prep">@</span>' + g.opp;
+        html += '<tr class="sched-row ' + (isHome ? 'home' : 'away') + '">' +
+          '<td><div class="date-day">' + m.label + ' ' + d + '</div><div class="date-dow">' + dow + '</div></td>' +
+          '<td><span class="ha-badge ' + (isHome ? 'home' : 'away') + '">' + (isHome ? 'Home' : 'Away') + '</span></td>' +
+          '<td class="opp-cell">' + oppDisplay + '</td>' +
+          '<td class="time-cell">TBD</td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = html;
+    });
+  }
+
+  function buildCalendars() {
+    const wrap = document.getElementById('cal-view');
+    if (!wrap) return;
+    let html = '';
+    MONTHS.forEach(({label, year, month, days}) => {
+      const firstDow = new Date(year, month - 1, 1).getDay();
+      html += '<div class="cal-month"><h2 class="cal-month-title">' + label + '</h2><div class="cal-grid">';
+      DOW.forEach(d => { html += '<div class="cal-dow">' + d + '</div>'; });
+      for (let i = 0; i < firstDow; i++) {
+        html += '<div class="cal-day empty"><span class="cal-num"></span></div>';
+      }
+      for (let d = 1; d <= days; d++) {
+        const key = year + '-' + pad(month) + '-' + pad(d);
+        const game = GAMES[key];
+        let cls = 'cal-day';
+        let chip = '';
+        if (game) {
+          cls += game.type === 'home' ? ' has-home' : ' has-away';
+          const oppLabel = game.type === 'away' ? '@ ' + game.opp : game.opp;
+          chip = '<div class="cal-chip ' + game.type + '">' + oppLabel + '</div>';
+        }
+        html += '<div class="' + cls + '"><div class="cal-num">' + d + '</div>' + chip + '</div>';
+      }
+      html += '</div></div>';
+    });
+    wrap.innerHTML = html;
+  }
+
+  function setSchedView(v) {
+    const listEl = document.getElementById('list-view');
+    const calEl  = document.getElementById('cal-view');
+    const btnList = document.getElementById('btn-list');
+    const btnCal  = document.getElementById('btn-cal');
+    if (v === 'cal') {
+      listEl.style.display = 'none';
+      calEl.style.display  = 'block';
+      btnList.classList.remove('active');
+      btnCal.classList.add('active');
+    } else {
+      listEl.style.display = 'block';
+      calEl.style.display  = 'none';
+      btnList.classList.add('active');
+      btnCal.classList.remove('active');
+    }
+  }
+
+  buildListRows();
+  buildCalendars();
+</script>
+
+
+<!-- ─── SITE FOOTER ─── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <img class="foot-logo" src="public/dragons-logo.svg" alt="Glens Falls Dragons" />
+        <p class="brand-name">Glens Falls Dragons</p>
+        <p class="brand-line">Perfect Game Collegiate Baseball League.<br>East Field · Glens Falls, NY.</p>
+      </div>
+      <div class="footer-col">
+        <p class="title">The Ballpark</p>
+        <ul>
+          <li><a href="#east-field">Directions & Parking</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#league">The League</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="title">The Team</p>
+        <ul>
+          <li><a href="#community">Host Families</a></li>
+          <li><a href="#about">Front Office</a></li>
+          <li><a href="#sponsors">Our Sponsors</a></li>
+          <li><a href="#sponsors">Become a Sponsor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="title">Follow</p>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">X / Twitter</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <div class="container footer-legal-inner">
+      <p>© 2026 Glens Falls Dragons Baseball Club.</p>
+      <p>Built in the Adirondacks.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

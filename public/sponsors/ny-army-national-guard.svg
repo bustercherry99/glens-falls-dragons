@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100" width="280" height="100">
+  <rect width="280" height="100" fill="#1b2a1b" rx="4"/>
+  <text x="140" y="30" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#c8a84b" text-anchor="middle" letter-spacing="3">NEW YORK</text>
+  <text x="140" y="52" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">ARMY NATIONAL</text>
+  <text x="140" y="70" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">GUARD</text>
+  <line x1="30" y1="80" x2="250" y2="80" stroke="#c8a84b" stroke-width="1" opacity="0.5"/>
+  <text x="140" y="92" font-family="Arial, sans-serif" font-size="8" fill="#c8a84b" text-anchor="middle" letter-spacing="3">ALWAYS READY · ALWAYS THERE</text>
+</svg>

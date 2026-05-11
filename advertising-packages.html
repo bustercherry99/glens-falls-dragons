@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sponsor the Dragons — Advertising Packages | Glens Falls Dragons Baseball</title>
+<style>
+  :root {
+    --dragon-green: #1f5f3a;
+    --dragon-green-dark: #133d25;
+    --dragon-red: #d72828;
+    --ink: #111;
+    --paper: #faf8f3;
+    --muted: #5a5a5a;
+    --line: #e3ddd0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--dragon-green);
+    color: white;
+    padding: 60px 24px 80px;
+    text-align: center;
+  }
+  header .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: #c8e6d0;
+    font-weight: 600;
+  }
+  header h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+    margin: 16px 0 12px;
+    line-height: 1.1;
+  }
+  header p.lede {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 18px;
+    color: #d8ecdc;
+  }
+  .stats {
+    max-width: 900px;
+    margin: 40px auto -120px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    overflow: hidden;
+  }
+  .stats div { padding: 24px 16px; border-right: 1px solid var(--line); }
+  .stats div:last-child { border-right: none; }
+  .stats .num { font-size: 30px; font-weight: 800; color: var(--dragon-green); }
+  .stats .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-top: 4px; }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 160px 24px 80px; }
+
+  .tier-heading { text-align: center; margin: 60px 0 32px; }
+  .tier-heading .tag {
+    display: inline-block;
+    background: var(--dragon-red);
+    color: white;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+  .tier-heading h2 { font-size: 26px; font-weight: 800; color: var(--dragon-green-dark); }
+  .tier-heading p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card.featured {
+    border: 2px solid var(--dragon-red);
+    position: relative;
+  }
+  .card.featured::before {
+    content: "MOST POPULAR";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dragon-red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 3px;
+  }
+  .card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--dragon-green-dark);
+    margin-bottom: 6px;
+  }
+  .price {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 12px 0 2px;
+  }
+  .price-note { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .card ul {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    flex-grow: 1;
+  }
+  .card li {
+    padding: 6px 0 6px 22px;
+    position: relative;
+    font-size: 14px;
+    color: #333;
+  }
+  .card li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    color: var(--dragon-green);
+    font-weight: 700;
+  }
+
+  .add-btn {
+    display: block;
+    background: var(--dragon-green);
+    color: white;
+    text-align: center;
+    padding: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .add-btn:hover { background: var(--dragon-green-dark); }
+  .card.featured .add-btn { background: var(--dragon-red); }
+  .card.featured .add-btn:hover { background: #b41f1f; }
+
+  /* Order summary + checkout */
+  .checkout-section {
+    margin-top: 80px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.05);
+  }
+  .checkout-section h2 {
+    font-size: 24px;
+    color: var(--dragon-green-dark);
+    margin-bottom: 8px;
+  }
+  .checkout-section .sub {
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .cart {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 24px;
+    background: #fcfbf7;
+  }
+  .cart-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 16px;
+    font-size: 14px;
+  }
+  .cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cart-item:last-child { border-bottom: none; }
+  .cart-item .name { font-weight: 600; font-size: 14px; }
+  .cart-item .price-tag { font-weight: 700; }
+  .cart-item .remove {
+    background: none;
+    border: none;
+    color: var(--dragon-red);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 6px;
+  }
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 2px solid var(--dragon-green);
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .form-grid .full { grid-column: 1 / -1; }
+  .form-grid input, .form-grid select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+  }
+  .form-grid input:focus, .form-grid select:focus {
+    outline: none;
+    border-color: var(--dragon-green);
+  }
+  .form-grid label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .file-drop {
+    border: 2px dashed var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    background: #fcfbf7;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .file-drop:hover { border-color: var(--dragon-green); background: white; }
+  .file-drop input { display: none; }
+  .file-drop .icon { font-size: 28px; color: var(--dragon-green); margin-bottom: 6px; }
+  .file-drop .ftxt { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .file-drop .fhint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .file-drop.has-file { border-color: var(--dragon-green); background: white; }
+  .file-drop.has-file .ftxt { color: var(--dragon-green); }
+  .section-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--dragon-green);
+    margin: 24px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--dragon-green);
+  }
+  .submit-btn {
+    background: var(--dragon-red);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .submit-btn:hover { background: #b41f1f; }
+  .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+  .secure-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .setup-banner {
+    background: #fff7e0;
+    border: 1px solid #e8c87a;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #6d4f0a;
+    margin-bottom: 24px;
+  }
+  .setup-banner strong { color: #4a3500; }
+
+  footer {
+    background: #1a1a1a;
+    color: #aaa;
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 80px;
+  }
+  footer a { color: white; text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats div:nth-child(2) { border-right: none; }
+    .stats div:nth-child(1), .stats div:nth-child(2) { border-bottom: 1px solid var(--line); }
+    main { padding-top: 120px; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Glens Falls Dragons · PGCBL</div>
+  <h1>Sponsor the Dragons.</h1>
+  <p class="lede">Pick your package, add it to your order, upload your logo, and check out below.</p>
+</header>
+
+<div class="stats">
+  <div><div class="num">25+</div><div class="lbl">Home Games</div></div>
+  <div><div class="num">30K+</div><div class="lbl">Season Attendance</div></div>
+  <div><div class="num">10K+</div><div class="lbl">Social Followers</div></div>
+  <div><div class="num">3 Months</div><div class="lbl">Exposure</div></div>
+</div>
+
+<main>
+
+  <!-- TIER 1 — STARTER -->
+  <div class="tier-heading">
+    <div class="tag">Starter</div>
+    <h2>Get your name on the field</h2>
+    <p>Affordable entry points to build season-long brand presence.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card" data-pkg="Pocket Schedule Sponsor" data-price="299">
+      <h3>Pocket Schedule Sponsor</h3>
+      <div class="price">$299</div>
+      <div class="price-note">Full season</div>
+      <ul>
+        <li>Your logo on every printed pocket schedule</li>
+        <li>Distributed across the Glens Falls / Adirondack region</li>
+        <li>Logo on team website schedule page</li>
+        <li>Social media thank-you post</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+    <div class="card" data-pkg="Concourse Sign" data-price="499">
+      <h3>Concourse Sign</h3>
+      <div class="price">$499</div>
+      <div class="price-note">Full season</div>
+      <ul>
+        <li>Single concourse sign (printed by Dragons)</li>
+        <li>Seen by every fan entering and exiting East Field</li>
+        <li>Logo on website sponsor page</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+    <div class="card" data-pkg="Between-Innings Spot" data-price="799">
+      <h3>Between-Innings Spot</h3>
+      <div class="price">$799</div>
+      <div class="price-note">Full season</div>
+      <ul>
+        <li>PA announcer reads your :15 ad every home game</li>
+        <li>Logo on scoreboard during your spot</li>
+        <li>Logo on website sponsor page</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+  </div>
+
+  <!-- TIER 2 — CORE -->
+  <div class="tier-heading">
+    <div class="tag">Core</div>
+    <h2>The classic outfield fence sign</h2>
+    <p>The most-requested package. Hours of exposure to a captive audience, every game.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card" data-pkg="Fence Sign 8'x16'" data-price="1200">
+      <h3>Fence Sign — 8' x 16'</h3>
+      <div class="price">$1,200</div>
+      <div class="price-note">Full season + sign production</div>
+      <ul>
+        <li>Outfield fence sign at East Field</li>
+        <li>Sign production included</li>
+        <li>Visible all 25+ home games</li>
+        <li>Logo on website sponsor page</li>
+        <li>Social shout-out</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+    <div class="card featured" data-pkg="Fence Sign Combo 16'x32'" data-price="2200">
+      <h3>Fence Sign Combo — 16' x 32'</h3>
+      <div class="price">$2,200</div>
+      <div class="price-note">Full season + sign production</div>
+      <ul>
+        <li>Double-size outfield fence sign</li>
+        <li>Sign production included</li>
+        <li>Premium fence placement</li>
+        <li>Logo on website sponsor page</li>
+        <li>Two social media posts</li>
+        <li>PA announcer recognition each game</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+    <div class="card" data-pkg="Concourse Sign Combo" data-price="899">
+      <h3>Concourse Sign Combo</h3>
+      <div class="price">$899</div>
+      <div class="price-note">Full season</div>
+      <ul>
+        <li>Two premium concourse signs</li>
+        <li>High-traffic placement</li>
+        <li>Logo on website sponsor page</li>
+        <li>Social shout-out</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+  </div>
+
+  <!-- TIER 3 — PREMIUM -->
+  <div class="tier-heading">
+    <div class="tag">Premium</div>
+    <h2>Own the night</h2>
+    <p>For brands that want to headline. Game-night and video-board level exposure.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card" data-pkg="Video Board Advertising" data-price="1500">
+      <h3>Video Board Advertising</h3>
+      <div class="price">$1,500</div>
+      <div class="price-note">Full season rotation</div>
+      <ul>
+        <li>Digital ad on the Dix Avenue video board</li>
+        <li>Rotates between innings, every home game</li>
+        <li>Provide your own creative or we'll design it</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+    <div class="card" data-pkg="Video Board Combo" data-price="2499">
+      <h3>Video Board Combo</h3>
+      <div class="price">$2,499</div>
+      <div class="price-note">Full season</div>
+      <ul>
+        <li>Video board ad + 8'x16' fence sign</li>
+        <li>Sign production included</li>
+        <li>Both digital and physical presence</li>
+        <li>Social media shout-outs</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+    <div class="card featured" data-pkg="Game Night Sponsor" data-price="1500">
+      <h3>Game Night Sponsor</h3>
+      <div class="price">$1,500</div>
+      <div class="price-note">Single home game</div>
+      <ul>
+        <li>"Tonight's game brought to you by [your business]"</li>
+        <li>PA recognition between every inning</li>
+        <li>Video board feature</li>
+        <li>First-pitch opportunity</li>
+        <li>Social media coverage for the night</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+    <div class="card" data-pkg="Game Day Program Combo" data-price="1100">
+      <h3>Game Day Program Combo</h3>
+      <div class="price">$1,100</div>
+      <div class="price-note">Full season</div>
+      <ul>
+        <li>Full-page ad in season program/scorebook</li>
+        <li>Logo on every printed game-day insert</li>
+        <li>Logo on website sponsor page</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+    <div class="card" data-pkg="Company Event Table" data-price="350">
+      <h3>Company Event Table</h3>
+      <div class="price">$350</div>
+      <div class="price-note">Single home game</div>
+      <ul>
+        <li>10'x10' table on the concourse at a Dragons home game</li>
+        <li>Hand out samples, collect leads, run a promo</li>
+        <li>PA announcement that night</li>
+      </ul>
+      <button class="add-btn">Add to Order</button>
+    </div>
+
+  </div>
+
+  <!-- ORDER + CHECKOUT -->
+  <div class="checkout-section" id="checkout">
+    <h2>Your Order</h2>
+    <p class="sub">Review what you've added, then enter your business info, upload your logo, and pay below.</p>
+
+    <div class="setup-banner">
+      <strong>Setup note (remove before going live):</strong> Card fields and logo upload are working UI but not yet wired to a processor. Wire payment to Stripe Elements / Square; route the form (including logo file) to a form-handler service (Formspree, Basin, or a small backend) that emails your team the logo + order details when payment succeeds.
+    </div>
+
+    <div class="cart" id="cart">
+      <div class="cart-empty">No packages added yet. Pick one above and click "Add to Order."</div>
+    </div>
+
+    <div class="section-title">Business Information</div>
+    <div class="form-grid">
+      <div>
+        <label>Business Name</label>
+        <input type="text" name="business_name" required>
+      </div>
+      <div>
+        <label>Contact Name</label>
+        <input type="text" name="contact_name" required>
+      </div>
+      <div>
+        <label>Email</label>
+        <input type="email" name="email" required>
+      </div>
+      <div>
+        <label>Phone</label>
+        <input type="tel" name="phone" required>
+      </div>
+    </div>
+
+    <div class="section-title">Upload Your Logo</div>
+    <label class="file-drop" id="logo-drop">
+      <div class="icon">⬆</div>
+      <div class="ftxt" id="logo-text">Click to upload your logo</div>
+      <div class="fhint">PNG, JPG, or SVG · High-res preferred · Up to 10MB</div>
+      <input type="file" id="logo-input" name="logo" accept="image/png,image/jpeg,image/svg+xml">
+    </label>
+
+    <div class="section-title">Billing Address</div>
+    <div class="form-grid">
+      <div class="full">
+        <label>Street Address</label>
+        <input type="text" name="address" required>
+      </div>
+      <div>
+        <label>City</label>
+        <input type="text" name="city" required>
+      </div>
+      <div>
+        <label>State</label>
+        <input type="text" name="state" value="NY" required>
+      </div>
+      <div>
+        <label>ZIP</label>
+        <input type="text" name="zip" required>
+      </div>
+    </div>
+
+    <div class="section-title">Payment</div>
+    <div class="form-grid">
+      <div class="full">
+        <label>Cardholder Name</label>
+        <input type="text" name="card_name" autocomplete="cc-name">
+      </div>
+      <div class="full">
+        <label>Card Number</label>
+        <input type="text" name="card_number" placeholder="1234 5678 9012 3456" autocomplete="cc-number" maxlength="19">
+      </div>
+      <div>
+        <label>Expiration (MM/YY)</label>
+        <input type="text" name="card_exp" placeholder="MM/YY" autocomplete="cc-exp" maxlength="5">
+      </div>
+      <div>
+        <label>CVV</label>
+        <input type="text" name="card_cvv" placeholder="123" autocomplete="cc-csc" maxlength="4">
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submit-order" disabled>Submit Order</button>
+    <p class="secure-note">Payment processed by Stripe / Square once wired up. Card details are never stored on the Dragons website.</p>
+  </div>
+
+</main>
+
+<footer>
+  Glens Falls Dragons Baseball · East Field, Glens Falls NY · (518) 746-4121 · <a href="mailto:benbernard1@yahoo.com">benbernard1@yahoo.com</a><br>
+  © 2026 Glens Falls Dragons Baseball
+</footer>
+
+<script>
+  const cart = [];
+  const cartEl = document.getElementById('cart');
+  const submitBtn = document.getElementById('submit-order');
+
+  function renderCart() {
+    if (cart.length === 0) {
+      cartEl.innerHTML = '<div class="cart-empty">No packages added yet. Pick one above and click "Add to Order."</div>';
+      submitBtn.disabled = true;
+      return;
+    }
+    let html = '';
+    let total = 0;
+    cart.forEach((item, i) => {
+      total += Number(item.price);
+      html += `
+        <div class="cart-item">
+          <div class="name">${item.name}</div>
+          <div class="price-tag">$${Number(item.price).toLocaleString()}</div>
+          <button class="remove" data-index="${i}" title="Remove">×</button>
+        </div>
+      `;
+    });
+    html += `<div class="cart-total"><span>Total</span><span>$${total.toLocaleString()}</span></div>`;
+    cartEl.innerHTML = html;
+    submitBtn.disabled = false;
+
+    cartEl.querySelectorAll('.remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cart.splice(Number(btn.dataset.index), 1);
+        renderCart();
+      });
+    });
+  }
+
+  document.querySelectorAll('.card').forEach(card => {
+    const btn = card.querySelector('.add-btn');
+    btn.addEventListener('click', () => {
+      const name = card.dataset.pkg;
+      const price = card.dataset.price;
+      cart.push({ name, price });
+      renderCart();
+      document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Logo upload UI
+  const logoInput = document.getElementById('logo-input');
+  const logoDrop = document.getElementById('logo-drop');
+  const logoText = document.getElementById('logo-text');
+  logoInput.addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (f) {
+      logoText.textContent = f.name + '  ✓';
+      logoDrop.classList.add('has-file');
+    }
+  });
+
+  // Light formatting helpers for card inputs
+  document.querySelector('[name="card_number"]').addEventListener('input', e => {
+    let v = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+    e.target.value = v.match(/.{1,4}/g)?.join(' ').substr(0, 19) || '';
+  });
+  document.querySelector('[name="card_exp"]').addEventListener('input', e => {
+    let v = e.target.value.replace(/\D/g, '');
+    if (v.length >= 3) v = v.substr(0,2) + '/' + v.substr(2,2);
+    e.target.value = v;
+  });
+
+  submitBtn.addEventListener('click', e => {
+    e.preventDefault();
+    const summary = cart.map(i => `• ${i.name} — $${Number(i.price).toLocaleString()}`).join('\n');
+    const total = cart.reduce((s, i) => s + Number(i.price), 0);
+    const logo = logoInput.files[0] ? logoInput.files[0].name : '(no logo uploaded)';
+    alert(
+      'ORDER PLACEHOLDER\n\n' +
+      summary + '\n\n' +
+      'TOTAL: $' + total.toLocaleString() + '\n' +
+      'LOGO: ' + logo + '\n\n' +
+      'When Stripe + form handler are wired up, this submit will tokenize the card, charge it, upload the logo, and email the team.'
+    );
+  });
+</script>
+
+</body>
+</html>

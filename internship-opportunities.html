@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Internship Opportunities — Glens Falls Dragons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0A0A0A; --ink-soft: #141414; --ink-line: #1F1F1F;
+    --ember: #E04A1F; --ember-deep: #B33310; --ember-warm: #F17A2A;
+    --bone: #F5F2EC; --bone-muted: #B8B3A9; --scale: #2F7D3A;
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+  html, body { background: var(--ink); color: var(--bone); font-family: var(--font-body); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  a { color: var(--ember); }
+  a:hover { color: var(--ember-warm); }
+
+  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  @media (min-width: 768px) { .container { padding: 0 2rem; } }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--ink-line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+  .nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; color: var(--bone); text-decoration: none; }
+  .nav-logo span { color: var(--ember); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bone-muted); text-decoration: none; }
+  .nav-links a:hover, .nav-links a.active { color: var(--bone); }
+  .nav-cta { font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ember); color: var(--bone); padding: 0 20px; height: 38px; display: inline-flex; align-items: center; border-radius: 2px; text-decoration: none; }
+  .nav-cta:hover { background: var(--ember-deep); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  .subnav { background: #0d0d0d; border-bottom: 1px solid var(--ink-line); }
+  .subnav-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; display: flex; gap: 1.5rem; overflow-x: auto; }
+  .subnav a { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em; color: var(--bone-muted); text-decoration: none; padding: 14px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .subnav a:hover { color: var(--bone); }
+  .subnav a.active { color: var(--bone); border-bottom-color: var(--ember); }
+
+  /* HERO */
+  .page-hero { position: relative; padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--ink-line); overflow: hidden; }
+  .page-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 70% 60% at 30% 60%, rgba(224,74,31,0.18) 0%, rgba(10,10,10,0) 68%); pointer-events: none; }
+  .page-hero .container { position: relative; z-index: 1; }
+  .crumbs { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ember); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--bone-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--bone); }
+  .crumbs .sep { color: var(--ink-line); margin: 0 0.5rem; }
+  .page-title { font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 0.95; letter-spacing: 0.01em; color: var(--bone); margin-bottom: 1rem; }
+  .page-title span { color: var(--ember); }
+  .page-lede { font-size: 1.1rem; line-height: 1.55; color: var(--bone-muted); max-width: 720px; }
+
+  /* CONTENT */
+  .content { padding: 3.5rem 0 5rem; }
+  .content h2 { font-family: var(--font-display); font-size: 1.85rem; letter-spacing: 0.02em; color: var(--bone); margin: 2.5rem 0 1rem; }
+  .content h2:first-child { margin-top: 0; }
+  .content p { margin-bottom: 1.1rem; color: var(--bone); }
+  .content ul { margin: 0.5rem 0 1.5rem 1.25rem; }
+  .content li { margin-bottom: 0.5rem; }
+
+  /* FACT GRID */
+  .fact-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 2rem 0 1rem; }
+  @media (min-width: 720px) { .fact-grid { grid-template-columns: repeat(3, 1fr); } }
+  .fact { background: var(--ink-soft); border: 1px solid var(--ink-line); border-top: 3px solid var(--ember); padding: 1.5rem 1.25rem; border-radius: 0 0 4px 4px; }
+  .fact .k { font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.16em; color: var(--bone-muted); margin-bottom: 0.6rem; }
+  .fact .v { font-family: var(--font-display); font-size: 1.55rem; color: var(--bone); letter-spacing: 0.02em; line-height: 1.05; }
+
+  /* DEPARTMENTS GRID */
+  .depts { display: grid; grid-template-columns: 1fr; gap: 0.85rem; margin: 1.5rem 0 1rem; }
+  @media (min-width: 720px) { .depts { grid-template-columns: repeat(2, 1fr); } }
+  .dept { background: var(--ink-soft); border: 1px solid var(--ink-line); border-radius: 4px; padding: 1.25rem 1.25rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .dept-num { font-family: var(--font-display); color: var(--ember); font-size: 1.1rem; letter-spacing: 0.1em; flex-shrink: 0; padding-top: 2px; }
+  .dept-body h4 { font-family: var(--font-display); color: var(--bone); font-size: 1.05rem; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+  .dept-body p { color: var(--bone-muted); font-size: 0.9rem; line-height: 1.45; }
+
+  /* CONTACT BOX */
+  .contact-box { background: var(--ink-soft); border: 1px solid var(--ink-line); padding: 2rem 1.75rem; margin: 3rem 0 0; border-radius: 4px; }
+  .contact-box h3 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; margin-bottom: 1.25rem; color: var(--bone); }
+  .contact-row { display: flex; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--ink-line); font-size: 0.95rem; }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row .k { width: 110px; flex-shrink: 0; font-family: var(--font-display); letter-spacing: 0.14em; font-size: 0.78rem; color: var(--bone-muted); padding-top: 2px; text-transform: uppercase; }
+  .contact-row .v { color: var(--bone); }
+  .contact-row .v a { color: var(--ember); text-decoration: none; }
+
+  /* CTA STRIP */
+  .cta-strip { background: linear-gradient(135deg, var(--ember-deep), var(--ember)); padding: 3rem 0; margin-top: 3rem; }
+  .cta-strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .cta-strip h3 { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.02em; color: var(--bone); }
+  .cta-strip a { background: var(--ink); color: var(--bone); text-decoration: none; font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.14em; padding: 14px 28px; border-radius: 2px; }
+  .cta-strip a:hover { background: #000; color: var(--ember-warm); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--ink-line); padding: 2.5rem 0; background: #080808; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bone-muted); }
+  .footer-inner a { color: var(--bone-muted); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="dragons-homepage-preview.html" class="nav-logo">GLENS FALLS <span>DRAGONS</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Roster</a></li>
+      <li><a href="#">Tickets</a></li>
+      <li><a href="dragons-info.html" class="active">Dragons Info</a></li>
+      <li><a href="#">Shop</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Tickets</a>
+  </div>
+</nav>
+
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="host-a-player.html">Host a Player</a>
+    <a href="internship-opportunities.html" class="active">Internship Opportunities</a>
+    <a href="coopers-corner.html">Cooper's Corner</a>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="dragons-homepage-preview.html">Home</a><span class="sep">/</span><a href="dragons-info.html">Dragons Info</a><span class="sep">/</span>Internship Opportunities</div>
+    <h1 class="page-title">INTERNSHIP <span>OPPORTUNITIES</span></h1>
+    <p class="page-lede">A summer inside a working front office. Hands-on, all-in, and built to give you the kind of resume line that opens doors.</p>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container">
+
+    <h2>The program</h2>
+    <p>Dragons interns are exposed to every part of how a pro-style summer baseball team actually runs. You won't be making copies — you'll be helping run theme nights, working ballpark entertainment, sitting in on sales and sponsor pitches, and learning what it takes to put 60+ home games on a field.</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="k">Dates</div><div class="v">May 12 – Aug 6</div></div>
+      <div class="fact"><div class="k">Hours</div><div class="v">9–5 non-game · 2 to final out on game nights</div></div>
+      <div class="fact"><div class="k">Location</div><div class="v">East Field, Glens Falls NY</div></div>
+    </div>
+
+    <h2>What you'll actually do</h2>
+    <p>Interns rotate through the departments they want to learn — so you can lean into the parts of the business that match your career goals. You'll also team up with the rest of the intern class on a signature project:</p>
+    <ul>
+      <li>Pitch a theme night concept from scratch.</li>
+      <li>Build the marketing campaign around it.</li>
+      <li>Sell tickets, sponsorships, and on-field experiences.</li>
+      <li>Run it live during a Dragons home game.</li>
+    </ul>
+    <p>By the end of the summer, you've shipped a real product — start to finish — in front of a real crowd.</p>
+
+    <h2>Departments you can rotate through</h2>
+    <div class="depts">
+      <div class="dept">
+        <div class="dept-num">01</div>
+        <div class="dept-body">
+          <h4>BALLPARK ENTERTAINMENT</h4>
+          <p>Between-inning games, promos on the field, fan experiences. The stuff that makes a Dragons game feel like a Dragons game.</p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-num">02</div>
+        <div class="dept-body">
+          <h4>SALES & SPONSORSHIP</h4>
+          <p>Sit in on local-business pitches. Learn how a sponsor deck gets built, sold, and activated at the ballpark.</p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-num">03</div>
+        <div class="dept-body">
+          <h4>THEME NIGHT CREATION</h4>
+          <p>Concept, market, sell, and execute your own night. The intern class owns one from start to finish.</p>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="dept-num">04</div>
+        <div class="dept-body">
+          <h4>BASEBALL OPERATIONS</h4>
+          <p>The work behind the work — game-day prep, roster logistics, the schedule, the field. How a season actually runs.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>Who we're looking for</h2>
+    <ul>
+      <li>College students or recent grads interested in sports business, marketing, ops, or events.</li>
+      <li>Available the full term — May 12 through August 6.</li>
+      <li>Living within commuting distance of Glens Falls, NY, or with your own summer housing arranged.</li>
+      <li>Self-starters who want to ship things, not just shadow.</li>
+    </ul>
+
+    <h2>How to apply</h2>
+    <p>Send your cover letter and resume to the front office. Promising applicants will be invited in for an interview.</p>
+
+    <div class="contact-box">
+      <h3>APPLY TO THE PROGRAM</h3>
+      <div class="contact-row"><div class="k">Email</div><div class="v"><a href="mailto:gfdragonsbaseballteam@gmail.com">gfdragonsbaseballteam@gmail.com</a></div></div>
+      <div class="contact-row"><div class="k">Phone</div><div class="v"><a href="tel:5187464121">(518) 746-4121</a></div></div>
+      <div class="contact-row"><div class="k">Address</div><div class="v">175 Dix Avenue, Glens Falls NY 12801</div></div>
+      <div class="contact-row"><div class="k">Attach</div><div class="v">Cover letter + resume</div></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="container cta-strip-inner">
+    <h3>SPEND YOUR SUMMER BUILDING SOMETHING.</h3>
+    <a href="mailto:gfdragonsbaseballteam@gmail.com?subject=Internship%20Application">Apply now →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Glens Falls Baseball Club</div>
+    <div>175 Dix Ave · Glens Falls NY 12801 · (518) 746-4121</div>
+    <div><a href="mailto:gfdragonsbaseballteam@gmail.com">gfdragonsbaseballteam@gmail.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cooper's Corner — Glens Falls Dragons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0A0A0A; --ink-soft: #141414; --ink-line: #1F1F1F;
+    --ember: #E04A1F; --ember-deep: #B33310; --ember-warm: #F17A2A;
+    --bone: #F5F2EC; --bone-muted: #B8B3A9; --scale: #2F7D3A;
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+  html, body { background: var(--ink); color: var(--bone); font-family: var(--font-body); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  a { color: var(--ember); }
+  a:hover { color: var(--ember-warm); }
+
+  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  @media (min-width: 768px) { .container { padding: 0 2rem; } }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--ink-line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+  .nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; color: var(--bone); text-decoration: none; }
+  .nav-logo span { color: var(--ember); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bone-muted); text-decoration: none; }
+  .nav-links a:hover, .nav-links a.active { color: var(--bone); }
+  .nav-cta { font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ember); color: var(--bone); padding: 0 20px; height: 38px; display: inline-flex; align-items: center; border-radius: 2px; text-decoration: none; }
+  .nav-cta:hover { background: var(--ember-deep); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  .subnav { background: #0d0d0d; border-bottom: 1px solid var(--ink-line); }
+  .subnav-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; display: flex; gap: 1.5rem; overflow-x: auto; }
+  .subnav a { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em; color: var(--bone-muted); text-decoration: none; padding: 14px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .subnav a:hover { color: var(--bone); }
+  .subnav a.active { color: var(--bone); border-bottom-color: var(--ember); }
+
+  /* HERO */
+  .page-hero { position: relative; padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--ink-line); overflow: hidden; }
+  .page-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(47,125,58,0.18) 0%, rgba(10,10,10,0) 65%), radial-gradient(ellipse 70% 60% at 25% 60%, rgba(224,74,31,0.16) 0%, rgba(10,10,10,0) 68%); pointer-events: none; }
+  .page-hero .container { position: relative; z-index: 1; }
+  .crumbs { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ember); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--bone-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--bone); }
+  .crumbs .sep { color: var(--ink-line); margin: 0 0.5rem; }
+  .eyebrow { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.18em; color: var(--scale); margin-bottom: 0.6rem; }
+  .page-title { font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 0.95; letter-spacing: 0.01em; color: var(--bone); margin-bottom: 1rem; }
+  .page-title span { color: var(--ember); }
+  .page-lede { font-size: 1.1rem; line-height: 1.55; color: var(--bone-muted); max-width: 720px; }
+
+  /* CONTENT */
+  .content { padding: 3.5rem 0 5rem; }
+  .content h2 { font-family: var(--font-display); font-size: 1.85rem; letter-spacing: 0.02em; color: var(--bone); margin: 2.5rem 0 1rem; }
+  .content h2:first-child { margin-top: 0; }
+  .content p { margin-bottom: 1.1rem; color: var(--bone); }
+
+  /* THE LEGEND PULL-QUOTE */
+  .legend { background: var(--ink-soft); border: 1px solid var(--ink-line); border-radius: 4px; padding: 2.25rem 2rem; margin: 2rem 0; position: relative; overflow: hidden; }
+  .legend::before { content: """; position: absolute; top: -2.5rem; left: 1rem; font-family: Georgia, serif; font-size: 12rem; color: var(--ember); opacity: 0.18; line-height: 1; }
+  .legend p { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.25; letter-spacing: 0.02em; color: var(--bone); margin: 0; position: relative; z-index: 1; }
+  .legend .attribution { display: block; margin-top: 1rem; font-family: var(--font-body); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--bone-muted); }
+
+  /* THE STORY (two-column on desktop) */
+  .story-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin: 1.5rem 0; }
+  @media (min-width: 880px) { .story-grid { grid-template-columns: 1.3fr 1fr; align-items: start; } }
+  .story-card { background: var(--ink-soft); border: 1px solid var(--ink-line); border-top: 3px solid var(--scale); padding: 1.75rem; border-radius: 0 0 4px 4px; }
+  .story-card h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.04em; color: var(--bone); margin-bottom: 1rem; }
+  .story-card p { font-size: 0.95rem; line-height: 1.55; color: var(--bone-muted); margin-bottom: 0.85rem; }
+  .story-card p:last-child { margin-bottom: 0; }
+
+  /* MEET COOPER STRIP */
+  .cooper-stats { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 2rem 0 1rem; }
+  @media (min-width: 720px) { .cooper-stats { grid-template-columns: repeat(3, 1fr); } }
+  .cstat { background: var(--ink-soft); border: 1px solid var(--ink-line); padding: 1.25rem 1.25rem; border-radius: 4px; }
+  .cstat .k { font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.16em; color: var(--ember); margin-bottom: 0.6rem; }
+  .cstat .v { font-family: var(--font-display); font-size: 1.45rem; color: var(--bone); letter-spacing: 0.02em; line-height: 1.05; }
+
+  /* FIND HIM BOX */
+  .find-box { background: var(--ink-soft); border: 1px solid var(--ink-line); padding: 2rem 1.75rem; margin: 3rem 0 0; border-radius: 4px; }
+  .find-box h3 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; margin-bottom: 1.25rem; color: var(--bone); }
+  .find-row { display: flex; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--ink-line); font-size: 0.95rem; }
+  .find-row:last-child { border-bottom: none; }
+  .find-row .k { width: 140px; flex-shrink: 0; font-family: var(--font-display); letter-spacing: 0.14em; font-size: 0.78rem; color: var(--bone-muted); padding-top: 2px; text-transform: uppercase; }
+  .find-row .v { color: var(--bone); }
+
+  /* CTA */
+  .cta-strip { background: linear-gradient(135deg, var(--ember-deep), var(--ember)); padding: 3rem 0; margin-top: 3rem; }
+  .cta-strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .cta-strip h3 { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.02em; color: var(--bone); }
+  .cta-strip a { background: var(--ink); color: var(--bone); text-decoration: none; font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.14em; padding: 14px 28px; border-radius: 2px; }
+  .cta-strip a:hover { background: #000; color: var(--ember-warm); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--ink-line); padding: 2.5rem 0; background: #080808; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bone-muted); }
+  .footer-inner a { color: var(--bone-muted); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="dragons-homepage-preview.html" class="nav-logo">GLENS FALLS <span>DRAGONS</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Roster</a></li>
+      <li><a href="#">Tickets</a></li>
+      <li><a href="dragons-info.html" class="active">Dragons Info</a></li>
+      <li><a href="#">Shop</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Tickets</a>
+  </div>
+</nav>
+
+<div class="subnav">
+  <div class="subnav-inner">
+    <a href="host-a-player.html">Host a Player</a>
+    <a href="internship-opportunities.html">Internship Opportunities</a>
+    <a href="coopers-corner.html" class="active">Cooper's Corner</a>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="dragons-homepage-preview.html">Home</a><span class="sep">/</span><a href="dragons-info.html">Dragons Info</a><span class="sep">/</span>Cooper's Corner</div>
+    <div class="eyebrow">MEET THE MASCOT</div>
+    <h1 class="page-title">COOPER'S <span>CORNER</span></h1>
+    <p class="page-lede">Out of the cave, into the ballpark. Cooper the Dragon is part legend, part East Field icon, and 100% the reason the kids stay through the seventh inning.</p>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container">
+
+    <div class="legend">
+      <p>Cooper has come out of Cooper's Cave after all these years — just like he did in the 1700s. So maybe, just maybe… baseball started right here in Glens Falls, N.Y., with a dragon tossing baseballs out of a cave.</p>
+      <span class="attribution">— The legend of Cooper</span>
+    </div>
+
+    <h2>The legend</h2>
+    <p>Local lore says baseballs were being tossed out of Cooper's Cave in Glens Falls all the way back in the early 1700s — long before Cooperstown ever claimed the title. Maybe Doubleday got the credit. Maybe baseball got started right here. We'll let you be the judge.</p>
+    <p>What we know for sure: Cooper the Dragon has come out of the cave after all these years. Now he tosses baseballs to kids in the stands at East Field instead — same arm, different century.</p>
+
+    <h2>Meet Cooper</h2>
+    <div class="cooper-stats">
+      <div class="cstat"><div class="k">Hometown</div><div class="v">Cooper's Cave</div></div>
+      <div class="cstat"><div class="k">Age</div><div class="v">~300, give or take</div></div>
+      <div class="cstat"><div class="k">Signature move</div><div class="v">Tossing baseballs into the stands</div></div>
+    </div>
+    <p>Cooper roams East Field every home game — high-fiving kids, dancing on the dugout, photo-bombing the kiss cam, and yes, tossing real baseballs into the crowd.</p>
+
+    <h2>Find Cooper at the ballpark</h2>
+    <div class="find-box">
+      <h3>WHERE TO FIND HIM</h3>
+      <div class="find-row"><div class="k">Pre-game</div><div class="v">Photos with fans before first pitch</div></div>
+      <div class="find-row"><div class="k">In-game</div><div class="v">Roaming the stands, dancing on the dugouts</div></div>
+      <div class="find-row"><div class="k">Birthdays</div><div class="v">Cooper makes ballpark birthday appearances — ask the box office</div></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="container cta-strip-inner">
+    <h3>COME MEET COOPER. BRING A GLOVE.</h3>
+    <a href="#">Get tickets →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Glens Falls Baseball Club</div>
+    <div>175 Dix Ave · Glens Falls NY 12801 · (518) 746-4121</div>
+    <div><a href="mailto:gfdragonsbaseballteam@gmail.com">gfdragonsbaseballteam@gmail.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

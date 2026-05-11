@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dragons Info — Glens Falls Dragons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0A0A0A; --ink-soft: #141414; --ink-line: #1F1F1F;
+    --ember: #E04A1F; --ember-deep: #B33310; --ember-warm: #F17A2A;
+    --bone: #F5F2EC; --bone-muted: #B8B3A9; --scale: #2F7D3A;
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+  html, body { background: var(--ink); color: var(--bone); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+  @media (min-width: 768px) { .container { padding: 0 2rem; } }
+  @media (min-width: 1280px) { .container { padding: 0 3rem; } }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--ink-line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; color: var(--bone); text-decoration: none; }
+  .nav-logo span { color: var(--ember); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bone-muted); text-decoration: none; }
+  .nav-links a:hover, .nav-links a.active { color: var(--bone); }
+  .nav-cta { font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ember); color: var(--bone); padding: 0 20px; height: 38px; display: inline-flex; align-items: center; border-radius: 2px; text-decoration: none; }
+  .nav-cta:hover { background: var(--ember-deep); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .page-hero { position: relative; padding: 5rem 0 3.5rem; border-bottom: 1px solid var(--ink-line); overflow: hidden; }
+  .page-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 70% 60% at 30% 60%, rgba(224,74,31,0.18) 0%, rgba(10,10,10,0) 68%); pointer-events: none; }
+  .page-hero .container { position: relative; z-index: 1; }
+  .crumbs { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ember); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--bone-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--bone); }
+  .crumbs .sep { color: var(--ink-line); margin: 0 0.5rem; }
+  .page-title { font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 0.95; letter-spacing: 0.01em; color: var(--bone); margin-bottom: 1rem; }
+  .page-title span { color: var(--ember); }
+  .page-sub { font-size: 1.05rem; line-height: 1.55; color: var(--bone-muted); max-width: 720px; }
+
+  /* SECTION CARDS */
+  .cards { padding: 4rem 0 6rem; }
+  .cards-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  @media (min-width: 880px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .card { position: relative; background: var(--ink-soft); border: 1px solid var(--ink-line); border-radius: 4px; padding: 2rem 1.75rem 1.75rem; display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s; text-decoration: none; color: inherit; overflow: hidden; min-height: 320px; }
+  .card:hover { border-color: var(--ember); transform: translateY(-2px); }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--ember); transform: scaleY(0); transform-origin: top; transition: transform 0.25s; }
+  .card:hover::before { transform: scaleY(1); }
+  .card-num { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.18em; color: var(--ember); margin-bottom: 1.5rem; }
+  .card-title { font-family: var(--font-display); font-size: 2.3rem; line-height: 0.95; letter-spacing: 0.02em; color: var(--bone); margin-bottom: 0.85rem; }
+  .card-desc { font-size: 0.92rem; line-height: 1.55; color: var(--bone-muted); flex-grow: 1; }
+  .card-cta { margin-top: 1.5rem; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em; color: var(--ember); display: inline-flex; align-items: center; gap: 8px; }
+  .card-cta::after { content: "→"; transition: transform 0.2s; }
+  .card:hover .card-cta::after { transform: translateX(4px); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--ink-line); padding: 2.5rem 0; background: #080808; }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bone-muted); }
+  .footer-inner a { color: var(--bone-muted); text-decoration: none; }
+  .footer-inner a:hover { color: var(--bone); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="dragons-homepage-preview.html" class="nav-logo">GLENS FALLS <span>DRAGONS</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Schedule</a></li>
+      <li><a href="#">Roster</a></li>
+      <li><a href="#">Tickets</a></li>
+      <li><a href="dragons-info.html" class="active">Dragons Info</a></li>
+      <li><a href="#">Shop</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Tickets</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="dragons-homepage-preview.html">Home</a><span class="sep">/</span>Dragons Info</div>
+    <h1 class="page-title">DRAGONS <span>INFO</span></h1>
+    <p class="page-sub">Everything that makes a Dragons summer happen — the families that house our players, the students cutting their teeth in the front office, and the mascot at the heart of it all.</p>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="container">
+    <div class="cards-grid">
+
+      <a href="host-a-player.html" class="card">
+        <div class="card-num">01 / HOSTING</div>
+        <h2 class="card-title">HOST A PLAYER</h2>
+        <p class="card-desc">Open your home to a college ballplayer for the summer. Host families are the backbone of the Dragons — and they get season tickets to thank them for it.</p>
+        <span class="card-cta">Learn more</span>
+      </a>
+
+      <a href="internship-opportunities.html" class="card">
+        <div class="card-num">02 / CAREERS</div>
+        <h2 class="card-title">INTERNSHIP OPPORTUNITIES</h2>
+        <p class="card-desc">A summer inside a working pro-style front office. Rotate through ops, sales, and entertainment — then pitch and run your own theme night.</p>
+        <span class="card-cta">See the program</span>
+      </a>
+
+      <a href="coopers-corner.html" class="card">
+        <div class="card-num">03 / FAN ZONE</div>
+        <h2 class="card-title">COOPER'S CORNER</h2>
+        <p class="card-desc">Cooper the Dragon is out of his cave. Meet the team's mascot, learn the legend behind Cooper's Cave, and find his perch at East Field.</p>
+        <span class="card-cta">Meet Cooper</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 Glens Falls Baseball Club</div>
+    <div>175 Dix Ave · Glens Falls NY 12801 · (518) 746-4121</div>
+    <div><a href="mailto:gfdragonsbaseballteam@gmail.com">gfdragonsbaseballteam@gmail.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
